@@ -15,8 +15,8 @@ pruebas/
 ```
 
 - Los **comandos** de cada prueba están dentro de este documento, en el caso correspondiente.
-- Las **imágenes** se listan en la sección [Media](#media); cada caso enlaza a las que le corresponden (`IMG-NN`).
-- Las pruebas de rendimiento y carga (Actividad 5) tienen sus propios scripts y datos en `pruebas/rendimiento`.
+- Las **imágenes** se muestran dentro del *Resultado obtenido* de cada caso; la sección [Media](#media) es solo un índice de qué imagen corresponde a qué caso.
+- Las pruebas de rendimiento y carga (Actividad 5) están en la sección *Rendimiento y escalabilidad* (`CP-REN-NN`); sus scripts y datos crudos están en `pruebas/rendimiento`.
 
 ## Cómo son las pruebas
 
@@ -27,6 +27,7 @@ Cada caso de prueba establece de antemano qué se prueba, con qué entrada y qu�
 - Hardware: ESP32 con sensor DHT22 (GPIO4) y micrófono digital INMP441 por I²S, con el firmware actual del repositorio.
 - Servidor: VPS en Oracle Cloud (`workdynamics.duckdns.org`), con Docker (contenedores `backend`, `database`, `mosquitto`, `nginx`, frontend y analítica).
 - GitHub y Jira: cuentas vinculadas a `empleado1`, webhooks de GitHub y reglas de automatización de Jira.
+- Rendimiento: portátil con Docker Desktop (4 vCPU, 3,77 GiB) y dispositivo simulado; la medición hacia el VPS desde Colombia está pendiente.
 - Dashboards: usuarios de prueba con cada rol (empleado, líder, gerente y administrador).
 - No se cuenta con termohigrómetro ni sonómetro de referencia: los casos de sensores verifican el comportamiento relativo y el manejo de estados (válido, sospechoso o error), no la exactitud absoluta.
 - Todas las horas de las evidencias están en hora de Colombia (UTC−5); la base de datos guarda UTC.
@@ -44,11 +45,12 @@ Cada caso de prueba establece de antemano qué se prueba, con qué entrada y qu�
 | Integración distribuida | `CP-INT-NN` | Flujo edge → nube → dashboard, webhooks GitHub/Jira y TLS | 13 |
 | Privacidad, anonimización y errores operativos | `CP-PRI-NN` | Minimización de datos, anonimización y fallos de conectores | 3 |
 | Sensor de ruido | `CP-RUI-NN` | Rangos, valores nulos y frecuencia de muestreo del sensor de ruido | 15 |
-| **Total** | | | **68** |
+| Rendimiento y escalabilidad | `CP-REN-NN` | Métricas de infraestructura, comunicaciones, backend y dashboards, y escenarios de carga (Actividad 5) | 19 |
+| **Total** | | | **87** |
 
 ### Identificador de cada prueba
 
-Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicaciones, `API` backend y APIs, `DSH` dashboards, `INT` integración, `PRI` privacidad y errores operativos, `RUI` sensor de ruido) y `NN` es el consecutivo dentro del ámbito. Los números no se reutilizan: los casos nuevos se agregan al final de su ámbito.
+Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicaciones, `API` backend y APIs, `DSH` dashboards, `INT` integración, `PRI` privacidad y errores operativos, `RUI` sensor de ruido, `REN` rendimiento y escalabilidad) y `NN` es el consecutivo dentro del ámbito. Los números no se reutilizan: los casos nuevos se agregan al final de su ámbito.
 
 ### Campos de cada caso
 
@@ -66,11 +68,11 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 
 | Estado | Casos |
 | --- | --- |
-| ✅ Ejecutada | 16 |
+| ✅ Ejecutada | 29 |
 | ⚠️ Ejecutada (brecha confirmada) | 4 |
-| 🟡 Ejecutada parcialmente | 2 |
+| 🟡 Ejecutada parcialmente | 8 |
 | ⏳ Pendiente | 46 |
-| **Total** | **68** |
+| **Total** | **87** |
 
 ## Lista de pruebas
 
@@ -151,6 +153,26 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | [CP-RUI-13](#cp-rui-13) | Intervalo de envío constante | RF-01.2 | 🟡 Ejecutada parcialmente |
 | [CP-RUI-14](#cp-rui-14) | Pérdida de audio por bloqueo | RF-01.2 | ⏳ Pendiente |
 | [CP-RUI-15](#cp-rui-15) | Alineación con el DHT | RF-01.2, RF-14 | ⏳ Pendiente |
+| **Rendimiento y escalabilidad** | | | |
+| [CP-REN-01](#cp-ren-01) | Uso de CPU (M-01) | RNF-06 | ✅ Ejecutada |
+| [CP-REN-02](#cp-ren-02) | Uso de memoria (M-02) | RNF-06 | ✅ Ejecutada |
+| [CP-REN-03](#cp-ren-03) | Consumo energético del ESP32 y efecto de la frecuencia de muestreo (M-03) | RNF-06 | 🟡 Ejecutada parcialmente |
+| [CP-REN-04](#cp-ren-04) | Tráfico de red generado por la ingesta (M-04) | RNF-06 | ✅ Ejecutada |
+| [CP-REN-05](#cp-ren-05) | Latencia extremo a extremo de la ingesta MQTT (M-05) | RNF-06 | 🟡 Ejecutada parcialmente |
+| [CP-REN-06](#cp-ren-06) | Pérdida de paquetes (M-06) | RNF-04 | 🟡 Ejecutada parcialmente |
+| [CP-REN-07](#cp-ren-07) | Estabilidad MQTT: desconexiones y reconexiones (M-07) | RNF-05 | 🟡 Ejecutada parcialmente |
+| [CP-REN-08](#cp-ren-08) | Reconexión tras la caída del broker (M-08) | RNF-04 | ✅ Ejecutada |
+| [CP-REN-09](#cp-ren-09) | Tiempo de respuesta de la API (M-09) | RNF-06 | ✅ Ejecutada |
+| [CP-REN-10](#cp-ren-10) | Concurrencia soportada por la API (M-10) | RNF-06 | ✅ Ejecutada |
+| [CP-REN-11](#cp-ren-11) | Procesamiento de eventos por segundo (M-11) | RNF-06 | ✅ Ejecutada |
+| [CP-REN-12](#cp-ren-12) | Velocidad de actualización de datos en el dashboard (M-12) | RNF-06 | ✅ Ejecutada |
+| [CP-REN-13](#cp-ren-13) | Tiempo de renderizado de gráficos (M-13) | RNF-06, RNF-07 | ✅ Ejecutada |
+| [CP-REN-14](#cp-ren-14) | Estado puntual del contenedor Mosquitto en el VPS (M-14) | RNF-05, RNF-06 | ✅ Ejecutada |
+| [CP-REN-15](#cp-ren-15) | Escenario de carga base: 2 eventos/s (≈ 10 ESP32) | RNF-06 | ✅ Ejecutada |
+| [CP-REN-16](#cp-ren-16) | Escenario de carga media: 20 eventos/s (≈ 100 ESP32) | RNF-06 | ✅ Ejecutada |
+| [CP-REN-17](#cp-ren-17) | Escenario de carga alta: 100 eventos/s (≈ 500 ESP32) | RNF-06 | ✅ Ejecutada |
+| [CP-REN-18](#cp-ren-18) | Escenario de carga muy alta: 200 eventos/s (≈ 1000 ESP32) | RNF-06 | 🟡 Ejecutada parcialmente |
+| [CP-REN-19](#cp-ren-19) | Escenario de estrés: 500 eventos/s (≈ 2500 ESP32) | RNF-06 | 🟡 Ejecutada parcialmente |
 
 ## Preparación del entorno de las pruebas de backend
 <a id="preparacion-entorno"></a>
@@ -183,9 +205,9 @@ curl -s $CR "$BASE/api/estado"; echo
 pedir_claves
 ```
 
-Evidencia: [IMG-06](#img-06).
+Evidencia: [IMG-06](imagenes/cp-api_preparacion-terminal.jpg).
 
-**Limpieza al terminar.** Se borran la cuenta `prueba-cp05` y el evento `prueba_cp_api_23`, el archivo temporal y las variables con claves y tokens. Los dos conteos quedan en 0, así que en el servidor no queda nada de las pruebas. Evidencia: [IMG-14](#img-14).
+**Limpieza al terminar.** Se borran la cuenta `prueba-cp05` y el evento `prueba_cp_api_23`, el archivo temporal y las variables con claves y tokens. Los dos conteos quedan en 0, así que en el servidor no queda nada de las pruebas. Evidencia: [IMG-14](imagenes/cp-api_limpieza-datos-de-prueba.jpg).
 
 ```bash
 sql <<'SQL'
@@ -199,15 +221,15 @@ rm -f "$R"; unset GC LC EC AC GT LT ET AT NT TMP ING VEN ALT
 
 | Prueba | Casos | Resultado | Captura |
 | --- | --- | --- | --- |
-| Paso 0 | Preparación | Listo | [IMG-06](#img-06) |
-| 1 | CP-API-01, CP-API-02 | 6 de 6 OK | [IMG-07](#img-07) |
-| 2 | CP-API-04 | 4 de 4 OK | [IMG-08](#img-08) |
-| 3 | CP-API-07 | 5 de 5 OK | [IMG-09](#img-09) |
-| 4 | CP-API-05, CP-API-06 | 9 de 9 OK | [IMG-10](#img-10) |
-| 5 | CP-API-09, CP-API-10 | 8 de 8 OK | [IMG-11](#img-11) |
-| 6 | CP-API-23 | FALLA esperada (brecha conocida) | [IMG-12](#img-12) |
-| 7 | CP-API-20 | 2 de 2 OK | [IMG-13](#img-13) |
-| Limpieza | — | 0 y 0 | [IMG-14](#img-14) |
+| Paso 0 | Preparación | Listo | [IMG-06](imagenes/cp-api_preparacion-terminal.jpg) |
+| 1 | CP-API-01, CP-API-02 | 6 de 6 OK | [IMG-07](imagenes/cp-api-01-02_inicio-de-sesion.jpg) |
+| 2 | CP-API-04 | 4 de 4 OK | [IMG-08](imagenes/cp-api-04_acceso-sin-sesion.jpg) |
+| 3 | CP-API-07 | 5 de 5 OK | [IMG-09](imagenes/cp-api-07_roles.jpg) |
+| 4 | CP-API-05, CP-API-06 | 9 de 9 OK | [IMG-10](imagenes/cp-api-05-06_clave-temporal.jpg) |
+| 5 | CP-API-09, CP-API-10 | 8 de 8 OK | [IMG-11](imagenes/cp-api-09-10_ingesta-protegida.jpg) |
+| 6 | CP-API-23 | FALLA esperada (brecha conocida) | [IMG-12](imagenes/cp-api-23_campos-no-permitidos.jpg) |
+| 7 | CP-API-20 | 2 de 2 OK | [IMG-13](imagenes/cp-api-20_persistencia-reinicio.jpg) |
+| Limpieza | — | 0 y 0 | [IMG-14](imagenes/cp-api_limpieza-datos-de-prueba.jpg) |
 
 ---
 
@@ -234,7 +256,10 @@ Alimentar el ESP32 (DHT22 + INMP441) con el firmware actual y observar el monito
 
 **Resultado obtenido y evidencia:** El monitor serie muestra el JSON de la lectura (`dispositivo` `esp32_empleado1`, `lectura_id` 6837, temperatura 25,60, humedad 70,50, `ruido_raw` 5,7) y la palabra «Publicado», con el aviso de que el ruido está por debajo del piso del micrófono (~33 dB). Falta la evidencia del almacenamiento en la base de datos.
 
-**Evidencia:** [IMG-01](#img-01)
+**Evidencia:**
+
+![IMG-01: Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).](imagenes/cp-cap-01_lectura-ambiental-publicada.png)
+*IMG-01. Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).*
 
 ---
 
@@ -278,7 +303,10 @@ Desconectar el sensor DHT22 (o provocar lecturas NaN consecutivas) con el ESP32 
 
 **Resultado obtenido y evidencia:** El monitor serie muestra `DHT descartado: estado=TIMEOUT T=nan H=nan`, `Muestras DHT validas en la ventana: 0`, `Lectura descartada (sensor con falla)` y `ESTADO: falla | ruido: ok | dht: error`. **Se cumple que nunca se envía 0 ni un valor inventado.** Se confirma la brecha: el firmware descarta la lectura completa y el estado de error solo sale por el monitor serie, no llega al backend (a registrar como incidencia).
 
-**Evidencia:** [IMG-02](#img-02)
+**Evidencia:**
+
+![IMG-02: Monitor serie: DHT descartado por TIMEOUT, lectura descartada y estado «falla» (CP-CAP-03).](imagenes/cp-cap-03_dht-descartado.png)
+*IMG-02. Monitor serie: DHT descartado por TIMEOUT, lectura descartada y estado «falla» (CP-CAP-03).*
 
 ---
 
@@ -324,7 +352,10 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 **Resultado obtenido y evidencia:** El monitor serie muestra `WiFi caido, reintentando...` y `Sin MQTT: lectura descartada`. Se confirma la brecha: el firmware actual no tiene búfer local y descarta la lectura (a registrar como incidencia frente a RF-01.8). *Nota: esta captura estaba bajo la diapositiva «Lectura de sensores sin datos (desconexión)»; se asoció a este caso porque muestra la caída de red.*
 
-**Evidencia:** [IMG-03](#img-03)
+**Evidencia:**
+
+![IMG-03: Monitor serie: WiFi caído y «Sin MQTT: lectura descartada» (CP-COM-01).](imagenes/cp-com-01_wifi-caido-lectura-descartada.png)
+*IMG-03. Monitor serie: WiFi caído y «Sin MQTT: lectura descartada» (CP-COM-01).*
 
 ---
 
@@ -406,7 +437,7 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (cortar la conexión justo al cerrar la ventana de 5 s) y captura.* Relacionado: [IMG-03](#img-03) muestra el descarte de lectura cuando no hay MQTT.
+*Pendiente de agregar: procedimiento (cortar la conexión justo al cerrar la ventana de 5 s) y captura.* Relacionado: [IMG-03](imagenes/cp-com-01_wifi-caido-lectura-descartada.png) muestra el descarte de lectura cuando no hay MQTT.
 
 **Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
 
@@ -447,7 +478,10 @@ echo "Mensaje que recibe el usuario: $m1"
 
 **Resultado obtenido y evidencia:** **3 de 3 comprobaciones OK** para este caso: el backend responde 200, entrega el token (la captura lo muestra como «(oculto)») y la respuesta trae id, usuario, nombre y rol, pero **no la clave ni su hash**.
 
-**Evidencia:** [IMG-07](#img-07)
+**Evidencia:**
+
+![IMG-07: Prueba 1: inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).](imagenes/cp-api-01-02_inicio-de-sesion.jpg)
+*IMG-07. Prueba 1: inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).*
 
 ---
 
@@ -470,7 +504,10 @@ Se ejecuta junto con CP-API-01 en la **Prueba 1** (ver el comando en [CP-API-01]
 
 **Resultado obtenido y evidencia:** **3 de 3 comprobaciones OK**: con clave incorrecta y con un usuario que no existe responde 401 con el mismo mensaje («Credenciales inválidas»), por lo que no se puede averiguar qué usuarios existen. (Prueba 1 completa: 6 de 6 OK.)
 
-**Evidencia:** [IMG-07](#img-07)
+**Evidencia:**
+
+![IMG-07: Prueba 1: inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).](imagenes/cp-api-01-02_inicio-de-sesion.jpg)
+*IMG-07. Prueba 1: inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).*
 
 ---
 
@@ -525,7 +562,10 @@ c=$(pedir "$BASE/api/organizacion" -H "Authorization: Bearer $GT"); ver CP-API-0
 
 **Resultado obtenido y evidencia:** **4 de 4 OK**: sin token responde 401 «No autenticado»; con el rol del token cambiado a `admin` sin volver a firmarlo responde 401 «Sesión inválida»; con un token vencido hace un minuto responde 401; el control con el token real del gerente responde 200.
 
-**Evidencia:** [IMG-08](#img-08)
+**Evidencia:**
+
+![IMG-08: Prueba 2: sin token, token alterado y token vencido responden 401 (CP-API-04).](imagenes/cp-api-04_acceso-sin-sesion.jpg)
+*IMG-08. Prueba 2: sin token, token alterado y token vencido responden 401 (CP-API-04).*
 
 ---
 
@@ -566,7 +606,10 @@ c=$(pedir "$BASE/api/equipo" -H "Authorization: Bearer $NT"); ver CP-API-06 200 
 
 **Resultado obtenido y evidencia:** **4 de 4 comprobaciones OK** de este caso: el administrador crea la cuenta (201), la cuenta entra con la clave temporal (200), el sistema indica que debe cambiarla (`debe_cambiar_clave: true`) y, mientras no lo hace, le bloquea las demás rutas con 403.
 
-**Evidencia:** [IMG-10](#img-10)
+**Evidencia:**
+
+![IMG-10: Prueba 4: clave temporal y política de claves (CP-API-05, CP-API-06).](imagenes/cp-api-05-06_clave-temporal.jpg)
+*IMG-10. Prueba 4: clave temporal y política de claves (CP-API-05, CP-API-06).*
 
 ---
 
@@ -589,7 +632,10 @@ Se ejecuta junto con CP-API-05 en la **Prueba 4** (ver el comando en [CP-API-05]
 
 **Resultado obtenido y evidencia:** **5 de 5 comprobaciones OK**: la clave nueva se rechaza con 400 cuando tiene menos de 12 caracteres, cuando contiene «password» y cuando repite un solo carácter; con una clave que cumple la política responde 200 y la cuenta ya puede usar el sistema. (Prueba 4 completa: 9 de 9 OK.)
 
-**Evidencia:** [IMG-10](#img-10)
+**Evidencia:**
+
+![IMG-10: Prueba 4: clave temporal y política de claves (CP-API-05, CP-API-06).](imagenes/cp-api-05-06_clave-temporal.jpg)
+*IMG-10. Prueba 4: clave temporal y política de claves (CP-API-05, CP-API-06).*
 
 ---
 
@@ -622,7 +668,10 @@ c=$(pedir "$BASE/api/equipo" -H "Authorization: Bearer $LT"); ver CP-API-07 200 
 
 **Resultado obtenido y evidencia:** **5 de 5 OK**: empleado pidiendo la vista del líder, empleado pidiendo la del gerente, líder pidiendo la del gerente y gerente pidiendo la lista de cuentas del administrador responden 403 «Sin permiso»; el control (líder en su propia vista) responde 200. El permiso se valida en el backend, no solo en el frontend.
 
-**Evidencia:** [IMG-09](#img-09)
+**Evidencia:**
+
+![IMG-09: Prueba 3: cada rol solo entra a sus rutas (CP-API-07).](imagenes/cp-api-07_roles.jpg)
+*IMG-09. Prueba 3: cada rol solo entra a sus rutas (CP-API-07).*
 
 ---
 
@@ -680,7 +729,10 @@ c=$(mal 'esto no es JSON'); ver CP-API-10 400 "$c" "Cuerpo que no es JSON"
 
 **Resultado obtenido y evidencia:** **4 de 4 OK** de este caso: las rutas del ESP32 (sin token y con token falso), de Jira (token falso) y de GitHub (firma falsa) responden 401. Ninguna petición guardó datos.
 
-**Evidencia:** [IMG-11](#img-11)
+**Evidencia:**
+
+![IMG-11: Prueba 5: ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).](imagenes/cp-api-09-10_ingesta-protegida.jpg)
+*IMG-11. Prueba 5: ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).*
 
 ---
 
@@ -703,7 +755,10 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 **Resultado obtenido y evidencia:** **4 de 4 OK**: la ruta del ESP32 responde 400 cuando falta la temperatura, cuando la temperatura viene como texto, cuando falta el identificador del dispositivo y cuando el cuerpo no es JSON. (Prueba 5 completa: 8 de 8 OK.)
 
-**Evidencia:** [IMG-11](#img-11)
+**Evidencia:**
+
+![IMG-11: Prueba 5: ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).](imagenes/cp-api-09-10_ingesta-protegida.jpg)
+*IMG-11. Prueba 5: ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).*
 
 ---
 
@@ -863,7 +918,16 @@ La consulta se cruza con la pestaña *Recent Deliveries* (ver [CP-INT-11](#cp-in
 
 No se guarda el mensaje del commit, el título del PR ni el código: solo hash corto, prefijo convencional, número de PR, acción y líneas. Observación: `pr_comment_density` queda en `null` porque el aviso de revisión de GitHub no trae el número de comentarios.
 
-**Evidencia:** [IMG-17](#img-17), [IMG-15](#img-15), [IMG-16](#img-16)
+**Evidencia:**
+
+![IMG-17: Consulta 3: últimos 15 eventos de GitHub guardados.](imagenes/cp-api-16_bd-consulta3_solo-github.jpg)
+*IMG-17. Consulta 3: últimos 15 eventos de GitHub guardados.*
+
+![IMG-15: Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.](imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg)
+*IMG-15. Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.*
+
+![IMG-16: Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.](imagenes/cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg)
+*IMG-16. Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.*
 
 ---
 
@@ -931,7 +995,10 @@ SQL
 
 Limitación conocida: SCRUM-9 se creó sin puntos y los 15 puntos aparecen en el cambio de estado, porque los puntos solo se leen al crear la tarea y al cambiar de estado. Las filas U1-32 y U2-32 son datos del sembrado, no vienen de Jira.
 
-**Evidencia:** [IMG-18](#img-18), [IMG-16](#img-16), [IMG-15](#img-15)
+**Evidencia:**
+
+![IMG-18: Consulta 4: últimos 10 eventos de Jira guardados.](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg)
+*IMG-18. Consulta 4: últimos 10 eventos de Jira guardados.*
 
 ---
 
@@ -987,7 +1054,10 @@ c=$(iniciar "$GU" "$GC"); ver CP-API-20 200 "$c" "El gerente sigue entrando con 
 
 **Resultado obtenido y evidencia:** **2 de 2 OK**: antes y después del reinicio de los contenedores `database` y `backend` hay **6 usuarios, 13 fuentes y 7488 eventos** (hasta las 04:07:49 UTC). Las líneas «Up 3 seconds» confirman el reinicio y el gerente sigue iniciando sesión con su clave.
 
-**Evidencia:** [IMG-13](#img-13)
+**Evidencia:**
+
+![IMG-13: Prueba 7: conteos iguales antes y después del reinicio (CP-API-20).](imagenes/cp-api-20_persistencia-reinicio.jpg)
+*IMG-13. Prueba 7: conteos iguales antes y después del reinicio (CP-API-20).*
 
 ---
 
@@ -1059,7 +1129,10 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 **Resultado obtenido y evidencia:** **FALLA esperada (brecha conocida).** Se esperaba 400 y el backend respondió 200; la consulta posterior muestra el título y la descripción guardados en la base de datos. La ruta genérica `POST /api/ingesta` guarda cualquier objeto. Las rutas propias de Jira y GitHub **no** tienen el problema, porque traducen cada aviso a una lista cerrada de campos. Queda pendiente de corregir.
 
-**Evidencia:** [IMG-12](#img-12)
+**Evidencia:**
+
+![IMG-12: Prueba 6: FALLA esperada, el evento con título y descripción quedó guardado (CP-API-23).](imagenes/cp-api-23_campos-no-permitidos.jpg)
+*IMG-12. Prueba 6: FALLA esperada, el evento con título y descripción quedó guardado (CP-API-23).*
 
 ---
 
@@ -1080,11 +1153,9 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (iniciar sesión con empleado, líder y gerente) y captura de cada vista.* Referencia visual: [IMG-29](#img-29) (vista del líder).
+*Pendiente de agregar: procedimiento (iniciar sesión con empleado, líder y gerente) y captura de cada vista.*
 
 **Resultado obtenido y evidencia:** *Pendiente de agregar: capturas por rol.*
-
-**Evidencia:** [IMG-29](#img-29)
 
 ---
 
@@ -1171,7 +1242,16 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 **Resultado obtenido y evidencia:** Los tres eventos aparecen con la etiqueta «Nuevo», con la misma hora, la misma tarea, el mismo cambio de estado y los mismos puntos que la base de datos: SCRUM-9 creada a las 23:53:49, SCRUM-1 a Finalizado a las 23:52:22 y SCRUM-9 a En revisión a las 23:55:07. Las filas U1-31 y U1-32 son datos del sembrado.
 
-**Evidencia:** [IMG-23](#img-23), [IMG-24](#img-24), [IMG-25](#img-25)
+**Evidencia:**
+
+![IMG-23: Frontend: creación de SCRUM-9 a las 23:53:49.](imagenes/cp-dsh-05_front-jira-creacion-issue.jpg)
+*IMG-23. Frontend: creación de SCRUM-9 a las 23:53:49.*
+
+![IMG-24: Frontend: SCRUM-1 a Finalizado a las 23:52:22.](imagenes/cp-dsh-05_front-jira-actualizacion-1.jpg)
+*IMG-24. Frontend: SCRUM-1 a Finalizado a las 23:52:22.*
+
+![IMG-25: Frontend: SCRUM-9 a En revisión a las 23:55:07.](imagenes/cp-dsh-05_front-jira-actualizacion-2.jpg)
+*IMG-25. Frontend: SCRUM-9 a En revisión a las 23:55:07.*
 
 ---
 
@@ -1192,11 +1272,9 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (publicar una lectura por MQTT desde el ESP32 o simulador y verla en el dashboard) y capturas.* Evidencia parcial de la publicación: [IMG-01](#img-01).
+*Pendiente de agregar: procedimiento (publicar una lectura por MQTT desde el ESP32 o simulador y verla en el dashboard) y capturas.* Evidencia parcial de la publicación: [IMG-01](imagenes/cp-cap-01_lectura-ambiental-publicada.png).
 
 **Resultado obtenido y evidencia:** *Pendiente de agregar: captura del dato en el dashboard.*
-
-**Evidencia:** [IMG-01](#img-01)
 
 ---
 
@@ -1345,7 +1423,10 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 **Resultado obtenido y evidencia:** **Brecha confirmada por la vía de GitHub:** cuando un PR se integra en `main`, el push trae otra vez los commits de la rama y el backend los guarda dos veces (`3d92d93` en el PR #2 y `7a94e6e` en el PR #3). No existe deduplicación. *Pendiente de agregar: captura de la prueba formal con MQTT.*
 
-**Evidencia:** [IMG-17](#img-17)
+**Evidencia:**
+
+![IMG-17: Consulta 3: últimos 15 eventos de GitHub guardados.](imagenes/cp-api-16_bd-consulta3_solo-github.jpg)
+*IMG-17. Consulta 3: últimos 15 eventos de GitHub guardados.*
 
 ---
 
@@ -1364,11 +1445,9 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (publicar una lectura con dos minutos de retraso) y consulta SQL.* Nota: el firmware v1.1 que aparece en [IMG-04](#img-04) ya imprime un campo `ts` y `seq` en cada mensaje; verificar si el backend lo usa como hora del evento.
+*Pendiente de agregar: procedimiento (publicar una lectura con dos minutos de retraso) y consulta SQL.* Nota: el firmware v1.1 que aparece en [IMG-04](imagenes/cp-rui-13_intervalo-envio-5000ms.png) ya imprime un campo `ts` y `seq` en cada mensaje; verificar si el backend lo usa como hora del evento.
 
 **Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
-
-**Evidencia:** [IMG-04](#img-04)
 
 ---
 
@@ -1387,11 +1466,9 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (ESP32 con `VALIDAR_CERT` en 1 hacia el puerto 8883 del dominio público) y capturas del monitor serie, de la base de datos y de la vista del líder.* Referencia: [IMG-27](#img-27) (diagrama de despliegue con el puerto 8883).
+*Pendiente de agregar: procedimiento (ESP32 con `VALIDAR_CERT` en 1 hacia el puerto 8883 del dominio público) y capturas del monitor serie, de la base de datos y de la vista del líder.*
 
 **Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
-
-**Evidencia:** [IMG-27](#img-27)
 
 ---
 
@@ -1414,7 +1491,10 @@ En GitHub, abrir *Settings → Webhooks → Recent Deliveries* del repositorio y
 
 **Resultado obtenido y evidencia:** Aparecen las **12 entregas** del webhook (pushes, `pull_request.opened`, `pull_request.edited`, tres `pull_request_review.submitted` y dos `pull_request.closed`), **todas con la marca verde** de entrega correcta. Cada entrega se cruza con su fila en la base de datos en [CP-API-16](#cp-api-16).
 
-**Evidencia:** [IMG-19](#img-19)
+**Evidencia:**
+
+![IMG-19: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/cp-int-11_github-recent-deliveries.jpg)
+*IMG-19. GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).*
 
 ---
 
@@ -1437,7 +1517,13 @@ En Jira, abrir el registro de auditoría de cada regla de automatización (`avis
 
 **Resultado obtenido y evidencia:** Tres ejecuciones, todas «Finalizado con éxito»: 17/11 23:52:22 `avisarCambioEstado` (SCRUM-1 pasó de En revisión a Finalizado), 23:53:50 `storypoints` (se creó SCRUM-9) y 23:55:06 `avisarCambioEstado` (SCRUM-9 pasó de Por hacer a En revisión). Las filas de la base de datos están en [CP-API-18](#cp-api-18).
 
-**Evidencia:** [IMG-20](#img-20), [IMG-21](#img-21)
+**Evidencia:**
+
+![IMG-20: Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.](imagenes/cp-int-12_jira-auditlog-cambio-estado.jpg)
+*IMG-20. Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.*
+
+![IMG-21: Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.](imagenes/cp-int-12_jira-auditlog-storypoints.jpg)
+*IMG-21. Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.*
 
 ---
 
@@ -1469,7 +1555,13 @@ En Jira, abrir el registro de auditoría de `avisarCambioEstado` y revisar las e
 | 28/10 09:55:03 Finalizado con éxito | 09:55:04 SCRUM-2: En curso → En revisión, 13 puntos |
 | 28/10 10:00:43 Finalizado con éxito | 10:00:44 SCRUM-5: Por hacer → En curso, 12 puntos |
 
-**Evidencia:** [IMG-22](#img-22), [IMG-18](#img-18)
+**Evidencia:**
+
+![IMG-22: Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.](imagenes/cp-int-13_jira-auditlog-octubre.jpg)
+*IMG-22. Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.*
+
+![IMG-18: Consulta 4: últimos 10 eventos de Jira guardados.](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg)
+*IMG-18. Consulta 4: últimos 10 eventos de Jira guardados.*
 
 ---
 
@@ -1478,7 +1570,7 @@ En Jira, abrir el registro de auditoría de `avisarCambioEstado` y revisar las e
 
 Cuatro consultas de solo lectura (no muestran claves) que se usan como evidencia de CP-API-16, CP-API-18, CP-INT-08 y CP-INT-11 a CP-INT-13. Ordenan por orden de llegada (`e.id`), así que el evento más reciente sale arriba. La hora que se ve no siempre es la de llegada al backend: en un commit es la hora del commit, en un PR su última actualización, en una revisión la hora de envío, en una tarea creada la hora de creación en Jira y en un cambio de estado la hora en que el aviso llegó al backend.
 
-**Consulta 1: últimos 10 eventos de GitHub y Jira, mezclados** (con el JSON recortado a 70 caracteres; muestra que de Jira solo se guardan clave, tipo, estados y puntos, y de GitHub hash, acción y líneas, sin mensaje del commit ni título de la tarea). Evidencia: [IMG-15](#img-15).
+**Consulta 1: últimos 10 eventos de GitHub y Jira, mezclados** (con el JSON recortado a 70 caracteres; muestra que de Jira solo se guardan clave, tipo, estados y puntos, y de GitHub hash, acción y líneas, sin mensaje del commit ni título de la tarea). Evidencia: [IMG-15](imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg).
 
 ```bash
 docker exec -i database sh -c 'psql -U $POSTGRES_USER -d $POSTGRES_DB -X -q -P pager=off' <<'SQL'
@@ -1490,7 +1582,7 @@ ORDER BY e.id DESC LIMIT 10;
 SQL
 ```
 
-**Consulta 2: los 10 últimos de cada fuente, juntos** (la columna `detalle` traduce cada evento a una frase; es la mejor captura para ver las dos integraciones a la vez). Evidencia: [IMG-16](#img-16).
+**Consulta 2: los 10 últimos de cada fuente, juntos** (la columna `detalle` traduce cada evento a una frase; es la mejor captura para ver las dos integraciones a la vez). Evidencia: [IMG-16](imagenes/cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg).
 
 ```bash
 docker exec -i database sh -c 'psql -U $POSTGRES_USER -d $POSTGRES_DB -X -q -P pager=off' <<'SQL'
@@ -1516,7 +1608,7 @@ ORDER BY fuente, id DESC;
 SQL
 ```
 
-**Consulta 3: solo GitHub** (15 últimos eventos). Evidencia: [IMG-17](#img-17).
+**Consulta 3: solo GitHub** (15 últimos eventos). Evidencia: [IMG-17](imagenes/cp-api-16_bd-consulta3_solo-github.jpg).
 
 ```bash
 docker exec -i database sh -c 'psql -U $POSTGRES_USER -d $POSTGRES_DB -X -q -P pager=off' <<'SQL'
@@ -1534,7 +1626,7 @@ ORDER BY e.id DESC LIMIT 15;
 SQL
 ```
 
-**Consulta 4: solo Jira** (10 últimos eventos; las dos últimas filas, U1-32 y U2-32, son datos del sembrado). Evidencia: [IMG-18](#img-18).
+**Consulta 4: solo Jira** (10 últimos eventos; las dos últimas filas, U1-32 y U2-32, son datos del sembrado). Evidencia: [IMG-18](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg).
 
 ```bash
 docker exec -i database sh -c 'psql -U $POSTGRES_USER -d $POSTGRES_DB -X -q -P pager=off' <<'SQL'
@@ -1576,11 +1668,9 @@ docker logs backend --since 5m 2>&1 | grep "ignorado"
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (inspeccionar payloads y la base de datos buscando audio, video, teclas o URL completas).* Evidencia relacionada: en [IMG-15](#img-15) se ve que de Jira solo se guardan clave, tipo, estados y puntos, y de GitHub hash, acción y líneas.
+*Pendiente de agregar: procedimiento (inspeccionar payloads y la base de datos buscando audio, video, teclas o URL completas).* Evidencia relacionada: en [IMG-15](imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg) se ve que de Jira solo se guardan clave, tipo, estados y puntos, y de GitHub hash, acción y líneas.
 
 **Resultado obtenido y evidencia:** *Pendiente de agregar: captura de la inspección.*
-
-**Evidencia:** [IMG-15](#img-15)
 
 ---
 
@@ -1599,11 +1689,9 @@ docker logs backend --since 5m 2>&1 | grep "ignorado"
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (consultar la vista de un equipo con menos de 4 integrantes; el frontend de [IMG-29](#img-29) muestra hoy un equipo de 2 integrantes) y captura.*
+*Pendiente de agregar: procedimiento (consultar la vista de un equipo con menos de 4 integrantes) y captura.*
 
 **Resultado obtenido y evidencia:** Se espera que falle (brecha probable: no se encontró la regla en el código). *Pendiente de agregar: captura.*
-
-**Evidencia:** [IMG-29](#img-29)
 
 ---
 
@@ -1647,9 +1735,7 @@ docker logs backend --since 5m 2>&1 | grep "ignorado"
 
 *Pendiente de agregar: procedimiento (silencio y luego conversación cerca del micrófono) y captura del monitor serie con el estado y el nivel en dB.*
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.* (Referencia parcial: [IMG-04](#img-04) muestra ventanas con estado `valido` y `ruido_leq` de ~80 dB.)
-
-**Evidencia:** [IMG-04](#img-04)
+**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.* (Referencia parcial: [IMG-04](imagenes/cp-rui-13_intervalo-envio-5000ms.png) muestra ventanas con estado `valido` y `ruido_leq` de ~80 dB.)
 
 ---
 
@@ -1668,11 +1754,9 @@ docker logs backend --since 5m 2>&1 | grep "ignorado"
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento y captura.* Referencia parcial: [IMG-01](#img-01) y [IMG-02](#img-02) muestran el aviso «nivel por debajo del piso del microfono (~33 dB): valor poco fiable».
+*Pendiente de agregar: procedimiento y captura.* Referencia parcial: [IMG-01](imagenes/cp-cap-01_lectura-ambiental-publicada.png) y [IMG-02](imagenes/cp-cap-03_dht-descartado.png) muestran el aviso «nivel por debajo del piso del microfono (~33 dB): valor poco fiable».
 
 **Resultado obtenido y evidencia:** *Pendiente de agregar: captura dedicada.*
-
-**Evidencia:** [IMG-01](#img-01)
 
 ---
 
@@ -1737,7 +1821,10 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 **Resultado obtenido y evidencia:** Las ventanas consecutivas muestran `ruido_leq` alto y estable (98,1 → 111,6 → 112,5 → 113,7 dB SPL estimado, con `ruido_max` entre 100,9 y 115,4) y el estado de `ruido_max` pasa a `sospechoso` por el nivel casi constante. *Observación: en esta captura el intervalo configurado es `interval_ms` = 3000, no 5000; el caso se cumple igual, pero conviene anotar la configuración usada.*
 
-**Evidencia:** [IMG-05](#img-05)
+**Evidencia:**
+
+![IMG-05: Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).](imagenes/cp-rui-05_ruido-sostenido.png)
+*IMG-05. Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).*
 
 ---
 
@@ -1840,11 +1927,9 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (Wi-Fi apagado un minuto y luego restablecido) y captura.* Relacionado: [IMG-03](#img-03).
+*Pendiente de agregar: procedimiento (Wi-Fi apagado un minuto y luego restablecido) y captura.* Relacionado: [IMG-03](imagenes/cp-com-01_wifi-caido-lectura-descartada.png).
 
 **Resultado obtenido y evidencia:** Se espera que falle (el firmware descarta las lecturas sin conexión). *Pendiente de agregar: captura.*
-
-**Evidencia:** [IMG-03](#img-03)
 
 ---
 
@@ -1865,9 +1950,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 *Pendiente de agregar: revisión de la configuración I²S del firmware (fragmento de código o captura).*
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.* Referencia parcial: `muestras_audio` ≈ 80 000 por ventana de 5 s en [IMG-04](#img-04), coherente con 16 kHz.
-
-**Evidencia:** [IMG-04](#img-04)
+**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.* Referencia parcial: `muestras_audio` ≈ 80 000 por ventana de 5 s en [IMG-04](imagenes/cp-rui-13_intervalo-envio-5000ms.png), coherente con 16 kHz.
 
 ---
 
@@ -1911,7 +1994,10 @@ Con el ESP32 conectado, observar el monitor serie y comparar las marcas de tiemp
 
 **Resultado obtenido y evidencia:** La captura muestra tres mensajes consecutivos con `interval_ms` = 5000: `ts` 00:36:11, 00:36:16 y 00:36:21 (5 s de separación) y `uptime_ms` 9174, 14173 y 19172 (≈ 4999 ms entre mensajes), con `muestras_audio` ≈ 80 000. Cumple ±200 ms en las 3 muestras. *Pendiente de agregar: la medición sobre los 100 registros consecutivos con las marcas de llegada en la base de datos.*
 
-**Evidencia:** [IMG-04](#img-04)
+**Evidencia:**
+
+![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
+*IMG-04. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
 
 ---
 
@@ -1951,11 +2037,410 @@ Con el ESP32 conectado, observar el monitor serie y comparar las marcas de tiemp
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento y consulta SQL (ruido y temperatura de un mismo mensaje con la misma hora de llegada).* Referencia parcial: [IMG-04](#img-04) muestra temperatura, humedad y ruido en el mismo mensaje.
+*Pendiente de agregar: procedimiento y consulta SQL (ruido y temperatura de un mismo mensaje con la misma hora de llegada).* Referencia parcial: [IMG-04](imagenes/cp-rui-13_intervalo-envio-5000ms.png) muestra temperatura, humedad y ruido en el mismo mensaje.
 
 **Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
 
-**Evidencia:** [IMG-04](#img-04)
+---
+
+## 8. Rendimiento y escalabilidad
+
+<a id="cp-ren-01"></a>
+### CP-REN-01: Uso de CPU (M-01)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+
+**Descripción de la prueba:** Medir el uso de CPU del servidor (contenedores) en reposo y bajo carga.
+
+**Entrada:** `docker stats` cada ≈2 s: 60 s en reposo y durante cada prueba de carga; se reportan mediana y máximo.
+
+**Resultado esperado:** Sin meta numérica (línea base para comparar con futuras versiones del MVP).
+
+**Cómo se ejecuta:**
+
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Herramienta: `docker stats`. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** Reposo: 0,1 %; con 100 ESP32 (20 mensajes/s): 5,5 %; con 500 ESP32: 18,7 %; API con carga: 75 % (de 4 vCPU). La CPU crece casi en proporción a la tasa de mensajes y la base de datos consume más que el backend (a 500 mensajes/s: 41,7 % frente a 28,9 %). **Línea base.**
+
+---
+
+<a id="cp-ren-02"></a>
+### CP-REN-02: Uso de memoria (M-02)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+
+**Descripción de la prueba:** Medir el uso de memoria de los contenedores en reposo y bajo carga.
+
+**Entrada:** `docker stats` cada ≈2 s: 60 s en reposo y durante cada prueba de carga.
+
+**Resultado esperado:** Sin meta numérica (línea base).
+
+**Cómo se ejecuta:**
+
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Herramienta: `docker stats`. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** Reposo: 244 MiB; pico con carga: 422 MiB (11 % de 3,77 GiB). La memoria apenas cambia con la carga (de 344 a 390 MiB). **Línea base.**
+
+---
+
+<a id="cp-ren-03"></a>
+### CP-REN-03: Consumo energético del ESP32 y efecto de la frecuencia de muestreo (M-03)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | 🟡 Ejecutada parcialmente |
+
+**Descripción de la prueba:** Estimar el consumo del ESP32 y verificar si la frecuencia de muestreo de audio lo afecta.
+
+**Entrada:** Estimación con la hoja de datos de Espressif (no se dispone de medidor USB), entre 8 y 32 kHz.
+
+**Resultado esperado:** Sin meta numérica (línea base).
+
+**Cómo se ejecuta:**
+
+Estimación a partir de la hoja de datos del ESP32 (no hay medidor USB). *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** Estimado: ≈ 80 mA promedio (rango 60 a 120 mA), ≈ 1,3 J por mensaje y ≈ 6,3 Wh/día. Entre 8 y 32 kHz la corriente varía menos de 1 mA (< 1,5 %). **Línea base (estimación, sin medición real).**
+
+---
+
+<a id="cp-ren-04"></a>
+### CP-REN-04: Tráfico de red generado por la ingesta (M-04)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+
+**Descripción de la prueba:** Calcular el tráfico que genera cada dispositivo.
+
+**Entrada:** Tamaño medido del mensaje multiplicado por 720 envíos/h.
+
+**Resultado esperado:** Sin meta numérica (línea base).
+
+**Cómo se ejecuta:**
+
+Cálculo: tamaño medido del mensaje × 720 envíos/h. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** 172 B por lectura; ≈ 3,2 MB/día por dispositivo. **Línea base.**
+
+---
+
+<a id="cp-ren-05"></a>
+### CP-REN-05: Latencia extremo a extremo de la ingesta MQTT (M-05)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | 🟡 Ejecutada parcialmente |
+
+**Descripción de la prueba:** Medir el tiempo entre la publicación de una lectura y su registro en la base de datos.
+
+**Entrada:** Dispositivo simulado (misma carga que el firmware) y ESP32 real; latencia = hora de la fila en `events` − `utc_ms` publicado.
+
+**Resultado esperado:** RTT p95 ≤ 100 ms hacia el VPS (Actividad 2).
+
+**Cómo se ejecuta:**
+
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Para el ESP32 real: latencia = hora de la fila en la BD − `utc_ms` impreso por el monitor serie (solo 10 muestras). *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** Local (simulado): mediana 4,6 ms y p95 11,3 ms, sin WiFi ni TLS. Con el ESP32 real: mediana ≈ 175 ms (n = 10). **Parcial:** falta medir hacia el VPS desde Colombia frente a la meta de RTT p95 ≤ 100 ms.
+
+---
+
+<a id="cp-ren-06"></a>
+### CP-REN-06: Pérdida de paquetes (M-06)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-04 | 🟡 Ejecutada parcialmente |
+
+**Descripción de la prueba:** Medir cuántos mensajes enviados no quedan guardados.
+
+**Entrada:** Se comparan las filas guardadas con los `lectura_id` enviados por el simulador.
+
+**Resultado esperado:** ≤ 1 % desde Colombia y ≤ 0,1 % entre contenedores.
+
+**Cómo se ejecuta:**
+
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** Local: 0 % de pérdida (0 de 24 720 mensajes). **Parcial:** falta medir hacia el VPS desde Colombia (meta ≤ 1 %).
+
+---
+
+<a id="cp-ren-07"></a>
+### CP-REN-07: Estabilidad MQTT: desconexiones y reconexiones (M-07)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-05 | 🟡 Ejecutada parcialmente |
+
+**Descripción de la prueba:** Verificar que la conexión MQTT se mantenga estable en el tiempo.
+
+**Entrada:** Registros del broker y del backend durante el periodo de observación.
+
+**Resultado esperado:** Disponibilidad mensual ≥ 99 %.
+
+**Cómo se ejecuta:**
+
+Revisión de los registros del broker y del backend. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** 0 desconexiones en 35,5 h. **Parcial:** falta completar el periodo de 30 días para validar la disponibilidad mensual ≥ 99 %.
+
+---
+
+<a id="cp-ren-08"></a>
+### CP-REN-08: Reconexión tras la caída del broker (M-08)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-04 | ✅ Ejecutada |
+
+**Descripción de la prueba:** Verificar que el sistema se recupere solo cuando el broker se cae.
+
+**Entrada:** `docker stop` del broker durante 10 s y `docker start`; se mide cuánto tarda en guardarse la primera lectura.
+
+**Resultado esperado:** Reconexión automática, sin reiniciar el backend.
+
+**Cómo se ejecuta:**
+
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. `docker stop` del broker durante 10 s y `docker start`. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** Con el simulador (reintento cada 3 s): 3,9 s hasta la primera lectura guardada, sin reiniciar el backend. En la prueba de corte de 10 s se perdieron las 15 lecturas enviadas en ese lapso (el ESP32 publica con QoS 0 y sin búfer). El firmware real usa espera creciente (tope 5 min). **Cumple.**
+
+---
+
+<a id="cp-ren-09"></a>
+### CP-REN-09: Tiempo de respuesta de la API (M-09)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+
+**Descripción de la prueba:** Medir mediana y p95 de la API de líder y gerente.
+
+**Entrada:** Script Node.js 22 con usuarios virtuales sin pausa a través de `nginx`: 6 rutas, 30 repeticiones con 1 usuario y luego 1, 10, 25, 50, 100 y 200 usuarios durante 20 s por nivel.
+
+**Resultado esperado:** p95 ≤ 3 s en consultas y ≤ 5 s en agregaciones.
+
+**Cómo se ejecuta:**
+
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Script Node.js 22 (`fetch`) con usuarios virtuales sin pausa, a través de `nginx`. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** p95 con 1 usuario: 97,8 ms; con 10 usuarios: 537 ms; con 25 usuarios: 1,2 s; con 50 usuarios: 1,8 s. Con 100 usuarios p95 = 3,9 s (supera los 3 s) y con 200 usuarios p95 = 5,7 s (supera los 5 s), siempre con 0 % de errores. El rendimiento se estabiliza en 36 a 38 peticiones/s desde 10 usuarios. **Cumple hasta 50 usuarios.**
+
+---
+
+<a id="cp-ren-10"></a>
+### CP-REN-10: Concurrencia soportada por la API (M-10)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+
+**Descripción de la prueba:** Verificar cuántos usuarios simultáneos soporta la API sin errores.
+
+**Entrada:** Mismo script de carga HTTP; toda respuesta distinta de 200 cuenta como error.
+
+**Resultado esperado:** 30 usuarios concurrentes.
+
+**Cómo se ejecuta:**
+
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Mismo script de carga HTTP que CP-REN-09. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** 50 usuarios con p95 de 1,8 s y 0 % de errores. **Cumple** (meta: 30 usuarios).
+
+---
+
+<a id="cp-ren-11"></a>
+### CP-REN-11: Procesamiento de eventos por segundo (M-11)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+
+**Descripción de la prueba:** Medir cuántos eventos por segundo guarda el backend.
+
+**Entrada:** Dispositivo simulado a tasa creciente (20, 100, 200 y 500 mensajes/s).
+
+**Resultado esperado:** Sin meta numérica (línea base).
+
+**Cómo se ejecuta:**
+
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Dispositivo simulado a tasa creciente. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** 200 eventos/s sin pérdida (equivalente a 1000 ESP32); máximo ≈ 251 eventos/s. **Línea base.**
+
+---
+
+<a id="cp-ren-12"></a>
+### CP-REN-12: Velocidad de actualización de datos en el dashboard (M-12)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+
+**Descripción de la prueba:** Determinar cuánto tarda un dato nuevo en ser visible en el dashboard.
+
+**Entrada:** Refresco de 30 s de la vista de Operación (código) sumado a las latencias medidas.
+
+**Resultado esperado:** Sin meta numérica (línea base).
+
+**Cómo se ejecuta:**
+
+Análisis del código de la vista de Operación sumado a las latencias medidas. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** Actualización cada 30 s; un dato nuevo es visible en ≤ 30,1 s. **Línea base.**
+
+---
+
+<a id="cp-ren-13"></a>
+### CP-REN-13: Tiempo de renderizado de gráficos (M-13)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06, RNF-07 | ✅ Ejecutada |
+
+**Descripción de la prueba:** Medir el tiempo en que se pintan las gráficas del dashboard.
+
+**Entrada:** Chrome sin interfaz controlado por CDP, caché desactivada: 15 repeticiones (carga del tablero del líder, clic en un integrante y clic en una dimensión hasta pintar sus 7 gráficas).
+
+**Resultado esperado:** ≤ 3 s.
+
+**Cómo se ejecuta:**
+
+Chrome sin interfaz controlado por CDP, caché desactivada, 15 repeticiones. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** 7 gráficas: mediana 0,14 s y máximo 1,2 s; el tablero completo se dibuja en una mediana de 0,7 s. **Cumple** (meta ≤ 3 s).
+
+---
+
+<a id="cp-ren-14"></a>
+### CP-REN-14: Estado puntual del contenedor Mosquitto en el VPS (M-14)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-05, RNF-06 | ✅ Ejecutada |
+
+**Descripción de la prueba:** Registrar una muestra del consumo del broker en producción.
+
+**Entrada:** `docker stats` sobre el contenedor Mosquitto del VPS (una sola muestra).
+
+**Resultado esperado:** Sin meta numérica (línea base).
+
+**Cómo se ejecuta:**
+
+`docker stats` sobre el contenedor Mosquitto en el VPS (una sola muestra). *Pendiente de agregar: captura de la salida de `docker stats`.*
+
+**Resultado obtenido y evidencia:** CPU: 0,02 %; memoria: 2,957 MiB de 11,65 GiB (0,02 %); NET I/O: 249 kB recibidos / 224 kB enviados; BLOCK I/O: 336 kB leídos / 0 B escritos; 1 proceso. Es una muestra puntual y no demuestra el comportamiento bajo carga sostenida. **Línea base.**
+
+---
+
+<a id="cp-ren-15"></a>
+### CP-REN-15: Escenario de carga base: 2 eventos/s (≈ 10 ESP32)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+
+**Descripción de la prueba:** Medir el sistema con carga mínima.
+
+**Entrada:** Simulador MQTT a 2 mensajes/s durante 60 s; 1 usuario en la API (prueba aparte).
+
+**Resultado esperado:** Entrega de todos los mensajes con latencias de milisegundos.
+
+**Cómo se ejecuta:**
+
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** 120 de 120 mensajes recibidos. Latencia mediana 4,6 ms y p95 11,3 ms. CPU total 1 %. API con 1 usuario: p95 97,8 ms.
+
+---
+
+<a id="cp-ren-16"></a>
+### CP-REN-16: Escenario de carga media: 20 eventos/s (≈ 100 ESP32)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+
+**Descripción de la prueba:** Medir el sistema con carga media.
+
+**Entrada:** Simulador MQTT a 20 mensajes/s durante 30 s; 10 usuarios en la API.
+
+**Resultado esperado:** Entrega de todos los mensajes sin degradación.
+
+**Cómo se ejecuta:**
+
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** 600 de 600 recibidos. Latencia mediana 4,4 ms y p95 12,2 ms. CPU total 5,4 %. API con 10 usuarios: p95 537 ms.
+
+---
+
+<a id="cp-ren-17"></a>
+### CP-REN-17: Escenario de carga alta: 100 eventos/s (≈ 500 ESP32)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+
+**Descripción de la prueba:** Medir el sistema con carga alta.
+
+**Entrada:** Simulador MQTT a 100 mensajes/s durante 30 s; 50 usuarios en la API.
+
+**Resultado esperado:** Sin pérdida; API con p95 ≤ 3 s.
+
+**Cómo se ejecuta:**
+
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** 3000 de 3000 recibidos. Latencia mediana 4,0 ms y p95 17,7 ms. CPU total 18,7 %. API con 50 usuarios: p95 1,8 s y 0 % de errores; cumple la meta de 3 s.
+
+---
+
+<a id="cp-ren-18"></a>
+### CP-REN-18: Escenario de carga muy alta: 200 eventos/s (≈ 1000 ESP32)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | 🟡 Ejecutada parcialmente |
+
+**Descripción de la prueba:** Identificar dónde empieza la degradación.
+
+**Entrada:** Simulador MQTT a 200 mensajes/s durante 30 s; 100 usuarios en la API.
+
+**Resultado esperado:** Sin pérdida; API con p95 ≤ 3 s.
+
+**Cómo se ejecuta:**
+
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** 6000 de 6000 recibidos. Latencia mediana 38 ms y p95 572 ms. CPU total 43,5 %. API con 100 usuarios: p95 3,9 s, **por encima de la meta de 3 s: aquí empieza la degradación.**
+
+---
+
+<a id="cp-ren-19"></a>
+### CP-REN-19: Escenario de estrés: 500 eventos/s (≈ 2500 ESP32)
+
+| Ámbito | Requerimientos | Estado |
+| --- | --- | --- |
+| Rendimiento y escalabilidad | RNF-06 | 🟡 Ejecutada parcialmente |
+
+**Descripción de la prueba:** Identificar el cuello de botella y el comportamiento al límite.
+
+**Entrada:** Simulador MQTT a 500 mensajes/s durante 30 s de envío; 200 usuarios en la API.
+
+**Resultado esperado:** Sin pérdida de mensajes; API con p95 ≤ 5 s.
+
+**Cómo se ejecuta:**
+
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+
+**Resultado obtenido y evidencia:** 15 000 de 15 000 recibidos, sin pérdida, pero el backend solo guarda ≈ 251 eventos/s: latencia mediana 19,5 s y p95 29,7 s por acumulación en cola. CPU total 70,7 % (base de datos 41,7 %, backend 28,9 %). API con 200 usuarios: p95 5,7 s, por encima de los 5 s fijados, con 0 % de errores. **Cuello de botella: la base de datos y el límite de un solo hilo del backend (dos consultas por mensaje).**
 
 ---
 
@@ -1967,211 +2452,49 @@ Con el ESP32 conectado, observar el monitor serie y comparar las marcas de tiemp
 - **Brechas CP-CAP-03 y CP-COM-01:** el firmware descarta la lectura completa si falla el DHT o si no hay conexión MQTT; no hay búfer local ni se envía el estado de error al backend.
 - **Revisiones de GitHub:** `pr_comment_density` queda en `null` porque el aviso no trae el número de comentarios.
 - **Puntos de Jira:** solo se leen al crear la tarea y al cambiar de estado.
-- **Versiones de firmware:** [IMG-01](#img-01) muestra un mensaje con `lectura_id` y `ruido_raw`, mientras que [IMG-04](#img-04) e [IMG-05](#img-05) (nodo v1.1) muestran `ts`, `seq`, `ruido_leq`, `ruido_max` y estados por variable. Conviene confirmar cuál es el formato vigente antes de ejecutar CP-INT-04 y CP-INT-09.
-- **Rendimiento:** las métricas de latencia, concurrencia y escalabilidad (Actividad 5) no forman parte de este catálogo; sus resultados están en `pruebas/rendimiento`.
+- **Versiones de firmware:** [IMG-01](imagenes/cp-cap-01_lectura-ambiental-publicada.png) muestra un mensaje con `lectura_id` y `ruido_raw`, mientras que [IMG-04](imagenes/cp-rui-13_intervalo-envio-5000ms.png) e [IMG-05](imagenes/cp-rui-05_ruido-sostenido.png) (nodo v1.1) muestran `ts`, `seq`, `ruido_leq`, `ruido_max` y estados por variable. Conviene confirmar cuál es el formato vigente antes de ejecutar CP-INT-04 y CP-INT-09.
+- **Rendimiento:** el sistema cumple las metas medidas en el uso esperado (≈ 1,4 lecturas/s). La degradación aparece entre 100 y 200 mensajes/s y se vuelve crítica a 500; el cuello de botella es la base de datos junto con el hilo único del backend. Quedan pendientes las mediciones hacia el VPS desde Colombia y el periodo de 30 días de disponibilidad (CP-REN-05 a CP-REN-07).
 
 ### Cambios de numeración respecto a la presentación final
 
 - La presentación numeraba las pruebas por diapositiva (1, 2, 3, 5, 6, 7, 09, 09…) con saltos y repeticiones. En este documento solo se usan los IDs `CP-AMB-NN`.
 - **Casos nuevos** (no estaban en el informe de la Actividad 3): `CP-CAP-04` (lectura atípica), `CP-DSH-05` (eventos de Jira en el frontend), `CP-INT-11` (entregas del webhook de GitHub), `CP-INT-12` (reglas de Jira) y `CP-INT-13` (ejecuciones de octubre). Hay que agregarlos al informe de la Actividad 3 y a su matriz de validación.
 - La diapositiva «Lectura de sensores sin datos (desconexión)» mostraba la caída de WiFi, por lo que su captura se asoció a `CP-COM-01`; `CP-RUI-08` (SCK/WS desconectado) queda pendiente de captura.
+- **Rendimiento:** se agregaron `CP-REN-01` a `CP-REN-14` a partir de las métricas M-01 a M-14 de la Actividad 5 (mismo número) y `CP-REN-15` a `CP-REN-19` para los cinco escenarios de carga.
 - Las diapositivas de GitHub y Jira, que no tenían ID, se asociaron a `CP-INT-11`, `CP-API-16`, `CP-INT-12`, `CP-API-18`, `CP-DSH-05` y `CP-INT-13`.
 - Las diapositivas «Intervalo de envío constante» (dos veces) y «Ruido sostenido» (dos veces) estaban duplicadas; se consolidaron en `CP-RUI-13` y `CP-RUI-05`.
 
 ---
 
 <a id="media"></a>
-## Media (imágenes de evidencia)
+## Media (índice de imágenes de evidencia)
 
-Todas las imágenes están en [`imagenes/`](imagenes/) y se nombran con el ID del caso que evidencian: `cp-<ámbito>-<NN>_<descripción>` (si sirven a varios casos, se encadenan los números, p. ej. `cp-api-01-02_...`; las de contexto empiezan con `contexto_`). Cada caso enlaza a su `IMG-NN`.
+Las imágenes están en [`imagenes/`](imagenes/) y se muestran dentro de cada caso. Se nombran con el ID del caso que evidencian: `cp-<ámbito>-<NN>_<descripción>` (si sirven a varios casos se encadenan los números, p. ej. `cp-api-01-02_...`). Esta tabla es solo un índice.
 
 | IMG | Archivo | Casos que la usan |
 | --- | --- | --- |
-| [IMG-01](#img-01) | `cp-cap-01_lectura-ambiental-publicada.png` | [CP-CAP-01](#cp-cap-01), [CP-INT-01](#cp-int-01), [CP-RUI-02](#cp-rui-02) |
-| [IMG-02](#img-02) | `cp-cap-03_dht-descartado.png` | [CP-CAP-03](#cp-cap-03) |
-| [IMG-03](#img-03) | `cp-com-01_wifi-caido-lectura-descartada.png` | [CP-COM-01](#cp-com-01), [CP-RUI-10](#cp-rui-10) |
-| [IMG-04](#img-04) | `cp-rui-13_intervalo-envio-5000ms.png` | [CP-INT-09](#cp-int-09), [CP-RUI-01](#cp-rui-01), [CP-RUI-11](#cp-rui-11), [CP-RUI-13](#cp-rui-13), [CP-RUI-15](#cp-rui-15) |
-| [IMG-05](#img-05) | `cp-rui-05_ruido-sostenido.png` | [CP-RUI-05](#cp-rui-05) |
-| [IMG-06](#img-06) | `cp-api_preparacion-terminal.jpg` | Preparación |
-| [IMG-07](#img-07) | `cp-api-01-02_inicio-de-sesion.jpg` | [CP-API-01](#cp-api-01), [CP-API-02](#cp-api-02) |
-| [IMG-08](#img-08) | `cp-api-04_acceso-sin-sesion.jpg` | [CP-API-04](#cp-api-04) |
-| [IMG-09](#img-09) | `cp-api-07_roles.jpg` | [CP-API-07](#cp-api-07) |
-| [IMG-10](#img-10) | `cp-api-05-06_clave-temporal.jpg` | [CP-API-05](#cp-api-05), [CP-API-06](#cp-api-06) |
-| [IMG-11](#img-11) | `cp-api-09-10_ingesta-protegida.jpg` | [CP-API-09](#cp-api-09), [CP-API-10](#cp-api-10) |
-| [IMG-12](#img-12) | `cp-api-23_campos-no-permitidos.jpg` | [CP-API-23](#cp-api-23) |
-| [IMG-13](#img-13) | `cp-api-20_persistencia-reinicio.jpg` | [CP-API-20](#cp-api-20) |
-| [IMG-14](#img-14) | `cp-api_limpieza-datos-de-prueba.jpg` | Limpieza |
-| [IMG-15](#img-15) | `cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg` | [CP-API-16](#cp-api-16), [CP-API-18](#cp-api-18), [CP-PRI-01](#cp-pri-01) |
-| [IMG-16](#img-16) | `cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg` | [CP-API-16](#cp-api-16), [CP-API-18](#cp-api-18) |
-| [IMG-17](#img-17) | `cp-api-16_bd-consulta3_solo-github.jpg` | [CP-API-16](#cp-api-16), [CP-INT-08](#cp-int-08) |
-| [IMG-18](#img-18) | `cp-api-18_bd-consulta4_solo-jira.jpg` | [CP-API-18](#cp-api-18), [CP-INT-13](#cp-int-13) |
-| [IMG-19](#img-19) | `cp-int-11_github-recent-deliveries.jpg` | [CP-INT-11](#cp-int-11) |
-| [IMG-20](#img-20) | `cp-int-12_jira-auditlog-cambio-estado.jpg` | [CP-INT-12](#cp-int-12) |
-| [IMG-21](#img-21) | `cp-int-12_jira-auditlog-storypoints.jpg` | [CP-INT-12](#cp-int-12) |
-| [IMG-22](#img-22) | `cp-int-13_jira-auditlog-octubre.jpg` | [CP-INT-13](#cp-int-13) |
-| [IMG-23](#img-23) | `cp-dsh-05_front-jira-creacion-issue.jpg` | [CP-DSH-05](#cp-dsh-05) |
-| [IMG-24](#img-24) | `cp-dsh-05_front-jira-actualizacion-1.jpg` | [CP-DSH-05](#cp-dsh-05) |
-| [IMG-25](#img-25) | `cp-dsh-05_front-jira-actualizacion-2.jpg` | [CP-DSH-05](#cp-dsh-05) |
-| [IMG-26](#img-26) | `contexto_marco-space.png` | Contexto |
-| [IMG-27](#img-27) | `contexto_despliegue-vps-oci.png` | [CP-INT-10](#cp-int-10) |
-| [IMG-28](#img-28) | `contexto_despliegue-general.png` | Contexto |
-| [IMG-29](#img-29) | `contexto_frontend-vista-lider.png` | [CP-DSH-01](#cp-dsh-01), [CP-PRI-02](#cp-pri-02) |
-
-### Captura de eventos y sensores
-
-<a id="img-01"></a>
-**IMG-01.** Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).
-
-![IMG-01: Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).](imagenes/cp-cap-01_lectura-ambiental-publicada.png)
-
-<a id="img-02"></a>
-**IMG-02.** Monitor serie: DHT descartado por TIMEOUT, lectura descartada y estado «falla» (CP-CAP-03).
-
-![IMG-02: Monitor serie: DHT descartado por TIMEOUT, lectura descartada y estado «falla» (CP-CAP-03).](imagenes/cp-cap-03_dht-descartado.png)
-
-<a id="img-03"></a>
-**IMG-03.** Monitor serie: WiFi caído y «Sin MQTT: lectura descartada» (CP-COM-01).
-
-![IMG-03: Monitor serie: WiFi caído y «Sin MQTT: lectura descartada» (CP-COM-01).](imagenes/cp-com-01_wifi-caido-lectura-descartada.png)
-
-<a id="img-04"></a>
-**IMG-04.** Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).
-
-![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
-
-<a id="img-05"></a>
-**IMG-05.** Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).
-
-![IMG-05: Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).](imagenes/cp-rui-05_ruido-sostenido.png)
-
-### Backend y APIs (pruebas 0 a 7 y limpieza)
-
-<a id="img-06"></a>
-**IMG-06.** Terminal SSH: preparación y lectura de claves sin mostrarlas (Paso 0).
-
-![IMG-06: Terminal SSH: preparación y lectura de claves sin mostrarlas (Paso 0).](imagenes/cp-api_preparacion-terminal.jpg)
-
-<a id="img-07"></a>
-**IMG-07.** Prueba 1: inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).
-
-![IMG-07: Prueba 1: inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).](imagenes/cp-api-01-02_inicio-de-sesion.jpg)
-
-<a id="img-08"></a>
-**IMG-08.** Prueba 2: sin token, token alterado y token vencido responden 401 (CP-API-04).
-
-![IMG-08: Prueba 2: sin token, token alterado y token vencido responden 401 (CP-API-04).](imagenes/cp-api-04_acceso-sin-sesion.jpg)
-
-<a id="img-09"></a>
-**IMG-09.** Prueba 3: cada rol solo entra a sus rutas (CP-API-07).
-
-![IMG-09: Prueba 3: cada rol solo entra a sus rutas (CP-API-07).](imagenes/cp-api-07_roles.jpg)
-
-<a id="img-10"></a>
-**IMG-10.** Prueba 4: clave temporal y política de claves (CP-API-05, CP-API-06).
-
-![IMG-10: Prueba 4: clave temporal y política de claves (CP-API-05, CP-API-06).](imagenes/cp-api-05-06_clave-temporal.jpg)
-
-<a id="img-11"></a>
-**IMG-11.** Prueba 5: ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).
-
-![IMG-11: Prueba 5: ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).](imagenes/cp-api-09-10_ingesta-protegida.jpg)
-
-<a id="img-12"></a>
-**IMG-12.** Prueba 6: FALLA esperada, el evento con título y descripción quedó guardado (CP-API-23).
-
-![IMG-12: Prueba 6: FALLA esperada, el evento con título y descripción quedó guardado (CP-API-23).](imagenes/cp-api-23_campos-no-permitidos.jpg)
-
-<a id="img-13"></a>
-**IMG-13.** Prueba 7: conteos iguales antes y después del reinicio (CP-API-20).
-
-![IMG-13: Prueba 7: conteos iguales antes y después del reinicio (CP-API-20).](imagenes/cp-api-20_persistencia-reinicio.jpg)
-
-<a id="img-14"></a>
-**IMG-14.** Limpieza: los dos conteos de datos de prueba quedan en 0.
-
-![IMG-14: Limpieza: los dos conteos de datos de prueba quedan en 0.](imagenes/cp-api_limpieza-datos-de-prueba.jpg)
-
-### Consultas a la base de datos (GitHub y Jira)
-
-<a id="img-15"></a>
-**IMG-15.** Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.
-
-![IMG-15: Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.](imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg)
-
-<a id="img-16"></a>
-**IMG-16.** Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.
-
-![IMG-16: Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.](imagenes/cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg)
-
-<a id="img-17"></a>
-**IMG-17.** Consulta 3: últimos 15 eventos de GitHub guardados.
-
-![IMG-17: Consulta 3: últimos 15 eventos de GitHub guardados.](imagenes/cp-api-16_bd-consulta3_solo-github.jpg)
-
-<a id="img-18"></a>
-**IMG-18.** Consulta 4: últimos 10 eventos de Jira guardados.
-
-![IMG-18: Consulta 4: últimos 10 eventos de Jira guardados.](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg)
-
-### GitHub: Recent Deliveries
-
-<a id="img-19"></a>
-**IMG-19.** GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).
-
-![IMG-19: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/cp-int-11_github-recent-deliveries.jpg)
-
-### Jira: registros de auditoría
-
-<a id="img-20"></a>
-**IMG-20.** Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.
-
-![IMG-20: Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.](imagenes/cp-int-12_jira-auditlog-cambio-estado.jpg)
-
-<a id="img-21"></a>
-**IMG-21.** Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.
-
-![IMG-21: Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.](imagenes/cp-int-12_jira-auditlog-storypoints.jpg)
-
-<a id="img-22"></a>
-**IMG-22.** Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.
-
-![IMG-22: Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.](imagenes/cp-int-13_jira-auditlog-octubre.jpg)
-
-### Frontend: eventos de Jira en «Últimos registros»
-
-<a id="img-23"></a>
-**IMG-23.** Frontend: creación de SCRUM-9 a las 23:53:49.
-
-![IMG-23: Frontend: creación de SCRUM-9 a las 23:53:49.](imagenes/cp-dsh-05_front-jira-creacion-issue.jpg)
-
-<a id="img-24"></a>
-**IMG-24.** Frontend: SCRUM-1 a Finalizado a las 23:52:22.
-
-![IMG-24: Frontend: SCRUM-1 a Finalizado a las 23:52:22.](imagenes/cp-dsh-05_front-jira-actualizacion-1.jpg)
-
-<a id="img-25"></a>
-**IMG-25.** Frontend: SCRUM-9 a En revisión a las 23:55:07.
-
-![IMG-25: Frontend: SCRUM-9 a En revisión a las 23:55:07.](imagenes/cp-dsh-05_front-jira-actualizacion-2.jpg)
-
-### Contexto: marco SPACE, despliegue y frontend
-
-<a id="img-26"></a>
-**IMG-26.** Marco SPACE (Forsgren et al., 2021).
-
-![IMG-26: Marco SPACE (Forsgren et al., 2021).](imagenes/contexto_marco-space.png)
-
-<a id="img-27"></a>
-**IMG-27.** Diagrama de despliegue en el VPS de Oracle Cloud.
-
-![IMG-27: Diagrama de despliegue en el VPS de Oracle Cloud.](imagenes/contexto_despliegue-vps-oci.png)
-
-<a id="img-28"></a>
-**IMG-28.** Diagrama de despliegue general (ESP32, PC del usuario, VPS).
-
-![IMG-28: Diagrama de despliegue general (ESP32, PC del usuario, VPS).](imagenes/contexto_despliegue-general.png)
-
-<a id="img-29"></a>
-**IMG-29.** Frontend: vista de líder «Mi equipo».
-
-![IMG-29: Frontend: vista de líder «Mi equipo».](imagenes/contexto_frontend-vista-lider.png)
+| IMG-01 | [`cp-cap-01_lectura-ambiental-publicada.png`](imagenes/cp-cap-01_lectura-ambiental-publicada.png) | [CP-CAP-01](#cp-cap-01) |
+| IMG-02 | [`cp-cap-03_dht-descartado.png`](imagenes/cp-cap-03_dht-descartado.png) | [CP-CAP-03](#cp-cap-03) |
+| IMG-03 | [`cp-com-01_wifi-caido-lectura-descartada.png`](imagenes/cp-com-01_wifi-caido-lectura-descartada.png) | [CP-COM-01](#cp-com-01) |
+| IMG-04 | [`cp-rui-13_intervalo-envio-5000ms.png`](imagenes/cp-rui-13_intervalo-envio-5000ms.png) | [CP-RUI-13](#cp-rui-13) |
+| IMG-05 | [`cp-rui-05_ruido-sostenido.png`](imagenes/cp-rui-05_ruido-sostenido.png) | [CP-RUI-05](#cp-rui-05) |
+| IMG-06 | [`cp-api_preparacion-terminal.jpg`](imagenes/cp-api_preparacion-terminal.jpg) | Preparación del entorno |
+| IMG-07 | [`cp-api-01-02_inicio-de-sesion.jpg`](imagenes/cp-api-01-02_inicio-de-sesion.jpg) | [CP-API-01](#cp-api-01), [CP-API-02](#cp-api-02) |
+| IMG-08 | [`cp-api-04_acceso-sin-sesion.jpg`](imagenes/cp-api-04_acceso-sin-sesion.jpg) | [CP-API-04](#cp-api-04) |
+| IMG-09 | [`cp-api-07_roles.jpg`](imagenes/cp-api-07_roles.jpg) | [CP-API-07](#cp-api-07) |
+| IMG-10 | [`cp-api-05-06_clave-temporal.jpg`](imagenes/cp-api-05-06_clave-temporal.jpg) | [CP-API-05](#cp-api-05), [CP-API-06](#cp-api-06) |
+| IMG-11 | [`cp-api-09-10_ingesta-protegida.jpg`](imagenes/cp-api-09-10_ingesta-protegida.jpg) | [CP-API-09](#cp-api-09), [CP-API-10](#cp-api-10) |
+| IMG-12 | [`cp-api-23_campos-no-permitidos.jpg`](imagenes/cp-api-23_campos-no-permitidos.jpg) | [CP-API-23](#cp-api-23) |
+| IMG-13 | [`cp-api-20_persistencia-reinicio.jpg`](imagenes/cp-api-20_persistencia-reinicio.jpg) | [CP-API-20](#cp-api-20) |
+| IMG-14 | [`cp-api_limpieza-datos-de-prueba.jpg`](imagenes/cp-api_limpieza-datos-de-prueba.jpg) | Limpieza |
+| IMG-15 | [`cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg`](imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg) | [CP-API-16](#cp-api-16) |
+| IMG-16 | [`cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg`](imagenes/cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg) | [CP-API-16](#cp-api-16) |
+| IMG-17 | [`cp-api-16_bd-consulta3_solo-github.jpg`](imagenes/cp-api-16_bd-consulta3_solo-github.jpg) | [CP-API-16](#cp-api-16), [CP-INT-08](#cp-int-08) |
+| IMG-18 | [`cp-api-18_bd-consulta4_solo-jira.jpg`](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg) | [CP-API-18](#cp-api-18), [CP-INT-13](#cp-int-13) |
+| IMG-19 | [`cp-int-11_github-recent-deliveries.jpg`](imagenes/cp-int-11_github-recent-deliveries.jpg) | [CP-INT-11](#cp-int-11) |
+| IMG-20 | [`cp-int-12_jira-auditlog-cambio-estado.jpg`](imagenes/cp-int-12_jira-auditlog-cambio-estado.jpg) | [CP-INT-12](#cp-int-12) |
+| IMG-21 | [`cp-int-12_jira-auditlog-storypoints.jpg`](imagenes/cp-int-12_jira-auditlog-storypoints.jpg) | [CP-INT-12](#cp-int-12) |
+| IMG-22 | [`cp-int-13_jira-auditlog-octubre.jpg`](imagenes/cp-int-13_jira-auditlog-octubre.jpg) | [CP-INT-13](#cp-int-13) |
+| IMG-23 | [`cp-dsh-05_front-jira-creacion-issue.jpg`](imagenes/cp-dsh-05_front-jira-creacion-issue.jpg) | [CP-DSH-05](#cp-dsh-05) |
+| IMG-24 | [`cp-dsh-05_front-jira-actualizacion-1.jpg`](imagenes/cp-dsh-05_front-jira-actualizacion-1.jpg) | [CP-DSH-05](#cp-dsh-05) |
+| IMG-25 | [`cp-dsh-05_front-jira-actualizacion-2.jpg`](imagenes/cp-dsh-05_front-jira-actualizacion-2.jpg) | [CP-DSH-05](#cp-dsh-05) |
