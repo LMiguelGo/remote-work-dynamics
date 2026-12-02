@@ -62,16 +62,16 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | **Resultado esperado** | Respuesta o comportamiento correcto del sistema |
 | **Cómo se ejecuta** | Comandos o procedimiento, o *Pendiente de agregar* |
 | **Resultado y evidencia** | Lo observado y las imágenes (`IMG-NN`) que lo respaldan |
-| **Estado** | ✅ Ejecutada · ⚠️ Ejecutada (brecha confirmada) · 🟡 Ejecutada parcialmente · ⏳ Pendiente |
+| **Estado** | Ejecutada · Ejecutada (brecha confirmada) · Ejecutada parcialmente · Pendiente |
 
 ## Resumen de estado
 
 | Estado | Casos |
 | --- | --- |
-| ✅ Ejecutada | 29 |
-| ⚠️ Ejecutada (brecha confirmada) | 4 |
-| 🟡 Ejecutada parcialmente | 8 |
-| ⏳ Pendiente | 46 |
+| Ejecutada | 29 |
+| Ejecutada (brecha confirmada) | 4 |
+| Ejecutada parcialmente | 8 |
+| Pendiente | 46 |
 | **Total** | **87** |
 
 ## Lista de pruebas
@@ -79,100 +79,100 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | ID | Título | Req. | Estado |
 | --- | --- | --- | --- |
 | **Captura de eventos** | | | |
-| [CP-CAP-01](#cp-cap-01) | Recepción y almacenamiento de lectura ambiental | RF-01.2 | 🟡 Ejecutada parcialmente |
-| [CP-CAP-02](#cp-cap-02) | Captura de un evento simulado de GitHub (Pull Request cerrado) | RF-01.3 | ⏳ Pendiente |
-| [CP-CAP-03](#cp-cap-03) | Lectura inválida del DHT (brecha conocida) | RF-01.2, RNF-04 | ⚠️ Ejecutada (brecha confirmada) |
-| [CP-CAP-04](#cp-cap-04) | Lectura atípica del sensor (dentro de rango, poco habitual) | RF-01.2, RNF-04 | ⏳ Pendiente |
+| [CP-CAP-01](#cp-cap-01) | Recepción y almacenamiento de lectura ambiental | RF-01.2 | Ejecutada parcialmente |
+| [CP-CAP-02](#cp-cap-02) | Captura de un evento simulado de GitHub (Pull Request cerrado) | RF-01.3 | Pendiente |
+| [CP-CAP-03](#cp-cap-03) | Lectura inválida del DHT (brecha conocida) | RF-01.2, RNF-04 | Ejecutada (brecha confirmada) |
+| [CP-CAP-04](#cp-cap-04) | Lectura atípica del sensor (dentro de rango, poco habitual) | RF-01.2, RNF-04 | Pendiente |
 | **Comunicaciones** | | | |
-| [CP-COM-01](#cp-com-01) | Pérdida de conectividad (brecha conocida) | RF-01.8 | ⚠️ Ejecutada (brecha confirmada) |
-| [CP-COM-02](#cp-com-02) | Reconexión y retransmisión sin duplicados (brecha conocida) | RNF-04 | ⏳ Pendiente |
-| [CP-COM-03](#cp-com-03) | Credenciales inválidas en el broker | RNF-03 | ⏳ Pendiente |
-| [CP-COM-04](#cp-com-04) | Reintentos con espera creciente | RNF-04 | ⏳ Pendiente |
-| [CP-COM-05](#cp-com-05) | Ventana sin conexión (brecha conocida) | RF-01.8 | ⏳ Pendiente |
+| [CP-COM-01](#cp-com-01) | Pérdida de conectividad (brecha conocida) | RF-01.8 | Ejecutada (brecha confirmada) |
+| [CP-COM-02](#cp-com-02) | Reconexión y retransmisión sin duplicados (brecha conocida) | RNF-04 | Pendiente |
+| [CP-COM-03](#cp-com-03) | Credenciales inválidas en el broker | RNF-03 | Pendiente |
+| [CP-COM-04](#cp-com-04) | Reintentos con espera creciente | RNF-04 | Pendiente |
+| [CP-COM-05](#cp-com-05) | Ventana sin conexión (brecha conocida) | RF-01.8 | Pendiente |
 | **Backend y APIs** | | | |
-| [CP-API-01](#cp-api-01) | Inicio de sesión correcto | RF-09 | ✅ Ejecutada |
-| [CP-API-02](#cp-api-02) | Credenciales incorrectas | RF-09, RNF-03 | ✅ Ejecutada |
-| [CP-API-03](#cp-api-03) | Límite de intentos de inicio de sesión | RNF-03 | ⏳ Pendiente |
-| [CP-API-04](#cp-api-04) | Acceso sin sesión, con token alterado o vencido | RF-08, RF-09 | ✅ Ejecutada |
-| [CP-API-05](#cp-api-05) | Clave temporal sin cambiar | RF-09 | ✅ Ejecutada |
-| [CP-API-06](#cp-api-06) | Clave nueva débil (política de claves) | RF-09, RNF-03 | ✅ Ejecutada |
-| [CP-API-07](#cp-api-07) | Rol no autorizado | RF-08, RF-12 | ✅ Ejecutada |
-| [CP-API-08](#cp-api-08) | Persona de otro equipo | RF-12 | ⏳ Pendiente |
-| [CP-API-09](#cp-api-09) | Credenciales inválidas de conectores | RF-01.3, RNF-03 | ✅ Ejecutada |
-| [CP-API-10](#cp-api-10) | Lectura mal formada | RF-01.2, RF-02 | ✅ Ejecutada |
-| [CP-API-11](#cp-api-11) | Lectura fuera de rango físico (defecto probable) | RF-01.2, RF-02 | ⏳ Pendiente |
-| [CP-API-12](#cp-api-12) | Dispositivo no registrado | RF-01.2 | ⏳ Pendiente |
-| [CP-API-13](#cp-api-13) | Microencuesta fuera de escala | RF-01.7 | ⏳ Pendiente |
-| [CP-API-14](#cp-api-14) | Umbrales imposibles | RF-13 | ⏳ Pendiente |
-| [CP-API-15](#cp-api-15) | Lectura válida guardada | RF-01.2, RF-02 | ⏳ Pendiente |
-| [CP-API-16](#cp-api-16) | Aviso de GitHub guardado y asignado a la persona correcta | RF-01.3, RF-02 | ✅ Ejecutada |
-| [CP-API-17](#cp-api-17) | Cuenta de GitHub sin vincular | RF-01.3 | ⏳ Pendiente |
-| [CP-API-18](#cp-api-18) | Evento de Jira guardado (cambio de estado y puntos, sin texto de la tarea) | RF-01.4, RF-02 | ✅ Ejecutada |
-| [CP-API-19](#cp-api-19) | Jornada y microencuesta guardadas | RF-01.1, RF-01.7 | ⏳ Pendiente |
-| [CP-API-20](#cp-api-20) | Datos conservados tras reiniciar backend y base de datos | RF-02, RNF-04 | ✅ Ejecutada |
-| [CP-API-21](#cp-api-21) | Tipo de contenido no permitido | RNF-03 | ⏳ Pendiente |
-| [CP-API-22](#cp-api-22) | Límite de ingesta | RNF-03 | ⏳ Pendiente |
-| [CP-API-23](#cp-api-23) | Campos no permitidos en un evento (brecha conocida) | RNF-01 | ⚠️ Ejecutada (brecha confirmada) |
+| [CP-API-01](#cp-api-01) | Inicio de sesión correcto | RF-09 | Ejecutada |
+| [CP-API-02](#cp-api-02) | Credenciales incorrectas | RF-09, RNF-03 | Ejecutada |
+| [CP-API-03](#cp-api-03) | Límite de intentos de inicio de sesión | RNF-03 | Pendiente |
+| [CP-API-04](#cp-api-04) | Acceso sin sesión, con token alterado o vencido | RF-08, RF-09 | Ejecutada |
+| [CP-API-05](#cp-api-05) | Clave temporal sin cambiar | RF-09 | Ejecutada |
+| [CP-API-06](#cp-api-06) | Clave nueva débil (política de claves) | RF-09, RNF-03 | Ejecutada |
+| [CP-API-07](#cp-api-07) | Rol no autorizado | RF-08, RF-12 | Ejecutada |
+| [CP-API-08](#cp-api-08) | Persona de otro equipo | RF-12 | Pendiente |
+| [CP-API-09](#cp-api-09) | Credenciales inválidas de conectores | RF-01.3, RNF-03 | Ejecutada |
+| [CP-API-10](#cp-api-10) | Lectura mal formada | RF-01.2, RF-02 | Ejecutada |
+| [CP-API-11](#cp-api-11) | Lectura fuera de rango físico (defecto probable) | RF-01.2, RF-02 | Pendiente |
+| [CP-API-12](#cp-api-12) | Dispositivo no registrado | RF-01.2 | Pendiente |
+| [CP-API-13](#cp-api-13) | Microencuesta fuera de escala | RF-01.7 | Pendiente |
+| [CP-API-14](#cp-api-14) | Umbrales imposibles | RF-13 | Pendiente |
+| [CP-API-15](#cp-api-15) | Lectura válida guardada | RF-01.2, RF-02 | Pendiente |
+| [CP-API-16](#cp-api-16) | Aviso de GitHub guardado y asignado a la persona correcta | RF-01.3, RF-02 | Ejecutada |
+| [CP-API-17](#cp-api-17) | Cuenta de GitHub sin vincular | RF-01.3 | Pendiente |
+| [CP-API-18](#cp-api-18) | Evento de Jira guardado (cambio de estado y puntos, sin texto de la tarea) | RF-01.4, RF-02 | Ejecutada |
+| [CP-API-19](#cp-api-19) | Jornada y microencuesta guardadas | RF-01.1, RF-01.7 | Pendiente |
+| [CP-API-20](#cp-api-20) | Datos conservados tras reiniciar backend y base de datos | RF-02, RNF-04 | Ejecutada |
+| [CP-API-21](#cp-api-21) | Tipo de contenido no permitido | RNF-03 | Pendiente |
+| [CP-API-22](#cp-api-22) | Límite de ingesta | RNF-03 | Pendiente |
+| [CP-API-23](#cp-api-23) | Campos no permitidos en un evento (brecha conocida) | RNF-01 | Ejecutada (brecha confirmada) |
 | **Dashboards** | | | |
-| [CP-DSH-01](#cp-dsh-01) | Visualización por rol | RF-05 a RF-07 | ⏳ Pendiente |
-| [CP-DSH-02](#cp-dsh-02) | Actualización en tiempo real tras una nueva lectura | RNF-06 | ⏳ Pendiente |
-| [CP-DSH-03](#cp-dsh-03) | Interpretación de alertas | RF-13 | ⏳ Pendiente |
-| [CP-DSH-04](#cp-dsh-04) | Módulo de transparencia | RNF-02 | ⏳ Pendiente |
-| [CP-DSH-05](#cp-dsh-05) | Eventos de Jira en la tarjeta «Últimos registros» del frontend (caso nuevo) | RF-01.4, RF-05, RF-06 | ✅ Ejecutada |
+| [CP-DSH-01](#cp-dsh-01) | Visualización por rol | RF-05 a RF-07 | Pendiente |
+| [CP-DSH-02](#cp-dsh-02) | Actualización en tiempo real tras una nueva lectura | RNF-06 | Pendiente |
+| [CP-DSH-03](#cp-dsh-03) | Interpretación de alertas | RF-13 | Pendiente |
+| [CP-DSH-04](#cp-dsh-04) | Módulo de transparencia | RNF-02 | Pendiente |
+| [CP-DSH-05](#cp-dsh-05) | Eventos de Jira en la tarjeta «Últimos registros» del frontend (caso nuevo) | RF-01.4, RF-05, RF-06 | Ejecutada |
 | **Integración distribuida** | | | |
-| [CP-INT-01](#cp-int-01) | Flujo edge → nube → dashboard | RF-01 a RF-03 | ⏳ Pendiente |
-| [CP-INT-02](#cp-int-02) | Interoperabilidad con APIs externas | RF-01.3, RF-01.4 | ⏳ Pendiente |
-| [CP-INT-03](#cp-int-03) | Alineación temporal de fuentes | RF-02, RF-14 | ⏳ Pendiente |
-| [CP-INT-04](#cp-int-04) | Contrato del ruido edge → nube (brecha conocida) | RF-01.2, RF-02 | ⏳ Pendiente |
-| [CP-INT-05](#cp-int-05) | Equivalencia HTTP y MQTT | RF-01.2, RF-03 | ⏳ Pendiente |
-| [CP-INT-06](#cp-int-06) | Autenticación y permisos del broker por tópico | RNF-03 | ⏳ Pendiente |
-| [CP-INT-07](#cp-int-07) | Caída del broker y reconexión del backend | RNF-04 | ⏳ Pendiente |
-| [CP-INT-08](#cp-int-08) | Mensaje repetido (brecha conocida) | RF-01.8, RNF-04 | ⚠️ Ejecutada (brecha confirmada) |
-| [CP-INT-09](#cp-int-09) | Marca de tiempo de origen (brecha conocida) | RF-02, RF-14 | ⏳ Pendiente |
-| [CP-INT-10](#cp-int-10) | Flujo real al VPS con TLS (puerto 8883) | RF-01 a RF-03, RNF-03 | ⏳ Pendiente |
-| [CP-INT-11](#cp-int-11) | Entregas del webhook de GitHub al backend (caso nuevo) | RF-01.3, RNF-03 | ✅ Ejecutada |
-| [CP-INT-12](#cp-int-12) | Ejecuciones de las reglas de automatización de Jira (caso nuevo) | RF-01.4 | ✅ Ejecutada |
-| [CP-INT-13](#cp-int-13) | Ejecuciones anteriores de la regla de Jira en octubre (caso nuevo) | RF-01.4, RF-02 | ✅ Ejecutada |
+| [CP-INT-01](#cp-int-01) | Flujo edge → nube → dashboard | RF-01 a RF-03 | Pendiente |
+| [CP-INT-02](#cp-int-02) | Interoperabilidad con APIs externas | RF-01.3, RF-01.4 | Pendiente |
+| [CP-INT-03](#cp-int-03) | Alineación temporal de fuentes | RF-02, RF-14 | Pendiente |
+| [CP-INT-04](#cp-int-04) | Contrato del ruido edge → nube (brecha conocida) | RF-01.2, RF-02 | Pendiente |
+| [CP-INT-05](#cp-int-05) | Equivalencia HTTP y MQTT | RF-01.2, RF-03 | Pendiente |
+| [CP-INT-06](#cp-int-06) | Autenticación y permisos del broker por tópico | RNF-03 | Pendiente |
+| [CP-INT-07](#cp-int-07) | Caída del broker y reconexión del backend | RNF-04 | Pendiente |
+| [CP-INT-08](#cp-int-08) | Mensaje repetido (brecha conocida) | RF-01.8, RNF-04 | Ejecutada (brecha confirmada) |
+| [CP-INT-09](#cp-int-09) | Marca de tiempo de origen (brecha conocida) | RF-02, RF-14 | Pendiente |
+| [CP-INT-10](#cp-int-10) | Flujo real al VPS con TLS (puerto 8883) | RF-01 a RF-03, RNF-03 | Pendiente |
+| [CP-INT-11](#cp-int-11) | Entregas del webhook de GitHub al backend (caso nuevo) | RF-01.3, RNF-03 | Ejecutada |
+| [CP-INT-12](#cp-int-12) | Ejecuciones de las reglas de automatización de Jira (caso nuevo) | RF-01.4 | Ejecutada |
+| [CP-INT-13](#cp-int-13) | Ejecuciones anteriores de la regla de Jira en octubre (caso nuevo) | RF-01.4, RF-02 | Ejecutada |
 | **Privacidad, anonimización y errores operativos** | | | |
-| [CP-PRI-01](#cp-pri-01) | Ausencia de contenido prohibido | RNF-01 | ⏳ Pendiente |
-| [CP-PRI-02](#cp-pri-02) | Agregación mínima en equipos con menos de 4 integrantes (brecha probable) | RF-04, RF-10 | ⏳ Pendiente |
-| [CP-PRI-03](#cp-pri-03) | Caída de un conector | RNF-04 | ⏳ Pendiente |
+| [CP-PRI-01](#cp-pri-01) | Ausencia de contenido prohibido | RNF-01 | Pendiente |
+| [CP-PRI-02](#cp-pri-02) | Agregación mínima en equipos con menos de 4 integrantes (brecha probable) | RF-04, RF-10 | Pendiente |
+| [CP-PRI-03](#cp-pri-03) | Caída de un conector | RNF-04 | Pendiente |
 | **Sensor de ruido** | | | |
-| [CP-RUI-01](#cp-rui-01) | Ambiente normal | RF-01.2 | ⏳ Pendiente |
-| [CP-RUI-02](#cp-rui-02) | Por debajo del piso de ruido | RF-01.2, RF-13 | ⏳ Pendiente |
-| [CP-RUI-03](#cp-rui-03) | Saturación | RF-01.2 | ⏳ Pendiente |
-| [CP-RUI-04](#cp-rui-04) | Pico aislado | RF-01.2, RF-13 | ⏳ Pendiente |
-| [CP-RUI-05](#cp-rui-05) | Ruido sostenido | RF-01.2 | ✅ Ejecutada |
-| [CP-RUI-06](#cp-rui-06) | Micrófono desconectado | RF-01.2 | ⏳ Pendiente |
-| [CP-RUI-07](#cp-rui-07) | Canal mal configurado | RF-01.2 | ⏳ Pendiente |
-| [CP-RUI-08](#cp-rui-08) | Lectura I²S sin datos | RF-01.2 | ⏳ Pendiente |
-| [CP-RUI-09](#cp-rui-09) | Valor congelado | RF-01.2 | ⏳ Pendiente |
-| [CP-RUI-10](#cp-rui-10) | Hueco por falta de conexión (brecha conocida) | RF-01.8, RNF-04 | ⏳ Pendiente |
-| [CP-RUI-11](#cp-rui-11) | Frecuencia de audio | RF-01.2 | ⏳ Pendiente |
-| [CP-RUI-12](#cp-rui-12) | Configuración coherente | RF-01.2 | ⏳ Pendiente |
-| [CP-RUI-13](#cp-rui-13) | Intervalo de envío constante | RF-01.2 | 🟡 Ejecutada parcialmente |
-| [CP-RUI-14](#cp-rui-14) | Pérdida de audio por bloqueo | RF-01.2 | ⏳ Pendiente |
-| [CP-RUI-15](#cp-rui-15) | Alineación con el DHT | RF-01.2, RF-14 | ⏳ Pendiente |
+| [CP-RUI-01](#cp-rui-01) | Ambiente normal | RF-01.2 | Pendiente |
+| [CP-RUI-02](#cp-rui-02) | Por debajo del piso de ruido | RF-01.2, RF-13 | Pendiente |
+| [CP-RUI-03](#cp-rui-03) | Saturación | RF-01.2 | Pendiente |
+| [CP-RUI-04](#cp-rui-04) | Pico aislado | RF-01.2, RF-13 | Pendiente |
+| [CP-RUI-05](#cp-rui-05) | Ruido sostenido | RF-01.2 | Ejecutada |
+| [CP-RUI-06](#cp-rui-06) | Micrófono desconectado | RF-01.2 | Pendiente |
+| [CP-RUI-07](#cp-rui-07) | Canal mal configurado | RF-01.2 | Pendiente |
+| [CP-RUI-08](#cp-rui-08) | Lectura I²S sin datos | RF-01.2 | Pendiente |
+| [CP-RUI-09](#cp-rui-09) | Valor congelado | RF-01.2 | Pendiente |
+| [CP-RUI-10](#cp-rui-10) | Hueco por falta de conexión (brecha conocida) | RF-01.8, RNF-04 | Pendiente |
+| [CP-RUI-11](#cp-rui-11) | Frecuencia de audio | RF-01.2 | Pendiente |
+| [CP-RUI-12](#cp-rui-12) | Configuración coherente | RF-01.2 | Pendiente |
+| [CP-RUI-13](#cp-rui-13) | Intervalo de envío constante | RF-01.2 | Ejecutada parcialmente |
+| [CP-RUI-14](#cp-rui-14) | Pérdida de audio por bloqueo | RF-01.2 | Pendiente |
+| [CP-RUI-15](#cp-rui-15) | Alineación con el DHT | RF-01.2, RF-14 | Pendiente |
 | **Rendimiento y escalabilidad** | | | |
-| [CP-REN-01](#cp-ren-01) | Uso de CPU (M-01) | RNF-06 | ✅ Ejecutada |
-| [CP-REN-02](#cp-ren-02) | Uso de memoria (M-02) | RNF-06 | ✅ Ejecutada |
-| [CP-REN-03](#cp-ren-03) | Consumo energético del ESP32 y efecto de la frecuencia de muestreo (M-03) | RNF-06 | 🟡 Ejecutada parcialmente |
-| [CP-REN-04](#cp-ren-04) | Tráfico de red generado por la ingesta (M-04) | RNF-06 | ✅ Ejecutada |
-| [CP-REN-05](#cp-ren-05) | Latencia extremo a extremo de la ingesta MQTT (M-05) | RNF-06 | 🟡 Ejecutada parcialmente |
-| [CP-REN-06](#cp-ren-06) | Pérdida de paquetes (M-06) | RNF-04 | 🟡 Ejecutada parcialmente |
-| [CP-REN-07](#cp-ren-07) | Estabilidad MQTT: desconexiones y reconexiones (M-07) | RNF-05 | 🟡 Ejecutada parcialmente |
-| [CP-REN-08](#cp-ren-08) | Reconexión tras la caída del broker (M-08) | RNF-04 | ✅ Ejecutada |
-| [CP-REN-09](#cp-ren-09) | Tiempo de respuesta de la API (M-09) | RNF-06 | ✅ Ejecutada |
-| [CP-REN-10](#cp-ren-10) | Concurrencia soportada por la API (M-10) | RNF-06 | ✅ Ejecutada |
-| [CP-REN-11](#cp-ren-11) | Procesamiento de eventos por segundo (M-11) | RNF-06 | ✅ Ejecutada |
-| [CP-REN-12](#cp-ren-12) | Velocidad de actualización de datos en el dashboard (M-12) | RNF-06 | ✅ Ejecutada |
-| [CP-REN-13](#cp-ren-13) | Tiempo de renderizado de gráficos (M-13) | RNF-06, RNF-07 | ✅ Ejecutada |
-| [CP-REN-14](#cp-ren-14) | Estado puntual del contenedor Mosquitto en el VPS (M-14) | RNF-05, RNF-06 | ✅ Ejecutada |
-| [CP-REN-15](#cp-ren-15) | Escenario de carga base: 2 eventos/s (≈ 10 ESP32) | RNF-06 | ✅ Ejecutada |
-| [CP-REN-16](#cp-ren-16) | Escenario de carga media: 20 eventos/s (≈ 100 ESP32) | RNF-06 | ✅ Ejecutada |
-| [CP-REN-17](#cp-ren-17) | Escenario de carga alta: 100 eventos/s (≈ 500 ESP32) | RNF-06 | ✅ Ejecutada |
-| [CP-REN-18](#cp-ren-18) | Escenario de carga muy alta: 200 eventos/s (≈ 1000 ESP32) | RNF-06 | 🟡 Ejecutada parcialmente |
-| [CP-REN-19](#cp-ren-19) | Escenario de estrés: 500 eventos/s (≈ 2500 ESP32) | RNF-06 | 🟡 Ejecutada parcialmente |
+| [CP-REN-01](#cp-ren-01) | Uso de CPU (M-01) | RNF-06 | Ejecutada |
+| [CP-REN-02](#cp-ren-02) | Uso de memoria (M-02) | RNF-06 | Ejecutada |
+| [CP-REN-03](#cp-ren-03) | Consumo energético del ESP32 y efecto de la frecuencia de muestreo (M-03) | RNF-06 | Ejecutada parcialmente |
+| [CP-REN-04](#cp-ren-04) | Tráfico de red generado por la ingesta (M-04) | RNF-06 | Ejecutada |
+| [CP-REN-05](#cp-ren-05) | Latencia extremo a extremo de la ingesta MQTT (M-05) | RNF-06 | Ejecutada parcialmente |
+| [CP-REN-06](#cp-ren-06) | Pérdida de paquetes (M-06) | RNF-04 | Ejecutada parcialmente |
+| [CP-REN-07](#cp-ren-07) | Estabilidad MQTT: desconexiones y reconexiones (M-07) | RNF-05 | Ejecutada parcialmente |
+| [CP-REN-08](#cp-ren-08) | Reconexión tras la caída del broker (M-08) | RNF-04 | Ejecutada |
+| [CP-REN-09](#cp-ren-09) | Tiempo de respuesta de la API (M-09) | RNF-06 | Ejecutada |
+| [CP-REN-10](#cp-ren-10) | Concurrencia soportada por la API (M-10) | RNF-06 | Ejecutada |
+| [CP-REN-11](#cp-ren-11) | Procesamiento de eventos por segundo (M-11) | RNF-06 | Ejecutada |
+| [CP-REN-12](#cp-ren-12) | Velocidad de actualización de datos en el dashboard (M-12) | RNF-06 | Ejecutada |
+| [CP-REN-13](#cp-ren-13) | Tiempo de renderizado de gráficos (M-13) | RNF-06, RNF-07 | Ejecutada |
+| [CP-REN-14](#cp-ren-14) | Estado puntual del contenedor Mosquitto en el VPS (M-14) | RNF-05, RNF-06 | Ejecutada |
+| [CP-REN-15](#cp-ren-15) | Escenario de carga base: 2 eventos/s (≈ 10 ESP32) | RNF-06 | Ejecutada |
+| [CP-REN-16](#cp-ren-16) | Escenario de carga media: 20 eventos/s (≈ 100 ESP32) | RNF-06 | Ejecutada |
+| [CP-REN-17](#cp-ren-17) | Escenario de carga alta: 100 eventos/s (≈ 500 ESP32) | RNF-06 | Ejecutada |
+| [CP-REN-18](#cp-ren-18) | Escenario de carga muy alta: 200 eventos/s (≈ 1000 ESP32) | RNF-06 | Ejecutada parcialmente |
+| [CP-REN-19](#cp-ren-19) | Escenario de estrés: 500 eventos/s (≈ 2500 ESP32) | RNF-06 | Ejecutada parcialmente |
 
 ## Preparación del entorno de las pruebas de backend
 <a id="preparacion-entorno"></a>
@@ -240,7 +240,7 @@ rm -f "$R"; unset GC LC EC AC GT LT ET AT NT TMP ING VEN ALT
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Captura de eventos | RF-01.2 | 🟡 Ejecutada parcialmente |
+| Captura de eventos | RF-01.2 | Ejecutada parcialmente |
 
 **Descripción de la prueba:** Verificar que el sistema reciba y almacene ruido, temperatura y humedad del ESP32.
 
@@ -268,7 +268,7 @@ Alimentar el ESP32 (DHT22 + INMP441) con el firmware actual y observar el monito
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Captura de eventos | RF-01.3 | ⏳ Pendiente |
+| Captura de eventos | RF-01.3 | Pendiente |
 
 **Descripción de la prueba:** Verificar la captura de eventos de Pull Request.
 
@@ -289,7 +289,7 @@ Alimentar el ESP32 (DHT22 + INMP441) con el firmware actual y observar el monito
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Captura de eventos | RF-01.2, RNF-04 | ⚠️ Ejecutada (brecha confirmada) |
+| Captura de eventos | RF-01.2, RNF-04 | Ejecutada (brecha confirmada) |
 
 **Descripción de la prueba:** Verificar que una falla del sensor no se reporte como dato real.
 
@@ -315,7 +315,7 @@ Desconectar el sensor DHT22 (o provocar lecturas NaN consecutivas) con el ESP32 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Captura de eventos | RF-01.2, RNF-04 | ⏳ Pendiente |
+| Captura de eventos | RF-01.2, RNF-04 | Pendiente |
 
 **Descripción de la prueba:** Verificar el manejo de una lectura cuyo valor está dentro del rango físico permitido del sensor pero es poco habitual.
 
@@ -338,7 +338,7 @@ Desconectar el sensor DHT22 (o provocar lecturas NaN consecutivas) con el ESP32 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Comunicaciones | RF-01.8 | ⚠️ Ejecutada (brecha confirmada) |
+| Comunicaciones | RF-01.8 | Ejecutada (brecha confirmada) |
 
 **Descripción de la prueba:** Verificar el almacenamiento temporal local durante una caída de red.
 
@@ -364,7 +364,7 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Comunicaciones | RNF-04 | ⏳ Pendiente |
+| Comunicaciones | RNF-04 | Pendiente |
 
 **Descripción de la prueba:** Verificar el reenvío sin duplicados.
 
@@ -385,7 +385,7 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Comunicaciones | RNF-03 | ⏳ Pendiente |
+| Comunicaciones | RNF-03 | Pendiente |
 
 **Descripción de la prueba:** Verificar que un dispositivo no autorizado no pueda publicar.
 
@@ -406,7 +406,7 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Comunicaciones | RNF-04 | ⏳ Pendiente |
+| Comunicaciones | RNF-04 | Pendiente |
 
 **Descripción de la prueba:** Verificar que el ESP32 no sature la red ni bloquee la medición cuando el broker no responde.
 
@@ -427,7 +427,7 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Comunicaciones | RF-01.8 | ⏳ Pendiente |
+| Comunicaciones | RF-01.8 | Pendiente |
 
 **Descripción de la prueba:** Verificar si una lectura se conserva cuando la conexión cae justo al cerrarse la ventana de 5 s.
 
@@ -450,7 +450,7 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-09 | ✅ Ejecutada |
+| Backend y APIs | RF-09 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que una persona con usuario y clave válidos reciba su sesión.
 
@@ -490,7 +490,7 @@ echo "Mensaje que recibe el usuario: $m1"
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-09, RNF-03 | ✅ Ejecutada |
+| Backend y APIs | RF-09, RNF-03 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que el error no revele si el usuario existe.
 
@@ -516,7 +516,7 @@ Se ejecuta junto con CP-API-01 en la **Prueba 1** (ver el comando en [CP-API-01]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RNF-03 | ⏳ Pendiente |
+| Backend y APIs | RNF-03 | Pendiente |
 
 **Descripción de la prueba:** Verificar la protección contra intentos repetidos de adivinar la clave.
 
@@ -537,7 +537,7 @@ Se ejecuta junto con CP-API-01 en la **Prueba 1** (ver el comando en [CP-API-01]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-08, RF-09 | ✅ Ejecutada |
+| Backend y APIs | RF-08, RF-09 | Ejecutada |
 
 **Descripción de la prueba:** Verificar la protección de las rutas privadas.
 
@@ -574,7 +574,7 @@ c=$(pedir "$BASE/api/organizacion" -H "Authorization: Bearer $GT"); ver CP-API-0
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-09 | ✅ Ejecutada |
+| Backend y APIs | RF-09 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que la clave asignada por el administrador se cambie antes de usar el sistema.
 
@@ -618,7 +618,7 @@ c=$(pedir "$BASE/api/equipo" -H "Authorization: Bearer $NT"); ver CP-API-06 200 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-09, RNF-03 | ✅ Ejecutada |
+| Backend y APIs | RF-09, RNF-03 | Ejecutada |
 
 **Descripción de la prueba:** Verificar la política de claves.
 
@@ -644,7 +644,7 @@ Se ejecuta junto con CP-API-05 en la **Prueba 4** (ver el comando en [CP-API-05]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-08, RF-12 | ✅ Ejecutada |
+| Backend y APIs | RF-08, RF-12 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que cada rol solo entre a sus rutas.
 
@@ -680,7 +680,7 @@ c=$(pedir "$BASE/api/equipo" -H "Authorization: Bearer $LT"); ver CP-API-07 200 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-12 | ⏳ Pendiente |
+| Backend y APIs | RF-12 | Pendiente |
 
 **Descripción de la prueba:** Verificar la visibilidad por jerarquía del líder.
 
@@ -701,7 +701,7 @@ c=$(pedir "$BASE/api/equipo" -H "Authorization: Bearer $LT"); ver CP-API-07 200 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.3, RNF-03 | ✅ Ejecutada |
+| Backend y APIs | RF-01.3, RNF-03 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que solo los dispositivos y conectores autorizados puedan enviar datos.
 
@@ -741,7 +741,7 @@ c=$(mal 'esto no es JSON'); ver CP-API-10 400 "$c" "Cuerpo que no es JSON"
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.2, RF-02 | ✅ Ejecutada |
+| Backend y APIs | RF-01.2, RF-02 | Ejecutada |
 
 **Descripción de la prueba:** Verificar el rechazo de datos incompletos.
 
@@ -767,7 +767,7 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.2, RF-02 | ⏳ Pendiente |
+| Backend y APIs | RF-01.2, RF-02 | Pendiente |
 
 **Descripción de la prueba:** Verificar que no se guarden valores imposibles.
 
@@ -788,7 +788,7 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.2 | ⏳ Pendiente |
+| Backend y APIs | RF-01.2 | Pendiente |
 
 **Descripción de la prueba:** Verificar que no se guarden lecturas que no se pueden asignar a una persona.
 
@@ -809,7 +809,7 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.7 | ⏳ Pendiente |
+| Backend y APIs | RF-01.7 | Pendiente |
 
 **Descripción de la prueba:** Verificar la escala de 1 a 5.
 
@@ -830,7 +830,7 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-13 | ⏳ Pendiente |
+| Backend y APIs | RF-13 | Pendiente |
 
 **Descripción de la prueba:** Verificar la validación de los umbrales del empleado.
 
@@ -851,7 +851,7 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.2, RF-02 | ⏳ Pendiente |
+| Backend y APIs | RF-01.2, RF-02 | Pendiente |
 
 **Descripción de la prueba:** Verificar que una lectura correcta quede almacenada.
 
@@ -872,7 +872,7 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.3, RF-02 | ✅ Ejecutada |
+| Backend y APIs | RF-01.3, RF-02 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que un PR (y los commits y revisiones asociados) quede asignado a la persona correcta.
 
@@ -936,7 +936,7 @@ No se guarda el mensaje del commit, el título del PR ni el código: solo hash c
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.3 | ⏳ Pendiente |
+| Backend y APIs | RF-01.3 | Pendiente |
 
 **Descripción de la prueba:** Verificar que no se asigne actividad a una persona equivocada.
 
@@ -957,7 +957,7 @@ No se guarda el mensaje del commit, el título del PR ni el código: solo hash c
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.4, RF-02 | ✅ Ejecutada |
+| Backend y APIs | RF-01.4, RF-02 | Ejecutada |
 
 **Descripción de la prueba:** Verificar el registro de cambios de estado de una tarea.
 
@@ -1007,7 +1007,7 @@ Limitación conocida: SCRUM-9 se creó sin puntos y los 15 puntos aparecen en el
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.1, RF-01.7 | ⏳ Pendiente |
+| Backend y APIs | RF-01.1, RF-01.7 | Pendiente |
 
 **Descripción de la prueba:** Verificar el registro de lo que reporta el empleado.
 
@@ -1028,7 +1028,7 @@ Limitación conocida: SCRUM-9 se creó sin puntos y los 15 puntos aparecen en el
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-02, RNF-04 | ✅ Ejecutada |
+| Backend y APIs | RF-02, RNF-04 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que la información sobreviva a un reinicio del servidor.
 
@@ -1066,7 +1066,7 @@ c=$(iniciar "$GU" "$GC"); ver CP-API-20 200 "$c" "El gerente sigue entrando con 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RNF-03 | ⏳ Pendiente |
+| Backend y APIs | RNF-03 | Pendiente |
 
 **Descripción de la prueba:** Verificar que la ingesta solo acepte JSON.
 
@@ -1087,7 +1087,7 @@ c=$(iniciar "$GU" "$GC"); ver CP-API-20 200 "$c" "El gerente sigue entrando con 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RNF-03 | ⏳ Pendiente |
+| Backend y APIs | RNF-03 | Pendiente |
 
 **Descripción de la prueba:** Verificar la protección contra el envío masivo de lecturas.
 
@@ -1108,7 +1108,7 @@ c=$(iniciar "$GU" "$GC"); ver CP-API-20 200 "$c" "El gerente sigue entrando con 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RNF-01 | ⚠️ Ejecutada (brecha confirmada) |
+| Backend y APIs | RNF-01 | Ejecutada (brecha confirmada) |
 
 **Descripción de la prueba:** Verificar que no se guarde contenido personal (título y descripción de una tarea).
 
@@ -1143,7 +1143,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Dashboards | RF-05 a RF-07 | ⏳ Pendiente |
+| Dashboards | RF-05 a RF-07 | Pendiente |
 
 **Descripción de la prueba:** Verificar las vistas de Empleado, Líder y Gerente.
 
@@ -1164,7 +1164,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Dashboards | RNF-06 | ⏳ Pendiente |
+| Dashboards | RNF-06 | Pendiente |
 
 **Descripción de la prueba:** Verificar la actualización tras una nueva lectura.
 
@@ -1185,7 +1185,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Dashboards | RF-13 | ⏳ Pendiente |
+| Dashboards | RF-13 | Pendiente |
 
 **Descripción de la prueba:** Verificar el aviso por valores fuera de confort.
 
@@ -1206,7 +1206,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Dashboards | RNF-02 | ⏳ Pendiente |
+| Dashboards | RNF-02 | Pendiente |
 
 **Descripción de la prueba:** Verificar que el Empleado vea qué datos se capturan.
 
@@ -1227,7 +1227,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Dashboards | RF-01.4, RF-05, RF-06 | ✅ Ejecutada |
+| Dashboards | RF-01.4, RF-05, RF-06 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que los eventos de Jira guardados en la base de datos aparezcan en el frontend con la etiqueta «Nuevo», con la misma hora, la misma tarea y los mismos puntos.
 
@@ -1262,7 +1262,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-01 a RF-03 | ⏳ Pendiente |
+| Integración distribuida | RF-01 a RF-03 | Pendiente |
 
 **Descripción de la prueba:** Verificar el recorrido completo de un dato.
 
@@ -1283,7 +1283,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-01.3, RF-01.4 | ⏳ Pendiente |
+| Integración distribuida | RF-01.3, RF-01.4 | Pendiente |
 
 **Descripción de la prueba:** Verificar la consulta a GitHub o Jira.
 
@@ -1304,7 +1304,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-02, RF-14 | ⏳ Pendiente |
+| Integración distribuida | RF-02, RF-14 | Pendiente |
 
 **Descripción de la prueba:** Verificar que los datos de distintas fuentes se puedan cruzar en el tiempo.
 
@@ -1325,7 +1325,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-01.2, RF-02 | ⏳ Pendiente |
+| Integración distribuida | RF-01.2, RF-02 | Pendiente |
 
 **Descripción de la prueba:** Verificar que el ruido llegue a la base con el mismo valor que mide el firmware.
 
@@ -1346,7 +1346,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-01.2, RF-03 | ⏳ Pendiente |
+| Integración distribuida | RF-01.2, RF-03 | Pendiente |
 
 **Descripción de la prueba:** Verificar que las dos vías dejen el mismo evento.
 
@@ -1367,7 +1367,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RNF-03 | ⏳ Pendiente |
+| Integración distribuida | RNF-03 | Pendiente |
 
 **Descripción de la prueba:** Verificar que solo el dispositivo y el backend autorizados usen su tópico.
 
@@ -1388,7 +1388,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RNF-04 | ⏳ Pendiente |
+| Integración distribuida | RNF-04 | Pendiente |
 
 **Descripción de la prueba:** Verificar que el suscriptor se recupere solo.
 
@@ -1409,7 +1409,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-01.8, RNF-04 | ⚠️ Ejecutada (brecha confirmada) |
+| Integración distribuida | RF-01.8, RNF-04 | Ejecutada (brecha confirmada) |
 
 **Descripción de la prueba:** Verificar la ausencia de duplicados al retransmitir.
 
@@ -1435,7 +1435,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-02, RF-14 | ⏳ Pendiente |
+| Integración distribuida | RF-02, RF-14 | Pendiente |
 
 **Descripción de la prueba:** Verificar que el dato conserve la hora en que se midió.
 
@@ -1456,7 +1456,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-01 a RF-03, RNF-03 | ⏳ Pendiente |
+| Integración distribuida | RF-01 a RF-03, RNF-03 | Pendiente |
 
 **Descripción de la prueba:** Verificar el camino completo con cifrado.
 
@@ -1477,7 +1477,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-01.3, RNF-03 | ✅ Ejecutada |
+| Integración distribuida | RF-01.3, RNF-03 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que GitHub avise al backend cada push, cada pull request abierto o cerrado y cada revisión enviada, y que todas las entregas lleguen con la marca verde de entrega correcta.
 
@@ -1503,7 +1503,7 @@ En GitHub, abrir *Settings → Webhooks → Recent Deliveries* del repositorio y
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-01.4 | ✅ Ejecutada |
+| Integración distribuida | RF-01.4 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que la regla `avisarCambioEstado` se ejecute cada vez que una tarea cambia de estado, que la regla `storypoints` se ejecute cuando se crea una tarea y que las ejecuciones terminen con éxito.
 
@@ -1532,7 +1532,7 @@ En Jira, abrir el registro de auditoría de cada regla de automatización (`avis
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-01.4, RF-02 | ✅ Ejecutada |
+| Integración distribuida | RF-01.4, RF-02 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que las ejecuciones con éxito del 27 y el 28 de octubre también tengan su evento en la base de datos, y que los cambios de configuración de la regla no envíen ningún aviso.
 
@@ -1658,7 +1658,7 @@ docker logs backend --since 5m 2>&1 | grep "ignorado"
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Privacidad, anonimización y errores operativos | RNF-01 | ⏳ Pendiente |
+| Privacidad, anonimización y errores operativos | RNF-01 | Pendiente |
 
 **Descripción de la prueba:** Verificar que no se capture audio, video, teclas ni URL completas.
 
@@ -1679,7 +1679,7 @@ docker logs backend --since 5m 2>&1 | grep "ignorado"
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Privacidad, anonimización y errores operativos | RF-04, RF-10 | ⏳ Pendiente |
+| Privacidad, anonimización y errores operativos | RF-04, RF-10 | Pendiente |
 
 **Descripción de la prueba:** Verificar el umbral de anonimización en vistas de equipo.
 
@@ -1700,7 +1700,7 @@ docker logs backend --since 5m 2>&1 | grep "ignorado"
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Privacidad, anonimización y errores operativos | RNF-04 | ⏳ Pendiente |
+| Privacidad, anonimización y errores operativos | RNF-04 | Pendiente |
 
 **Descripción de la prueba:** Verificar que las demás dimensiones sigan operativas.
 
@@ -1723,7 +1723,7 @@ docker logs backend --since 5m 2>&1 | grep "ignorado"
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | ⏳ Pendiente |
+| Sensor de ruido | RF-01.2 | Pendiente |
 
 **Descripción de la prueba:** Verificar que los valores normales se reporten como válidos.
 
@@ -1744,7 +1744,7 @@ docker logs backend --since 5m 2>&1 | grep "ignorado"
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2, RF-13 | ⏳ Pendiente |
+| Sensor de ruido | RF-01.2, RF-13 | Pendiente |
 
 **Descripción de la prueba:** Verificar el aviso en el extremo inferior.
 
@@ -1765,7 +1765,7 @@ docker logs backend --since 5m 2>&1 | grep "ignorado"
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | ⏳ Pendiente |
+| Sensor de ruido | RF-01.2 | Pendiente |
 
 **Descripción de la prueba:** Verificar el aviso en el extremo superior.
 
@@ -1786,7 +1786,7 @@ docker logs backend --since 5m 2>&1 | grep "ignorado"
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2, RF-13 | ⏳ Pendiente |
+| Sensor de ruido | RF-01.2, RF-13 | Pendiente |
 
 **Descripción de la prueba:** Verificar que un pico no dispare una alerta por sí solo.
 
@@ -1807,7 +1807,7 @@ docker logs backend --since 5m 2>&1 | grep "ignorado"
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | ✅ Ejecutada |
+| Sensor de ruido | RF-01.2 | Ejecutada |
 
 **Descripción de la prueba:** Verificar el registro de ruido continuo.
 
@@ -1833,7 +1833,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | ⏳ Pendiente |
+| Sensor de ruido | RF-01.2 | Pendiente |
 
 **Descripción de la prueba:** Verificar que no se envíe 0 ni menos infinito.
 
@@ -1854,7 +1854,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | ⏳ Pendiente |
+| Sensor de ruido | RF-01.2 | Pendiente |
 
 **Descripción de la prueba:** Verificar la detección de un canal vacío.
 
@@ -1875,7 +1875,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | ⏳ Pendiente |
+| Sensor de ruido | RF-01.2 | Pendiente |
 
 **Descripción de la prueba:** Verificar el manejo de una lectura sin muestras.
 
@@ -1896,7 +1896,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | ⏳ Pendiente |
+| Sensor de ruido | RF-01.2 | Pendiente |
 
 **Descripción de la prueba:** Verificar la detección de un nivel que no varía.
 
@@ -1917,7 +1917,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.8, RNF-04 | ⏳ Pendiente |
+| Sensor de ruido | RF-01.8, RNF-04 | Pendiente |
 
 **Descripción de la prueba:** Verificar el búfer local del sensor.
 
@@ -1938,7 +1938,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | ⏳ Pendiente |
+| Sensor de ruido | RF-01.2 | Pendiente |
 
 **Descripción de la prueba:** Verificar la captura a 16 kHz.
 
@@ -1959,7 +1959,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | ⏳ Pendiente |
+| Sensor de ruido | RF-01.2 | Pendiente |
 
 **Descripción de la prueba:** Verificar que el cálculo use la frecuencia de captura.
 
@@ -1980,7 +1980,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | 🟡 Ejecutada parcialmente |
+| Sensor de ruido | RF-01.2 | Ejecutada parcialmente |
 
 **Descripción de la prueba:** Verificar el intervalo fijo de 5000 ms.
 
@@ -2006,7 +2006,7 @@ Con el ESP32 conectado, observar el monitor serie y comparar las marcas de tiemp
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | ⏳ Pendiente |
+| Sensor de ruido | RF-01.2 | Pendiente |
 
 **Descripción de la prueba:** Verificar que el envío no interrumpa la captura.
 
@@ -2027,7 +2027,7 @@ Con el ESP32 conectado, observar el monitor serie y comparar las marcas de tiemp
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2, RF-14 | ⏳ Pendiente |
+| Sensor de ruido | RF-01.2, RF-14 | Pendiente |
 
 **Descripción de la prueba:** Verificar que las series se puedan cruzar.
 
@@ -2050,7 +2050,7 @@ Con el ESP32 conectado, observar el monitor serie y comparar las marcas de tiemp
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Medir el uso de CPU del servidor (contenedores) en reposo y bajo carga.
 
@@ -2071,7 +2071,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Medir el uso de memoria de los contenedores en reposo y bajo carga.
 
@@ -2092,7 +2092,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | 🟡 Ejecutada parcialmente |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada parcialmente |
 
 **Descripción de la prueba:** Estimar el consumo del ESP32 y verificar si la frecuencia de muestreo de audio lo afecta.
 
@@ -2113,7 +2113,7 @@ Estimación a partir de la hoja de datos del ESP32 (no hay medidor USB). *Pendie
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Calcular el tráfico que genera cada dispositivo.
 
@@ -2134,7 +2134,7 @@ Cálculo: tamaño medido del mensaje × 720 envíos/h. *Pendiente de agregar: co
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | 🟡 Ejecutada parcialmente |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada parcialmente |
 
 **Descripción de la prueba:** Medir el tiempo entre la publicación de una lectura y su registro en la base de datos.
 
@@ -2155,7 +2155,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-04 | 🟡 Ejecutada parcialmente |
+| Rendimiento y escalabilidad | RNF-04 | Ejecutada parcialmente |
 
 **Descripción de la prueba:** Medir cuántos mensajes enviados no quedan guardados.
 
@@ -2176,7 +2176,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-05 | 🟡 Ejecutada parcialmente |
+| Rendimiento y escalabilidad | RNF-05 | Ejecutada parcialmente |
 
 **Descripción de la prueba:** Verificar que la conexión MQTT se mantenga estable en el tiempo.
 
@@ -2197,7 +2197,7 @@ Revisión de los registros del broker y del backend. *Pendiente de agregar: coma
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-04 | ✅ Ejecutada |
+| Rendimiento y escalabilidad | RNF-04 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que el sistema se recupere solo cuando el broker se cae.
 
@@ -2218,7 +2218,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Medir mediana y p95 de la API de líder y gerente.
 
@@ -2239,7 +2239,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Verificar cuántos usuarios simultáneos soporta la API sin errores.
 
@@ -2260,7 +2260,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Medir cuántos eventos por segundo guarda el backend.
 
@@ -2281,7 +2281,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Determinar cuánto tarda un dato nuevo en ser visible en el dashboard.
 
@@ -2302,7 +2302,7 @@ Análisis del código de la vista de Operación sumado a las latencias medidas. 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06, RNF-07 | ✅ Ejecutada |
+| Rendimiento y escalabilidad | RNF-06, RNF-07 | Ejecutada |
 
 **Descripción de la prueba:** Medir el tiempo en que se pintan las gráficas del dashboard.
 
@@ -2323,7 +2323,7 @@ Chrome sin interfaz controlado por CDP, caché desactivada, 15 repeticiones. *Pe
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-05, RNF-06 | ✅ Ejecutada |
+| Rendimiento y escalabilidad | RNF-05, RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Registrar una muestra del consumo del broker en producción.
 
@@ -2344,7 +2344,7 @@ Chrome sin interfaz controlado por CDP, caché desactivada, 15 repeticiones. *Pe
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Medir el sistema con carga mínima.
 
@@ -2365,7 +2365,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Medir el sistema con carga media.
 
@@ -2386,7 +2386,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | ✅ Ejecutada |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Medir el sistema con carga alta.
 
@@ -2407,7 +2407,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | 🟡 Ejecutada parcialmente |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada parcialmente |
 
 **Descripción de la prueba:** Identificar dónde empieza la degradación.
 
@@ -2428,7 +2428,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | 🟡 Ejecutada parcialmente |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada parcialmente |
 
 **Descripción de la prueba:** Identificar el cuello de botella y el comportamiento al límite.
 
