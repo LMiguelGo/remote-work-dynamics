@@ -9,7 +9,7 @@ Los casos se diseñaron en la Actividad 3 y se ejecutan y documentan en la Activ
 ```text
 pruebas/
 ├── PRUEBAS.md        # este documento
-├── imagenes/         # capturas de evidencia (img-NN_*.png|jpg), referenciadas desde la sección Media
+├── imagenes/         # capturas de evidencia (nombradas con el ID del caso, p. ej. cp-api-01-02_*.jpg), referenciadas desde la sección Media
 ├── scripts/          # scripts y resultados (hoy vacío; los comandos están dentro de este md)
 └── rendimiento/      # simulador y datos crudos de la Actividad 5 (si ya existe en el repositorio)
 ```
@@ -1983,195 +1983,195 @@ Con el ESP32 conectado, observar el monitor serie y comparar las marcas de tiemp
 <a id="media"></a>
 ## Media (imágenes de evidencia)
 
-Todas las imágenes están en [`imagenes/`](imagenes/) y se nombran `img-NN_<ámbito>_<descripción>`. Cada caso enlaza a su `IMG-NN`.
+Todas las imágenes están en [`imagenes/`](imagenes/) y se nombran con el ID del caso que evidencian: `cp-<ámbito>-<NN>_<descripción>` (si sirven a varios casos, se encadenan los números, p. ej. `cp-api-01-02_...`; las de contexto empiezan con `contexto_`). Cada caso enlaza a su `IMG-NN`.
 
 | IMG | Archivo | Casos que la usan |
 | --- | --- | --- |
-| [IMG-01](#img-01) | `img-01_cap-01_lectura-ambiental-publicada.png` | [CP-CAP-01](#cp-cap-01), [CP-INT-01](#cp-int-01), [CP-RUI-02](#cp-rui-02) |
-| [IMG-02](#img-02) | `img-02_cap-03_dht-descartado.png` | [CP-CAP-03](#cp-cap-03) |
-| [IMG-03](#img-03) | `img-03_com-01_wifi-caido-lectura-descartada.png` | [CP-COM-01](#cp-com-01), [CP-RUI-10](#cp-rui-10) |
-| [IMG-04](#img-04) | `img-04_rui-13_intervalo-5000ms.png` | [CP-INT-09](#cp-int-09), [CP-RUI-01](#cp-rui-01), [CP-RUI-11](#cp-rui-11), [CP-RUI-13](#cp-rui-13), [CP-RUI-15](#cp-rui-15) |
-| [IMG-05](#img-05) | `img-05_rui-05_ruido-sostenido.png` | [CP-RUI-05](#cp-rui-05) |
-| [IMG-06](#img-06) | `img-06_api-preparacion-terminal.jpg` | Preparación |
-| [IMG-07](#img-07) | `img-07_api-01-02_inicio-de-sesion.jpg` | [CP-API-01](#cp-api-01), [CP-API-02](#cp-api-02) |
-| [IMG-08](#img-08) | `img-08_api-04_acceso-sin-sesion.jpg` | [CP-API-04](#cp-api-04) |
-| [IMG-09](#img-09) | `img-09_api-07_roles.jpg` | [CP-API-07](#cp-api-07) |
-| [IMG-10](#img-10) | `img-10_api-05-06_clave-temporal.jpg` | [CP-API-05](#cp-api-05), [CP-API-06](#cp-api-06) |
-| [IMG-11](#img-11) | `img-11_api-09-10_ingesta-protegida.jpg` | [CP-API-09](#cp-api-09), [CP-API-10](#cp-api-10) |
-| [IMG-12](#img-12) | `img-12_api-23_campos-no-permitidos.jpg` | [CP-API-23](#cp-api-23) |
-| [IMG-13](#img-13) | `img-13_api-20_persistencia-reinicio.jpg` | [CP-API-20](#cp-api-20) |
-| [IMG-14](#img-14) | `img-14_api-limpieza.jpg` | Limpieza |
-| [IMG-15](#img-15) | `img-15_bd-consulta1_github-jira-mezclados.jpg` | [CP-API-16](#cp-api-16), [CP-API-18](#cp-api-18), [CP-PRI-01](#cp-pri-01) |
-| [IMG-16](#img-16) | `img-16_bd-consulta2_ultimos-10-por-fuente.jpg` | [CP-API-16](#cp-api-16), [CP-API-18](#cp-api-18) |
-| [IMG-17](#img-17) | `img-17_bd-consulta3_solo-github.jpg` | [CP-API-16](#cp-api-16), [CP-INT-08](#cp-int-08) |
-| [IMG-18](#img-18) | `img-18_bd-consulta4_solo-jira.jpg` | [CP-API-18](#cp-api-18), [CP-INT-13](#cp-int-13) |
-| [IMG-19](#img-19) | `img-19_github-recent-deliveries.jpg` | [CP-INT-11](#cp-int-11) |
-| [IMG-20](#img-20) | `img-20_jira-auditlog-cambio-estado-17nov.jpg` | [CP-INT-12](#cp-int-12) |
-| [IMG-21](#img-21) | `img-21_jira-auditlog-storypoints-17nov.jpg` | [CP-INT-12](#cp-int-12) |
-| [IMG-22](#img-22) | `img-22_jira-auditlog-octubre.jpg` | [CP-INT-13](#cp-int-13) |
-| [IMG-23](#img-23) | `img-23_front-jira-creacion-issue.jpg` | [CP-DSH-05](#cp-dsh-05) |
-| [IMG-24](#img-24) | `img-24_front-jira-actualizacion-1.jpg` | [CP-DSH-05](#cp-dsh-05) |
-| [IMG-25](#img-25) | `img-25_front-jira-actualizacion-2.jpg` | [CP-DSH-05](#cp-dsh-05) |
-| [IMG-26](#img-26) | `img-26_contexto_marco-space.png` | Contexto |
-| [IMG-27](#img-27) | `img-27_contexto_despliegue-vps-oci.png` | [CP-INT-10](#cp-int-10) |
-| [IMG-28](#img-28) | `img-28_contexto_despliegue-general.png` | Contexto |
-| [IMG-29](#img-29) | `img-29_contexto_frontend-vista-lider.png` | [CP-DSH-01](#cp-dsh-01), [CP-PRI-02](#cp-pri-02) |
+| [IMG-01](#img-01) | `cp-cap-01_lectura-ambiental-publicada.png` | [CP-CAP-01](#cp-cap-01), [CP-INT-01](#cp-int-01), [CP-RUI-02](#cp-rui-02) |
+| [IMG-02](#img-02) | `cp-cap-03_dht-descartado.png` | [CP-CAP-03](#cp-cap-03) |
+| [IMG-03](#img-03) | `cp-com-01_wifi-caido-lectura-descartada.png` | [CP-COM-01](#cp-com-01), [CP-RUI-10](#cp-rui-10) |
+| [IMG-04](#img-04) | `cp-rui-13_intervalo-envio-5000ms.png` | [CP-INT-09](#cp-int-09), [CP-RUI-01](#cp-rui-01), [CP-RUI-11](#cp-rui-11), [CP-RUI-13](#cp-rui-13), [CP-RUI-15](#cp-rui-15) |
+| [IMG-05](#img-05) | `cp-rui-05_ruido-sostenido.png` | [CP-RUI-05](#cp-rui-05) |
+| [IMG-06](#img-06) | `cp-api_preparacion-terminal.jpg` | Preparación |
+| [IMG-07](#img-07) | `cp-api-01-02_inicio-de-sesion.jpg` | [CP-API-01](#cp-api-01), [CP-API-02](#cp-api-02) |
+| [IMG-08](#img-08) | `cp-api-04_acceso-sin-sesion.jpg` | [CP-API-04](#cp-api-04) |
+| [IMG-09](#img-09) | `cp-api-07_roles.jpg` | [CP-API-07](#cp-api-07) |
+| [IMG-10](#img-10) | `cp-api-05-06_clave-temporal.jpg` | [CP-API-05](#cp-api-05), [CP-API-06](#cp-api-06) |
+| [IMG-11](#img-11) | `cp-api-09-10_ingesta-protegida.jpg` | [CP-API-09](#cp-api-09), [CP-API-10](#cp-api-10) |
+| [IMG-12](#img-12) | `cp-api-23_campos-no-permitidos.jpg` | [CP-API-23](#cp-api-23) |
+| [IMG-13](#img-13) | `cp-api-20_persistencia-reinicio.jpg` | [CP-API-20](#cp-api-20) |
+| [IMG-14](#img-14) | `cp-api_limpieza-datos-de-prueba.jpg` | Limpieza |
+| [IMG-15](#img-15) | `cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg` | [CP-API-16](#cp-api-16), [CP-API-18](#cp-api-18), [CP-PRI-01](#cp-pri-01) |
+| [IMG-16](#img-16) | `cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg` | [CP-API-16](#cp-api-16), [CP-API-18](#cp-api-18) |
+| [IMG-17](#img-17) | `cp-api-16_bd-consulta3_solo-github.jpg` | [CP-API-16](#cp-api-16), [CP-INT-08](#cp-int-08) |
+| [IMG-18](#img-18) | `cp-api-18_bd-consulta4_solo-jira.jpg` | [CP-API-18](#cp-api-18), [CP-INT-13](#cp-int-13) |
+| [IMG-19](#img-19) | `cp-int-11_github-recent-deliveries.jpg` | [CP-INT-11](#cp-int-11) |
+| [IMG-20](#img-20) | `cp-int-12_jira-auditlog-cambio-estado.jpg` | [CP-INT-12](#cp-int-12) |
+| [IMG-21](#img-21) | `cp-int-12_jira-auditlog-storypoints.jpg` | [CP-INT-12](#cp-int-12) |
+| [IMG-22](#img-22) | `cp-int-13_jira-auditlog-octubre.jpg` | [CP-INT-13](#cp-int-13) |
+| [IMG-23](#img-23) | `cp-dsh-05_front-jira-creacion-issue.jpg` | [CP-DSH-05](#cp-dsh-05) |
+| [IMG-24](#img-24) | `cp-dsh-05_front-jira-actualizacion-1.jpg` | [CP-DSH-05](#cp-dsh-05) |
+| [IMG-25](#img-25) | `cp-dsh-05_front-jira-actualizacion-2.jpg` | [CP-DSH-05](#cp-dsh-05) |
+| [IMG-26](#img-26) | `contexto_marco-space.png` | Contexto |
+| [IMG-27](#img-27) | `contexto_despliegue-vps-oci.png` | [CP-INT-10](#cp-int-10) |
+| [IMG-28](#img-28) | `contexto_despliegue-general.png` | Contexto |
+| [IMG-29](#img-29) | `contexto_frontend-vista-lider.png` | [CP-DSH-01](#cp-dsh-01), [CP-PRI-02](#cp-pri-02) |
 
 ### Captura de eventos y sensores
 
 <a id="img-01"></a>
 **IMG-01.** Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).
 
-![IMG-01: Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).](imagenes/img-01_cap-01_lectura-ambiental-publicada.png)
+![IMG-01: Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).](imagenes/cp-cap-01_lectura-ambiental-publicada.png)
 
 <a id="img-02"></a>
 **IMG-02.** Monitor serie: DHT descartado por TIMEOUT, lectura descartada y estado «falla» (CP-CAP-03).
 
-![IMG-02: Monitor serie: DHT descartado por TIMEOUT, lectura descartada y estado «falla» (CP-CAP-03).](imagenes/img-02_cap-03_dht-descartado.png)
+![IMG-02: Monitor serie: DHT descartado por TIMEOUT, lectura descartada y estado «falla» (CP-CAP-03).](imagenes/cp-cap-03_dht-descartado.png)
 
 <a id="img-03"></a>
 **IMG-03.** Monitor serie: WiFi caído y «Sin MQTT: lectura descartada» (CP-COM-01).
 
-![IMG-03: Monitor serie: WiFi caído y «Sin MQTT: lectura descartada» (CP-COM-01).](imagenes/img-03_com-01_wifi-caido-lectura-descartada.png)
+![IMG-03: Monitor serie: WiFi caído y «Sin MQTT: lectura descartada» (CP-COM-01).](imagenes/cp-com-01_wifi-caido-lectura-descartada.png)
 
 <a id="img-04"></a>
 **IMG-04.** Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).
 
-![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/img-04_rui-13_intervalo-5000ms.png)
+![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
 
 <a id="img-05"></a>
 **IMG-05.** Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).
 
-![IMG-05: Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).](imagenes/img-05_rui-05_ruido-sostenido.png)
+![IMG-05: Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).](imagenes/cp-rui-05_ruido-sostenido.png)
 
 ### Backend y APIs (pruebas 0 a 7 y limpieza)
 
 <a id="img-06"></a>
 **IMG-06.** Terminal SSH: preparación y lectura de claves sin mostrarlas (Paso 0).
 
-![IMG-06: Terminal SSH: preparación y lectura de claves sin mostrarlas (Paso 0).](imagenes/img-06_api-preparacion-terminal.jpg)
+![IMG-06: Terminal SSH: preparación y lectura de claves sin mostrarlas (Paso 0).](imagenes/cp-api_preparacion-terminal.jpg)
 
 <a id="img-07"></a>
 **IMG-07.** Prueba 1: inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).
 
-![IMG-07: Prueba 1: inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).](imagenes/img-07_api-01-02_inicio-de-sesion.jpg)
+![IMG-07: Prueba 1: inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).](imagenes/cp-api-01-02_inicio-de-sesion.jpg)
 
 <a id="img-08"></a>
 **IMG-08.** Prueba 2: sin token, token alterado y token vencido responden 401 (CP-API-04).
 
-![IMG-08: Prueba 2: sin token, token alterado y token vencido responden 401 (CP-API-04).](imagenes/img-08_api-04_acceso-sin-sesion.jpg)
+![IMG-08: Prueba 2: sin token, token alterado y token vencido responden 401 (CP-API-04).](imagenes/cp-api-04_acceso-sin-sesion.jpg)
 
 <a id="img-09"></a>
 **IMG-09.** Prueba 3: cada rol solo entra a sus rutas (CP-API-07).
 
-![IMG-09: Prueba 3: cada rol solo entra a sus rutas (CP-API-07).](imagenes/img-09_api-07_roles.jpg)
+![IMG-09: Prueba 3: cada rol solo entra a sus rutas (CP-API-07).](imagenes/cp-api-07_roles.jpg)
 
 <a id="img-10"></a>
 **IMG-10.** Prueba 4: clave temporal y política de claves (CP-API-05, CP-API-06).
 
-![IMG-10: Prueba 4: clave temporal y política de claves (CP-API-05, CP-API-06).](imagenes/img-10_api-05-06_clave-temporal.jpg)
+![IMG-10: Prueba 4: clave temporal y política de claves (CP-API-05, CP-API-06).](imagenes/cp-api-05-06_clave-temporal.jpg)
 
 <a id="img-11"></a>
 **IMG-11.** Prueba 5: ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).
 
-![IMG-11: Prueba 5: ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).](imagenes/img-11_api-09-10_ingesta-protegida.jpg)
+![IMG-11: Prueba 5: ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).](imagenes/cp-api-09-10_ingesta-protegida.jpg)
 
 <a id="img-12"></a>
 **IMG-12.** Prueba 6: FALLA esperada, el evento con título y descripción quedó guardado (CP-API-23).
 
-![IMG-12: Prueba 6: FALLA esperada, el evento con título y descripción quedó guardado (CP-API-23).](imagenes/img-12_api-23_campos-no-permitidos.jpg)
+![IMG-12: Prueba 6: FALLA esperada, el evento con título y descripción quedó guardado (CP-API-23).](imagenes/cp-api-23_campos-no-permitidos.jpg)
 
 <a id="img-13"></a>
 **IMG-13.** Prueba 7: conteos iguales antes y después del reinicio (CP-API-20).
 
-![IMG-13: Prueba 7: conteos iguales antes y después del reinicio (CP-API-20).](imagenes/img-13_api-20_persistencia-reinicio.jpg)
+![IMG-13: Prueba 7: conteos iguales antes y después del reinicio (CP-API-20).](imagenes/cp-api-20_persistencia-reinicio.jpg)
 
 <a id="img-14"></a>
 **IMG-14.** Limpieza: los dos conteos de datos de prueba quedan en 0.
 
-![IMG-14: Limpieza: los dos conteos de datos de prueba quedan en 0.](imagenes/img-14_api-limpieza.jpg)
+![IMG-14: Limpieza: los dos conteos de datos de prueba quedan en 0.](imagenes/cp-api_limpieza-datos-de-prueba.jpg)
 
 ### Consultas a la base de datos (GitHub y Jira)
 
 <a id="img-15"></a>
 **IMG-15.** Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.
 
-![IMG-15: Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.](imagenes/img-15_bd-consulta1_github-jira-mezclados.jpg)
+![IMG-15: Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.](imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg)
 
 <a id="img-16"></a>
 **IMG-16.** Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.
 
-![IMG-16: Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.](imagenes/img-16_bd-consulta2_ultimos-10-por-fuente.jpg)
+![IMG-16: Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.](imagenes/cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg)
 
 <a id="img-17"></a>
 **IMG-17.** Consulta 3: últimos 15 eventos de GitHub guardados.
 
-![IMG-17: Consulta 3: últimos 15 eventos de GitHub guardados.](imagenes/img-17_bd-consulta3_solo-github.jpg)
+![IMG-17: Consulta 3: últimos 15 eventos de GitHub guardados.](imagenes/cp-api-16_bd-consulta3_solo-github.jpg)
 
 <a id="img-18"></a>
 **IMG-18.** Consulta 4: últimos 10 eventos de Jira guardados.
 
-![IMG-18: Consulta 4: últimos 10 eventos de Jira guardados.](imagenes/img-18_bd-consulta4_solo-jira.jpg)
+![IMG-18: Consulta 4: últimos 10 eventos de Jira guardados.](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg)
 
 ### GitHub: Recent Deliveries
 
 <a id="img-19"></a>
 **IMG-19.** GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).
 
-![IMG-19: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/img-19_github-recent-deliveries.jpg)
+![IMG-19: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/cp-int-11_github-recent-deliveries.jpg)
 
 ### Jira: registros de auditoría
 
 <a id="img-20"></a>
 **IMG-20.** Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.
 
-![IMG-20: Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.](imagenes/img-20_jira-auditlog-cambio-estado-17nov.jpg)
+![IMG-20: Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.](imagenes/cp-int-12_jira-auditlog-cambio-estado.jpg)
 
 <a id="img-21"></a>
 **IMG-21.** Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.
 
-![IMG-21: Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.](imagenes/img-21_jira-auditlog-storypoints-17nov.jpg)
+![IMG-21: Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.](imagenes/cp-int-12_jira-auditlog-storypoints.jpg)
 
 <a id="img-22"></a>
 **IMG-22.** Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.
 
-![IMG-22: Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.](imagenes/img-22_jira-auditlog-octubre.jpg)
+![IMG-22: Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.](imagenes/cp-int-13_jira-auditlog-octubre.jpg)
 
 ### Frontend: eventos de Jira en «Últimos registros»
 
 <a id="img-23"></a>
 **IMG-23.** Frontend: creación de SCRUM-9 a las 23:53:49.
 
-![IMG-23: Frontend: creación de SCRUM-9 a las 23:53:49.](imagenes/img-23_front-jira-creacion-issue.jpg)
+![IMG-23: Frontend: creación de SCRUM-9 a las 23:53:49.](imagenes/cp-dsh-05_front-jira-creacion-issue.jpg)
 
 <a id="img-24"></a>
 **IMG-24.** Frontend: SCRUM-1 a Finalizado a las 23:52:22.
 
-![IMG-24: Frontend: SCRUM-1 a Finalizado a las 23:52:22.](imagenes/img-24_front-jira-actualizacion-1.jpg)
+![IMG-24: Frontend: SCRUM-1 a Finalizado a las 23:52:22.](imagenes/cp-dsh-05_front-jira-actualizacion-1.jpg)
 
 <a id="img-25"></a>
 **IMG-25.** Frontend: SCRUM-9 a En revisión a las 23:55:07.
 
-![IMG-25: Frontend: SCRUM-9 a En revisión a las 23:55:07.](imagenes/img-25_front-jira-actualizacion-2.jpg)
+![IMG-25: Frontend: SCRUM-9 a En revisión a las 23:55:07.](imagenes/cp-dsh-05_front-jira-actualizacion-2.jpg)
 
 ### Contexto: marco SPACE, despliegue y frontend
 
 <a id="img-26"></a>
 **IMG-26.** Marco SPACE (Forsgren et al., 2021).
 
-![IMG-26: Marco SPACE (Forsgren et al., 2021).](imagenes/img-26_contexto_marco-space.png)
+![IMG-26: Marco SPACE (Forsgren et al., 2021).](imagenes/contexto_marco-space.png)
 
 <a id="img-27"></a>
 **IMG-27.** Diagrama de despliegue en el VPS de Oracle Cloud.
 
-![IMG-27: Diagrama de despliegue en el VPS de Oracle Cloud.](imagenes/img-27_contexto_despliegue-vps-oci.png)
+![IMG-27: Diagrama de despliegue en el VPS de Oracle Cloud.](imagenes/contexto_despliegue-vps-oci.png)
 
 <a id="img-28"></a>
 **IMG-28.** Diagrama de despliegue general (ESP32, PC del usuario, VPS).
 
-![IMG-28: Diagrama de despliegue general (ESP32, PC del usuario, VPS).](imagenes/img-28_contexto_despliegue-general.png)
+![IMG-28: Diagrama de despliegue general (ESP32, PC del usuario, VPS).](imagenes/contexto_despliegue-general.png)
 
 <a id="img-29"></a>
 **IMG-29.** Frontend: vista de líder «Mi equipo».
 
-![IMG-29: Frontend: vista de líder «Mi equipo».](imagenes/img-29_contexto_frontend-vista-lider.png)
+![IMG-29: Frontend: vista de líder «Mi equipo».](imagenes/contexto_frontend-vista-lider.png)
