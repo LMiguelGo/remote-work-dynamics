@@ -1440,17 +1440,19 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 | --- | --- | --- |
 | Integración distribuida | RNF-03 | Pendiente |
 
-**Descripción de la prueba:** Verificar que solo el dispositivo y el backend autorizados usen su tópico.
+**Descripción de la prueba:** Verificar que solo el publicador simulado pueda publicar mensajes en su tópico. 
 
-**Entrada:** Conexión sin credenciales; backend publicando en el tópico del ESP32; ESP32 publicando en otro tópico.
+**Entrada:** Publicador (MQTT Explorer) simulando un ESP-32 y publicando en un tópico distinto al permitido. 
 
-**Resultado esperado:** Conexión rechazada en el primer caso y ningún evento guardado en los otros dos (con QoS 0 el broker descarta sin avisar, así que se comprueba la ausencia del evento).
+**Resultado esperado:** Conexión rechazada (Mensaje "Denied Publish" en los logs del contenedor de mosquitto)
 
-**Cómo se ejecuta:**
+**Cómo se ejecuta:** Publicación en un tópico no autorizado mediante MQTT Explorer y verificación de logs en el contenedor de mosquitto. 
 
-*Pendiente de agregar: comandos (`mosquitto_pub` sin credenciales, con el usuario del backend en el tópico del ESP32 y con el del ESP32 en otro tópico) y consulta SQL de ausencia de eventos.*
+**Resultado obtenido y evidencia:** 
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+![IMG-23: cp-int-06-1](imagenes/cp-int-06_verificacion_broker1.png)
+
+![IMG-23: cp-int-06-2](imagenes/cp-int-06_verificacion_broker2.png)
 
 ---
 
@@ -1459,7 +1461,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RNF-04 | Pendiente |
+| Integración distribuida | RNF-04 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que el suscriptor se recupere solo.
 
@@ -1467,11 +1469,17 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 **Resultado esperado:** El backend reintenta cada 5 s, se reconecta sin reiniciarse y la ingesta se reanuda; se cuenta cuántas lecturas se perdieron (referencia de la Actividad 5: 3,9 s de recuperación y 15 lecturas perdidas).
 
-**Cómo se ejecuta:**
+**Cómo se ejecuta:** Detener el contenedor de mosquitto, verificar los logs de backend, iniciar nuevamente el contenedor de mosquitto y verificar los logs del backend esperando su reconexión automática. 
 
-*Pendiente de agregar: capturas de `docker stop mosquitto` / `docker start mosquitto`, de los registros del backend y del conteo de lecturas perdidas.* Referencia de la Actividad 5 (medición local con simulador): 3,9 s hasta la primera lectura guardada y 15 lecturas perdidas durante el corte de 10 s.
+**Resultado obtenido y evidencia:** 
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+![IMG-23: cp-int-07-1](imagenes/cp-int-07-test1.png)\
+
+![IMG-23: cp-int-07-2](imagenes/cp-int-07-test2.png)\
+
+![IMG-23: cp-int-07-3](imagenes/cp-int-07-test3.png)\
+
+![IMG-23: cp-int-07-4](imagenes/cp-int-07-test4.png)\
 
 ---
 
@@ -1533,17 +1541,27 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 | --- | --- | --- |
 | Integración distribuida | RF-01 a RF-03, RNF-03 | Pendiente |
 
-**Descripción de la prueba:** Verificar el camino completo con cifrado.
+**Descripción de la prueba:** Verificar el uso de cifrado en la conexión del publicador al broker. 
 
-**Entrada:** ESP32 con `VALIDAR_CERT` en 1 publicando al puerto 8883 del dominio público.
+**Entrada:** Intento de conectar un nuevo cliente mediante MQTT Explorer sin usar cifrado TLS y en el puerto de MQTT sin cifrado (1883)
 
-**Resultado esperado:** Conexión TLS validada, evento visible en la base y en la vista del líder.
+**Resultado esperado:** Rechazo de conexión por parte del servidor.
 
-**Cómo se ejecuta:**
+**Cómo se ejecuta:** Ingresar en MQTT Explorer todos los datos de conexión al broker excepto el puerto seguro (8883) y con el cifrado TLS desactivado. 
 
-*Pendiente de agregar: procedimiento (ESP32 con `VALIDAR_CERT` en 1 hacia el puerto 8883 del dominio público) y capturas del monitor serie, de la base de datos y de la vista del líder.*
+**Resultado obtenido y evidencia:** 
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+![IMG-23: cp-int-10-1](imagenes/cp-int-10_test1.png)
+
+![IMG-23: cp-int-10-2](imagenes/cp-int-10_test2.png)
+
+![IMG-23: cp-int-10-3](imagenes/cp-int-10_test3.png)
+
+![IMG-23: cp-int-10-4](imagenes/cp-int-10_test4.png)
+
+![IMG-23: cp-int-10-5](imagenes/cp-int-10_test5.png)
+
+![IMG-23: cp-int-10-6](imagenes/cp-int-10_test6.png)
 
 ---
 
