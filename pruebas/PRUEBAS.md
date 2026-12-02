@@ -11,7 +11,7 @@ pruebas/
 ├── PRUEBAS.md        # este documento
 ├── imagenes/         # capturas de evidencia (nombradas con el ID del caso, p. ej. cp-api-01-02_*.jpg), referenciadas desde la sección Media
 ├── scripts/          # scripts y resultados (hoy vacío; los comandos están dentro de este md)
-└── rendimiento/      # simulador y datos crudos de la Actividad 5 (si ya existe en el repositorio)
+└── rendimiento/      # simulador y datos crudos de la Actividad 5
 ```
 
 - Los **comandos** de cada prueba están dentro de este documento, en el caso correspondiente.
