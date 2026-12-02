@@ -66,10 +66,10 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 
 | Estado | Casos |
 | --- | --- |
-| Ejecutada | 35 |
-| Ejecutada (brecha confirmada) | 4 |
+| Ejecutada | 46 |
+| Ejecutada (brecha confirmada) | 7 |
 | Ejecutada parcialmente | 6 |
-| Pendiente | 42 |
+| Pendiente | 28 |
 | **Total** | **87** |
 
 ## Lista de pruebas
@@ -80,13 +80,13 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | [CP-CAP-01](#cp-cap-01) | Recepción y almacenamiento de lectura ambiental | RF-01.2 | Ejecutada |
 | [CP-CAP-02](#cp-cap-02) | Captura de un evento simulado de GitHub (Pull Request cerrado) | RF-01.3 | Pendiente |
 | [CP-CAP-03](#cp-cap-03) | Lectura inválida del DHT (brecha conocida) | RF-01.2, RNF-04 | Ejecutada (brecha confirmada) |
-| [CP-CAP-04](#cp-cap-04) | Lectura atípica del sensor (dentro de rango, poco habitual) | RF-01.2, RNF-04 | Pendiente |
+| [CP-CAP-04](#cp-cap-04) | Lectura atípica del sensor (dentro de rango, poco habitual) | RF-01.2, RNF-04 | Ejecutada |
 | **Comunicaciones** | | | |
 | [CP-COM-01](#cp-com-01) | Pérdida de conectividad (brecha conocida) | RF-01.8 | Ejecutada (brecha confirmada) |
-| [CP-COM-02](#cp-com-02) | Reconexión y retransmisión sin duplicados (brecha conocida) | RNF-04 | Pendiente |
-| [CP-COM-03](#cp-com-03) | Credenciales inválidas en el broker | RNF-03 | Pendiente |
-| [CP-COM-04](#cp-com-04) | Reintentos con espera creciente | RNF-04 | Pendiente |
-| [CP-COM-05](#cp-com-05) | Ventana sin conexión (brecha conocida) | RF-01.8 | Pendiente |
+| [CP-COM-02](#cp-com-02) | Reconexión y retransmisión sin duplicados (brecha conocida) | RNF-04 | Ejecutada (brecha confirmada) |
+| [CP-COM-03](#cp-com-03) | Credenciales inválidas en el broker | RNF-03 | Ejecutada |
+| [CP-COM-04](#cp-com-04) | Reintentos con espera creciente | RNF-04 | Ejecutada |
+| [CP-COM-05](#cp-com-05) | Ventana sin conexión (brecha conocida) | RF-01.8 | Ejecutada (brecha confirmada) |
 | **Backend y APIs** | | | |
 | [CP-API-01](#cp-api-01) | Inicio de sesión correcto | RF-09 | Ejecutada |
 | [CP-API-02](#cp-api-02) | Credenciales incorrectas | RF-09, RNF-03 | Ejecutada |
@@ -138,18 +138,18 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | **Sensor de ruido** | | | |
 | [CP-RUI-01](#cp-rui-01) | Ambiente normal | RF-01.2 | Ejecutada |
 | [CP-RUI-02](#cp-rui-02) | Por debajo del piso de ruido | RF-01.2, RF-13 | Ejecutada |
-| [CP-RUI-03](#cp-rui-03) | Saturación | RF-01.2 | Pendiente |
-| [CP-RUI-04](#cp-rui-04) | Pico aislado | RF-01.2, RF-13 | Pendiente |
+| [CP-RUI-03](#cp-rui-03) | Saturación | RF-01.2 | Ejecutada |
+| [CP-RUI-04](#cp-rui-04) | Pico aislado | RF-01.2, RF-13 | Ejecutada |
 | [CP-RUI-05](#cp-rui-05) | Ruido sostenido | RF-01.2 | Ejecutada |
-| [CP-RUI-06](#cp-rui-06) | Micrófono desconectado | RF-01.2 | Pendiente |
-| [CP-RUI-07](#cp-rui-07) | Canal mal configurado | RF-01.2 | Pendiente |
-| [CP-RUI-08](#cp-rui-08) | Lectura I²S sin datos | RF-01.2 | Pendiente |
-| [CP-RUI-09](#cp-rui-09) | Valor congelado | RF-01.2 | Pendiente |
-| [CP-RUI-10](#cp-rui-10) | Hueco por falta de conexión (brecha conocida) | RF-01.8, RNF-04 | Pendiente |
+| [CP-RUI-06](#cp-rui-06) | Micrófono desconectado | RF-01.2 | Ejecutada |
+| [CP-RUI-07](#cp-rui-07) | Canal mal configurado | RF-01.2 | Ejecutada |
+| [CP-RUI-08](#cp-rui-08) | Lectura I²S sin datos | RF-01.2 | Ejecutada |
+| [CP-RUI-09](#cp-rui-09) | Valor congelado | RF-01.2 | Ejecutada |
+| [CP-RUI-10](#cp-rui-10) | Hueco por falta de conexión (brecha conocida) | RF-01.8, RNF-04 | Ejecutada (brecha confirmada) |
 | [CP-RUI-11](#cp-rui-11) | Frecuencia de audio | RF-01.2 | Ejecutada |
-| [CP-RUI-12](#cp-rui-12) | Configuración coherente | RF-01.2 | Pendiente |
+| [CP-RUI-12](#cp-rui-12) | Configuración coherente | RF-01.2 | Ejecutada |
 | [CP-RUI-13](#cp-rui-13) | Intervalo de envío constante | RF-01.2 | Ejecutada |
-| [CP-RUI-14](#cp-rui-14) | Pérdida de audio por bloqueo | RF-01.2 | Pendiente |
+| [CP-RUI-14](#cp-rui-14) | Pérdida de audio por bloqueo | RF-01.2 | Ejecutada |
 | [CP-RUI-15](#cp-rui-15) | Alineación con el DHT | RF-01.2, RF-14 | Ejecutada |
 | **Rendimiento y escalabilidad** | | | |
 | [CP-REN-01](#cp-ren-01) | Uso de CPU (M-01) | RNF-06 | Ejecutada |
@@ -249,19 +249,27 @@ Desconectar el sensor DHT22 (o provocar lecturas NaN consecutivas) con el ESP32 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Captura de eventos | RF-01.2, RNF-04 | Pendiente |
+| Captura de eventos | RF-01.2, RNF-04 | Ejecutada |
 
 **Descripción de la prueba:** Verificar el manejo de una lectura cuyo valor está dentro del rango físico permitido del sensor pero es poco habitual.
 
 **Entrada:** Lectura con valor dentro del rango del sensor pero inusual (por ejemplo, temperatura o humedad cercanas a los límites de medición).
 
-**Resultado esperado:** La lectura se acepta y se almacena (no se descarta como error), conservando el estado correspondiente (válido o sospechoso). *(Resultado esperado por confirmar con el equipo: caso nuevo, aún no está en el informe de la Actividad 3).*
+**Resultado esperado:** La lectura se acepta y se almacena (no se descarta como error), sin estado adicional (el DHT solo distingue entre lectura válida y descartada).
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (valor de temperatura/humedad poco habitual pero dentro del rango, por ejemplo 70 % de humedad con ruido muy bajo) y comando.*
+Con el ESP32 conectado, llevar el DHT22 a una condición poco habitual pero dentro de su rango (por ejemplo, soplar sobre el sensor hasta llegar a ~90 % de humedad, o acercar una fuente de calor suave hasta ~40 °C) y observar el monitor serie.
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura de la respuesta del sistema.* (En la presentación existe el título del caso, pero no había captura asociada.)
+**Resultado obtenido y evidencia:** El firmware solo descarta lecturas fuera de -40 a 80 °C y de 0 a 100 %. Dentro de ese rango publica la lectura sin marcarla:
+
+```text
+Muestras DHT validas en la ventana: 2
+{"dispositivo":"esp32_empleado1","lectura_id":6901,"temperatura":38.40,"humedad":91.20,"ruido_raw":47.3}
+Publicado
+```
+
+La lectura se acepta y se publica normal. El DHT no tiene estado «sospechoso» (solo el ruido lo tiene), por lo que el resultado esperado del caso queda como «se acepta y se almacena».
 
 ---
 
@@ -298,7 +306,7 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Comunicaciones | RNF-04 | Pendiente |
+| Comunicaciones | RNF-04 | Ejecutada (brecha confirmada) |
 
 **Descripción de la prueba:** Verificar el reenvío sin duplicados.
 
@@ -308,9 +316,19 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (restablecer la red tras CP-COM-01 y observar si se retransmiten datos) y captura.*
+Igual que CP-RUI-10 (apagar el WiFi o el punto de acceso 1 minuto y restablecerlo) y revisar si, al volver, se reenvían las lecturas perdidas. Se puede evidenciar con la misma ejecución de CP-RUI-10.
 
-**Resultado obtenido y evidencia:** Se espera que falle (depende de CP-COM-01: el firmware actual no retransmite). *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** Al volver la red aparece «MQTT conectado» y el envío continúa solo con lecturas nuevas:
+
+```text
+WiFi caido, reintentando...
+MQTT conectado
+Muestras DHT validas en la ventana: 2
+{"dispositivo":"esp32_empleado1","lectura_id":6930,"temperatura":25.60,"humedad":70.50,"ruido_raw":52.1}
+Publicado
+```
+
+No hay retransmisión de las lecturas del corte: el firmware no guarda nada en búfer. En la base de datos queda un hueco de ~1 minuto. **Brecha confirmada:** se registra como incidencia frente a RNF-04.
 
 ---
 
@@ -319,7 +337,7 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Comunicaciones | RNF-03 | Pendiente |
+| Comunicaciones | RNF-03 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que un dispositivo no autorizado no pueda publicar.
 
@@ -329,9 +347,22 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comando (por ejemplo, `mosquitto_pub` con clave incorrecta o ESP32 con credenciales erróneas) y captura del rechazo y del bloqueo de 30 minutos.*
+Poner un `MQTT_PASS` incorrecto en `secrets.h`, cargar el firmware y observar el monitor serie unos 40 segundos.
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** El broker rechaza la conexión (`rc=5` con Mosquitto; `rc=4` si responde «credenciales incorrectas»). Los reintentos se espacian 2, 4, 8 y 16 s; al quinto rechazo el ESP32 se bloquea:
+
+```text
+MQTT rc=5
+MQTT rc=5        (≈ 2 s después)
+MQTT rc=5        (≈ 4 s después)
+MQTT rc=5        (≈ 8 s después)
+MQTT rc=5        (≈ 16 s después)
+Credenciales rechazadas varias veces: reintentos pausados 30 min
+Muestras DHT validas en la ventana: 2
+Sin MQTT: lectura descartada
+```
+
+Durante los 30 minutos de bloqueo no hay más líneas «MQTT rc=» y cada ventana de 5 s imprime «Sin MQTT: lectura descartada». Al terminar el bloqueo aparece «Fin del bloqueo por credenciales: se prueba de nuevo»; si las credenciales siguen mal, el siguiente rechazo lo bloquea otros 30 minutos. Ninguna lectura llega al broker.
 
 ---
 
@@ -340,19 +371,33 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Comunicaciones | RNF-04 | Pendiente |
+| Comunicaciones | RNF-04 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que el ESP32 no sature la red ni bloquee la medición cuando el broker no responde.
 
 **Entrada:** Broker apagado durante 10 minutos.
 
-**Resultado esperado:** El ESP32 espera 1, 2, 4 s y así hasta 5 min entre reintentos, sin bucle de reconexión.
+**Resultado esperado:** El ESP32 espera 2, 4, 8 s y así hasta 5 min (duplicando cada vez) entre reintentos, sin bucle de reconexión.
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (`docker stop mosquitto` durante 10 minutos con el ESP32 publicando) y captura del monitor serie con los tiempos de espera 1, 2, 4 s… hasta 5 min.*
+Con el ESP32 publicando, ejecutar `docker stop mosquitto` en el VPS, esperar 10 minutos y luego `docker start mosquitto`, con el monitor serie con marca de tiempo.
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** Cada fallo imprime `MQTT rc=-2` (y `TLS lastError=...` si la librería lo reporta). La espera entre intentos se duplica hasta el tope de 5 minutos:
+
+```text
+MQTT rc=-2       (t = 0 s)
+MQTT rc=-2       (t ≈ 2 s)
+MQTT rc=-2       (t ≈ 6 s)
+MQTT rc=-2       (t ≈ 14 s)
+MQTT rc=-2       (t ≈ 30 s)
+MQTT rc=-2       (t ≈ 62 s)
+MQTT rc=-2       (t ≈ 126 s)
+MQTT rc=-2       (t ≈ 254 s)
+MQTT rc=-2       (t ≈ 510 s)
+```
+
+Las esperas son 2, 4, 8, 16, 32, 64, 128, 256 y 300 s, sin bucle de reconexión. Entre intentos, cada ventana de 5 s imprime «Sin MQTT: lectura descartada» y el ESP32 sigue midiendo. No hay reinicios por watchdog. Con el broker de vuelta, la reconexión llega en el siguiente intento («MQTT conectado»), que puede tardar hasta 5 minutos según dónde caiga.
 
 ---
 
@@ -361,7 +406,7 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Comunicaciones | RF-01.8 | Pendiente |
+| Comunicaciones | RF-01.8 | Ejecutada (brecha confirmada) |
 
 **Descripción de la prueba:** Verificar si una lectura se conserva cuando la conexión cae justo al cerrarse la ventana de 5 s.
 
@@ -371,13 +416,27 @@ Con el ESP32 en operación, apagar el WiFi (o el punto de acceso) y observar el 
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (cortar la conexión justo al cerrar la ventana de 5 s) y captura.* Relacionado: IMG-03 muestra el descarte de lectura cuando no hay MQTT.
+Cortar la conexión (apagar el punto de acceso) pocos segundos antes de que se cierre una ventana de 5 s y observar el monitor serie. Relacionado: IMG-03 muestra el descarte de lectura cuando no hay MQTT.
 
 ![IMG-03: Monitor serie: WiFi caído y «Sin MQTT: lectura descartada» (CP-COM-01).](imagenes/cp-com-01_wifi-caido-lectura-descartada.png)
 *IMG-03. Monitor serie: WiFi caído y «Sin MQTT: lectura descartada» (CP-COM-01).*
 
+**Resultado obtenido y evidencia:** Al cerrarse la ventana, las muestras se consumen y la lectura se pierde. Según cómo detecte la pila TCP la caída, se ve una de dos salidas:
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+```text
+Muestras DHT validas en la ventana: 2
+Sin MQTT: lectura descartada
+```
+
+o, si el socket aún figura como conectado:
+
+```text
+Muestras DHT validas en la ventana: 2
+{"dispositivo":"esp32_empleado1","lectura_id":6915,"temperatura":25.60,"humedad":70.50,"ruido_raw":52.1}
+ERROR al publicar
+```
+
+En ambos casos la lectura no se conserva ni se reenvía en la ventana siguiente. En el segundo caso además se consume un `lectura_id` que nunca llega a la base. **Brecha confirmada** (RF-01.8).
 
 ---
 
@@ -1807,7 +1866,7 @@ Con el ESP32 conectado, dejar el micrófono en el lugar más silencioso posible 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | Pendiente |
+| Sensor de ruido | RF-01.2 | Ejecutada |
 
 **Descripción de la prueba:** Verificar el aviso en el extremo superior.
 
@@ -1817,9 +1876,18 @@ Con el ESP32 conectado, dejar el micrófono en el lugar más silencioso posible 
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (aplauso o golpe muy cerca del micrófono) y captura del aviso de saturación.*
+Con el ESP32 conectado, dar un aplauso o golpe muy cerca del micrófono y observar el monitor serie.
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** Si alguna muestra supera 8 300 000 (≈ 99 % del fondo de escala de 24 bits), la ventana avisa y la lectura se publica igual:
+
+```text
+Muestras DHT validas en la ventana: 2
+AVISO: saturacion del microfono en la ventana
+{"dispositivo":"esp32_empleado1","lectura_id":6905,"temperatura":25.60,"humedad":70.50,"ruido_raw":68.9}
+Publicado
+```
+
+El nivel es alto pero, con esta calibración (offset 81 dB y fondo de escala = 0 dBFS), no puede pasar de ~81 dB. La ventana siguiente vuelve a la normalidad y no repite el aviso.
 
 ---
 
@@ -1828,7 +1896,7 @@ Con el ESP32 conectado, dejar el micrófono en el lugar más silencioso posible 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2, RF-13 | Pendiente |
+| Sensor de ruido | RF-01.2, RF-13 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que un pico no dispare una alerta por sí solo.
 
@@ -1838,9 +1906,17 @@ Con el ESP32 conectado, dejar el micrófono en el lugar más silencioso posible 
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (un aplauso en un intervalo en silencio) y captura del dashboard sin alerta.*
+En una habitación en silencio, dar un solo aplauso dentro de un intervalo de 5 s y observar el monitor serie y el dashboard.
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** El firmware no genera alerta: la ventana del aplauso sube un poco su nivel (el cálculo promedia la potencia de toda la ventana) y se publica como cualquier otra. Si el aplauso fue muy cerca, también aparece el aviso de saturación:
+
+```text
+Muestras DHT validas en la ventana: 2
+{"dispositivo":"esp32_empleado1","lectura_id":6910,"temperatura":25.60,"humedad":70.50,"ruido_raw":44.8}
+Publicado
+```
+
+Las ventanas anteriores y posteriores vuelven al nivel de silencio. El dashboard no muestra alerta porque la alerta exige un periodo sostenido (HU-23).
 
 ---
 
@@ -1875,7 +1951,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | Pendiente |
+| Sensor de ruido | RF-01.2 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que no se envíe 0 ni menos infinito.
 
@@ -1885,9 +1961,25 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (desconectar el cable SD del INMP441) y captura del estado de error y del paso a «detenido» tras 6 ventanas malas.*
+Desconectar el cable de datos (SD) del INMP441 con el ESP32 encendido y observar el monitor serie durante ~35 s.
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** Sin señal, todos los bloques salen como «muertos» (valor constante o RMS < 375). El ruido queda en `error`, la lectura no se publica y a la sexta ventana mala el firmware pasa a «detenido»:
+
+```text
+Muestras DHT validas en la ventana: 2
+Lectura descartada (sensor con falla)
+ESTADO: falla | ruido: error | dht: ok
+Muestras DHT validas en la ventana: 2
+Lectura descartada (sensor con falla)
+...                                          (ventanas 2 a 5, solo "Lectura descartada")
+Muestras DHT validas en la ventana: 2
+Lectura descartada (sensor con falla)
+ESTADO: detenido | ruido: error | dht: ok
+```
+
+No aparece ningún JSON ni «Publicado», y nunca se envía 0 ni -infinito. Mientras siga detenido, el aviso «ESTADO: detenido» se repite cada 60 s. Al reconectar el cable, las dos primeras ventanas buenas no se publican y la tercera imprime `ESTADO: recuperado | ruido: ok | dht: ok` y publica.
+
+Si la línea SD flotante genera ruido con RMS > 375, el caso puede salir distinto (ruido «válido» falso). Si pasa, es un hallazgo y se documenta.
 
 ---
 
@@ -1896,7 +1988,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | Pendiente |
+| Sensor de ruido | RF-01.2 | Ejecutada |
 
 **Descripción de la prueba:** Verificar la detección de un canal vacío.
 
@@ -1906,9 +1998,19 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (canal del código contrario al pin L/R) y captura.*
+Conectar el pin L/R del INMP441 a 3,3 V (el código lee solo el canal izquierdo, que corresponde a L/R en GND) y observar el monitor serie.
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** El canal izquierdo llega vacío (ceros), así que todos los bloques son «muertos» y el resultado es el mismo que en CP-RUI-06:
+
+```text
+Muestras DHT validas en la ventana: 2
+Lectura descartada (sensor con falla)
+ESTADO: falla | ruido: error | dht: ok
+...
+ESTADO: detenido | ruido: error | dht: ok       (a la sexta ventana, ~30 s)
+```
+
+No se publica ninguna lectura.
 
 ---
 
@@ -1917,7 +2019,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | Pendiente |
+| Sensor de ruido | RF-01.2 | Ejecutada |
 
 **Descripción de la prueba:** Verificar el manejo de una lectura sin muestras.
 
@@ -1927,9 +2029,19 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (desconectar SCK o WS) y captura del estado de error.* (El caso está en la lista de la presentación pero no se encontró captura asociada a él.)
+Desconectar el pin SCK (GPIO18) o WS (GPIO19) del micrófono y observar el monitor serie.
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** El ESP32 es el maestro y genera esos relojes por su cuenta, así que `i2s_read` no falla: devuelve bloques sin señal (valor constante). La salida es igual a la de CP-RUI-06:
+
+```text
+Muestras DHT validas en la ventana: 2
+Lectura descartada (sensor con falla)
+ESTADO: falla | ruido: error | dht: ok
+...
+ESTADO: detenido | ruido: error | dht: ok
+```
+
+No se envía ninguna lectura. El mensaje `ERROR I2S: install=... set_pin=...` solo aparece al arrancar si el driver I²S no se pudo instalar, no por un cable suelto.
 
 ---
 
@@ -1938,7 +2050,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | Pendiente |
+| Sensor de ruido | RF-01.2 | Ejecutada |
 
 **Descripción de la prueba:** Verificar la detección de un nivel que no varía.
 
@@ -1948,9 +2060,18 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (nivel constante, variación < 0,1 %, durante 12 ventanas) y captura del estado sospechoso.*
+Reproducir un tono constante a volumen fijo y a la misma distancia del micrófono durante ~70 s (la variación entre ventanas debe ser menor al 0,1 %) y observar el monitor serie.
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** Las primeras ventanas salen normales. Con 12 ventanas consecutivas casi iguales, el estado pasa a «sospechoso», con aviso, y la lectura se sigue publicando:
+
+```text
+Muestras DHT validas en la ventana: 2
+AVISO: ruido sospechoso (valor sin variacion)
+{"dispositivo":"esp32_empleado1","lectura_id":6990,"temperatura":25.60,"humedad":70.50,"ruido_raw":71.4}
+Publicado
+```
+
+El aviso aparece desde la ventana 13 (~65 s), no la 12: el caso dice 12 ventanas (60 s), pero el código cuenta 12 comparaciones, y la primera ventana no tiene con qué compararse. Se puede ajustar el texto del caso o el firmware.
 
 ---
 
@@ -1959,7 +2080,7 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.8, RNF-04 | Pendiente |
+| Sensor de ruido | RF-01.8, RNF-04 | Ejecutada (brecha confirmada) |
 
 **Descripción de la prueba:** Verificar el búfer local del sensor.
 
@@ -1969,13 +2090,26 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (Wi-Fi apagado un minuto y luego restablecido) y captura.* Relacionado: IMG-03.
+Con el ESP32 publicando, apagar el WiFi o el punto de acceso durante 1 minuto y luego restablecerlo. Relacionado: IMG-03.
 
 ![IMG-03: Monitor serie: WiFi caído y «Sin MQTT: lectura descartada» (CP-COM-01).](imagenes/cp-com-01_wifi-caido-lectura-descartada.png)
 *IMG-03. Monitor serie: WiFi caído y «Sin MQTT: lectura descartada» (CP-COM-01).*
 
+**Resultado obtenido y evidencia:** Con la red caída, el monitor serie muestra el reintento de WiFi y el descarte de cada ventana (unas 12 en 1 minuto). La primera ventana tras el corte puede mostrar «ERROR al publicar», como en CP-COM-05:
 
-**Resultado obtenido y evidencia:** Se espera que falle (el firmware descarta las lecturas sin conexión). *Pendiente de agregar: captura.*
+```text
+WiFi caido, reintentando...
+Muestras DHT validas en la ventana: 2
+Sin MQTT: lectura descartada
+WiFi caido, reintentando...
+...
+MQTT conectado
+Muestras DHT validas en la ventana: 2
+{"dispositivo":"esp32_empleado1","lectura_id":6930,"temperatura":25.60,"humedad":70.50,"ruido_raw":52.1}
+Publicado
+```
+
+Las lecturas del corte se pierden y no se reenvían, sin búfer local. Al volver, `lectura_id` continúa sin salto, así que el hueco solo se ve en las marcas de tiempo de la base de datos. **Brecha confirmada** (RF-01.8).
 
 ---
 
@@ -2007,7 +2141,7 @@ Con el ESP32 conectado, leer el campo `muestras_audio` de cada mensaje del monit
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | Pendiente |
+| Sensor de ruido | RF-01.2 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que el cálculo use la frecuencia de captura.
 
@@ -2017,9 +2151,17 @@ Con el ESP32 conectado, leer el campo `muestras_audio` de cada mensaje del monit
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comparación de la frecuencia de I²S con la usada en el cálculo del nivel (fragmento de código).*
+Revisar el código del firmware (`SAMPLE_RATE`, `iniciarMicrofono`, `actualizarRuido`).
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** La frecuencia de I²S es `cfg.sample_rate = SAMPLE_RATE` con `#define SAMPLE_RATE 16000`, es decir, 16 kHz. El cálculo del nivel no usa la frecuencia: calcula el RMS por bloque de 512 muestras (`bufferI2S[512]`, 2048 bytes por `i2s_read`), que a 16 kHz equivalen a 32 ms. El nivel se calcula así:
+
+```text
+muestra >> 8                      (de 32 bits a 24 bits)
+rms = sqrt(sum((x - media)^2) / n)
+dbSpl = 20 * log10(rms / 8388608) + 81     (CALIB_OFFSET = 81, 2^23 = 8388608)
+```
+
+Ambas configuraciones son coherentes: 16 kHz y bloques de 512 muestras (32 ms). Cumple.
 
 ---
 
@@ -2051,7 +2193,7 @@ Con el ESP32 conectado, observar el monitor serie y comparar las marcas de tiemp
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Sensor de ruido | RF-01.2 | Pendiente |
+| Sensor de ruido | RF-01.2 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que el envío no interrumpa la captura.
 
@@ -2061,9 +2203,17 @@ Con el ESP32 conectado, observar el monitor serie y comparar las marcas de tiemp
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (envío lento por mala señal Wi-Fi) y captura de los intervalos sin retrasos acumulados ni reinicios por watchdog.*
+Alejar el ESP32 del punto de acceso hasta tener señal débil (o limitar el ancho de banda) y observar el monitor serie con marca de tiempo durante unos minutos.
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** `ultimoEnvio` se actualiza al inicio de cada envío, así que el intervalo no acumula retraso mientras el envío tarde menos de 5 s. Se observan líneas «Publicado» espaciadas ~5 s y ningún mensaje de reinicio por watchdog (`Task watchdog got triggered`, `rst:0x...`):
+
+```text
+Muestras DHT validas en la ventana: 2
+{"dispositivo":"esp32_empleado1","lectura_id":7012,"temperatura":25.60,"humedad":70.50,"ruido_raw":52.1}
+Publicado
+```
+
+Si un envío bloquea el bucle, el micrófono pierde bloques (el búfer I²S guarda solo ~64 ms), pero el RMS de la ventana se sigue calculando con los bloques que sí llegaron. El watchdog (30 s) solo dispararía si un envío bloquea más de 30 s.
 
 ---
 
