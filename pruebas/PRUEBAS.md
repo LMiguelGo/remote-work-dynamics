@@ -197,6 +197,7 @@ Alimentar el ESP32 (DHT22 + INMP441) con el firmware actual y observar el monito
 
 ![IMG-01: Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).](imagenes/cp-cap-01_lectura-ambiental-publicada.png)
 *IMG-01. Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).*
+
 ---
 
 <a id="cp-cap-02"></a>
@@ -1835,6 +1836,7 @@ Con el ESP32 conectado, observar el monitor serie en silencio y luego con conver
 
 ![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
 *IMG-04. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
+
 ---
 
 <a id="cp-rui-02"></a>
@@ -1861,6 +1863,7 @@ Con el ESP32 conectado, dejar el micrófono en el lugar más silencioso posible 
 
 ![IMG-02: Monitor serie: DHT descartado por TIMEOUT, lectura descartada y estado «falla» (CP-CAP-03).](imagenes/cp-cap-03_dht-descartado.png)
 *IMG-02. Monitor serie: DHT descartado por TIMEOUT, lectura descartada y estado «falla» (CP-CAP-03).*
+
 ---
 
 <a id="cp-rui-03"></a>
@@ -2136,6 +2139,7 @@ Con el ESP32 conectado, leer el campo `muestras_audio` de cada mensaje del monit
 
 ![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
 *IMG-04. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
+
 ---
 
 <a id="cp-rui-12"></a>
@@ -2188,6 +2192,7 @@ Con el ESP32 conectado, observar el monitor serie y comparar las marcas de tiemp
 
 ![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
 *IMG-04. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
+
 ---
 
 <a id="cp-rui-14"></a>
@@ -2240,6 +2245,7 @@ Con el ESP32 conectado, observar en el monitor serie que cada mensaje trae tempe
 
 ![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
 *IMG-04. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
+
 ---
 
 ## 8. Rendimiento y escalabilidad
