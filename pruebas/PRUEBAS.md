@@ -2,8 +2,6 @@
 
 Documentación de los casos de prueba del proyecto **Infraestructura Telemática para el Análisis de Dinámicas de Trabajo Remoto** (Énfasis IV, Universidad del Cauca): qué se prueba, cómo se ejecuta, qué se espera y la evidencia de lo ejecutado hasta ahora.
 
-Los casos se diseñaron en la Actividad 3 y se ejecutan y documentan en la Actividad 4 y en la presentación final. Los casos que aún no tienen evidencia están incluidos igualmente y marcados como **Pendiente**, con la indicación de qué falta por agregar.
-
 ## Estructura de la carpeta `pruebas/`
 
 ```text
