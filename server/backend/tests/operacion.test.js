@@ -10,7 +10,7 @@ const {
 const AHORA = new Date('2026-10-20T12:00:00.000Z');
 
 // Filas tal como las entrega dataSources.repo.estadoDeFuentes: una por fuente,
-// con el dueno y la ultima actividad (MAX(events.time)) o null si nunca hubo.
+// con la persona a la que pertenece y la ultima actividad (MAX(events.time)) o null si nunca hubo.
 const FUENTES = [
   {
     id: 1,

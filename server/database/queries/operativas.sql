@@ -1,10 +1,7 @@
--- server/database/queries/operativas.sql
--- Consultas operativas como evidencia de persistencia funcional (Actividad 5).
--- No documentan buenas practicas (eso se aplica en el codigo): demuestran que el
--- almacenamiento responde a las consultas reales del sistema, una por cada tipo
--- de dato que persiste.
+-- Consultas para comprobar que la base de datos guarda y devuelve cada tipo de dato
+-- que usa el sistema, una por cada tipo.
 --
--- Como correrlas, con el stack arriba y el seed hecho:
+-- Como ejecutarlas, con los contenedores en ejecucion y el seed ejecutado:
 --   docker exec -i database psql -U postgres -d rwd_database -f - < server/database/queries/operativas.sql
 -- o abrir psql y pegarlas una a una.
 
@@ -89,8 +86,7 @@ SELECT time_bucket('1 day', e.time) AS ventana,
 
 -- 6. Eventos de Jira por incidencia (fuente jira, identifier del proyecto). Ultimo
 --    estado conocido de cada issue y su tipo, como evidencia de la ingesta del
---    conector. Es la materia prima de Lead Time, MTTR y tiempo bloqueado que
---    calculara la capa de analitica.
+--    conector. Es la materia prima de Lead Time, MTTR y tiempo bloqueado.
 SELECT e.payload->>'issue_key' AS incidencia,
        count(*) AS eventos,
        max(e.time) AS ultimo_evento
@@ -100,7 +96,7 @@ SELECT e.payload->>'issue_key' AS incidencia,
  GROUP BY e.payload->>'issue_key'
  ORDER BY incidencia;
 
--- 7. Verificacion de la politica de retencion sobre events (Actividad 5). Confirma
+-- 7. Verificacion de la politica de retencion sobre events. Confirma
 --    que Timescale tiene programado el job que poda los datos antiguos.
 SELECT j.proc_name,
        j.schedule_interval,

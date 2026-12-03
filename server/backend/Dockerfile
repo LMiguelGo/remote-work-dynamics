@@ -9,7 +9,7 @@ RUN npm ci --omit=dev
 
 COPY . .
 
-# La imagen corre como el usuario 'node' que ya trae la imagen base, no como root.
+# La imagen corre como el usuario 'node' que ya incluye la imagen base, no como root.
 # El directorio de trabajo queda a su nombre para que el seed pueda escribir el
 # archivo de claves temporales en /app cuando se ejecuta dentro del contenedor.
 RUN chown -R node:node /app

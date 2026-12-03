@@ -7,7 +7,7 @@ const { construirOrganizacion } = require('../services/organizacion.service');
 const { detalleDePersona } = require('./analitica.controller');
 const { registrosDePersona } = require('./registros.controller');
 
-// Arma la lista de equipos (lider + integrantes) de los lideres dados y reune
+// Prepara la lista de equipos (lider + integrantes) de los lideres dados y reune
 // los ids de todos los integrantes para una sola lectura de analiticas.
 async function reunirEquipos(lideres) {
   const equipos = [];

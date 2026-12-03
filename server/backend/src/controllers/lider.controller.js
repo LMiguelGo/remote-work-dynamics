@@ -8,7 +8,7 @@ const { construirConectividad } = require('../services/operacion.service');
 const { detalleDePersona } = require('./analitica.controller');
 const { registrosDePersona } = require('./registros.controller');
 
-// GET /equipo -> arma el equipo del lider en sesion.
+// GET /equipo -> devuelve el equipo del lider en sesion.
 async function miEquipo(req, res) {
   const liderId = req.usuario.id;
 
@@ -26,7 +26,8 @@ async function miEquipo(req, res) {
 }
 
 // GET /equipo/conectividad -> conectividad (solo lectura) de los integrantes del
-// lider en sesion. Reusa el mismo armado que el gerente, pero acotado a su equipo.
+// lider en sesion. Usa la misma construccion que la vista del gerente, acotada a
+// su equipo.
 async function conectividadEquipo(req, res) {
   const liderId = req.usuario.id;
   const integrantes = await teams.miembrosDeLider(pool, liderId);

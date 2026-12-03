@@ -1,4 +1,4 @@
-// Acceso a alerts. SQL siempre parametrizado.
+// Acceso a alerts.
 
 async function deUsuario(pool, userId) {
   const r = await pool.query(

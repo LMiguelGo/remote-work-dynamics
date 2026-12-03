@@ -1,7 +1,7 @@
 const ahora = new Date();
 const periodoActual = `${ahora.getFullYear()}-${String(ahora.getMonth() + 1).padStart(2, '0')}`;
 
-// Valores por defecto SOLO de desarrollo. En produccion se exigen por entorno
+// Valores por defecto solo de desarrollo. En produccion se exigen por entorno
 // (ver la guarda de abajo). No son secretos reales y no deben usarse desplegados.
 const JWT_SECRET_DEV = 'dev-secret-cambiar-en-produccion';
 const INGEST_TOKEN_DEV = 'dev_ingest_token';
@@ -15,12 +15,11 @@ const config = {
     'postgresql://postgres:postgres_password@database:5432/rwd_database',
   JWT_SECRET: process.env.JWT_SECRET || JWT_SECRET_DEV,
   MQTT_URL: process.env.MQTT_URL || 'mqtt://broker-mqtt:1883',
-  // Credenciales opcionales del broker. En la demo el broker es anonimo, asi que
-  // quedan undefined; el suscriptor solo las pasa si estan definidas.
+  // Credenciales del broker. Son opcionales: el suscriptor solo las envia si estan
+  // definidas.
   MQTT_USERNAME: process.env.MQTT_USERNAME,
   MQTT_PASSWORD: process.env.MQTT_PASSWORD,
-  // Topico donde el firmware ESP32 publica sus lecturas ambientales. Reutiliza el
-  // del prototipo anterior (src/mqtt.js) y queda configurable por entorno.
+  // Topico donde el ESP32 publica sus lecturas ambientales.
   MQTT_TOPIC: process.env.MQTT_TOPIC,
   // Token compartido para la ingesta HTTP de sensores y conectores. Defecto solo
   // de desarrollo. Lo comparten el firmware ESP32 y el conector de Jira, asi que
@@ -32,11 +31,14 @@ const config = {
   // produccion se fija por entorno para no quedar abierto a cualquier origen.
   CORS_ORIGIN:
     process.env.CORS_ORIGIN || 'http://localhost,http://localhost:80,http://localhost:5173',
+  // Clave con la que GitHub firma los avisos del webhook. En produccion es obligatoria.
   GITHUB_WEBHOOK_SECRET: process.env.GITHUB_WEBHOOK_SECRET || GITHUB_WEBHOOK_SECRET_DEV,
   GITHUB_TOKEN: process.env.GITHUB_TOKEN,
+  // Campo personalizado de Jira donde estan los story points.
   JIRA_STORY_POINTS_FIELD: process.env.JIRA_STORY_POINTS_FIELD || 'customfield_10016',
-  // Contenedor de analitica, solo lectura: catalogo de metricas y correlaciones. Se alcanza por la red interna del
-  // compose; el navegador nunca lo llama. El catalogo cambia solo al desplegar analitica, por eso se guarda en memoria.
+  // Contenedor de analitica, solo lectura: catalogo de metricas y correlaciones. Se
+  // alcanza por la red interna del compose; el navegador nunca lo llama. El catalogo
+  // cambia solo al desplegar analitica, por eso se guarda en memoria.
   ANALYTICS_URL: (process.env.ANALYTICS_URL || 'http://analytics:8000').replace(/\/+$/, ''),
   ANALYTICS_TIMEOUT_MS: Number(process.env.ANALYTICS_TIMEOUT_MS) || 4000,
   ANALYTICS_CATALOGO_TTL_MS: Number(process.env.ANALYTICS_CATALOGO_TTL_MS) || 10 * 60 * 1000,

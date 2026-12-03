@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const { lecturaAEvento, procesarLectura } = require('../src/services/ingest.service');
 const { validarLecturaIngesta } = require('../src/utils/validacion');
 
-// lecturaAEvento es PURA: traduce el crudo del firmware ESP32 al contrato
+// lecturaAEvento traduce el crudo del firmware ESP32 al contrato
 // data_guide. Renombra llaves y convierte ruido_raw (0-4095) a dB.
 test('lecturaAEvento traduce el crudo del ESP32 a ambiental_reading', () => {
   const datos = { dispositivo: 'esp32_empleado1', temperatura: 23.5, humedad: 45, ruido_raw: 1200 };

@@ -1,4 +1,4 @@
-// El token de ingesta se fija por entorno ANTES de requerir config/middleware,
+// El token de ingesta se fija por entorno antes de requerir config/middleware,
 // porque config/index.js lee process.env una sola vez al cargarse.
 process.env.INGEST_TOKEN = 'token_de_prueba_123';
 

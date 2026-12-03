@@ -1,4 +1,4 @@
-// Acceso a employee_profiles. SQL siempre parametrizado.
+// Acceso a employee_profiles.
 
 async function obtenerPorUsuario(pool, userId) {
   const r = await pool.query(

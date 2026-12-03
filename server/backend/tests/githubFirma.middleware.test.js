@@ -1,6 +1,6 @@
 // Pruebas del middleware que valida la firma HMAC de los webhooks de GitHub.
 //   node --test tests/githubFirma.middleware.test.js
-// El secreto se fija ANTES de requerir el middleware: config/index.js lee
+// El secreto se fija antes de requerir el middleware: config/index.js lee
 // process.env una sola vez al cargarse.
 process.env.GITHUB_WEBHOOK_SECRET = 'secreto_de_prueba_github';
 

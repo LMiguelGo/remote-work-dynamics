@@ -9,8 +9,8 @@
 const { validarLecturaIngesta } = require('../utils/validacion');
 
 // El potenciometro del ESP32 entrega un crudo de 0 a 4095. Se lleva a una escala
-// aproximada de decibeles (30 a 90 dB) con una interpolacion lineal, igual que el
-// prototipo anterior: noise_level = 30 + (ruido_raw / 4095) * 60, redondeado a 1
+// aproximada de decibeles (30 a 90 dB) con una interpolacion lineal:
+// noise_level = 30 + (ruido_raw / 4095) * 60, redondeado a 1
 // decimal. Es una aproximacion para comparar contra el umbral de ruido del puesto,
 // no una medicion calibrada.
 function rawADecibeles(raw) {
@@ -18,7 +18,7 @@ function rawADecibeles(raw) {
   return Math.round((30 + (n / 4095) * 60) * 10) / 10;
 }
 
-// PURA: traduce el crudo del firmware al evento del contrato. Renombra llaves y
+// Traduce la lectura del firmware al evento del contrato. Renombra llaves y
 // convierte ruido_raw a dB. No valida (eso lo hace validarLecturaIngesta aparte).
 function lecturaAEvento(datos) {
   return {
@@ -33,8 +33,8 @@ function lecturaAEvento(datos) {
 
 // Procesa una lectura cruda llegada por MQTT o HTTP:
 //  - resuelve la fuente por su identifier (= datos.dispositivo);
-//  - si no existe, avisa y retorna SIN insertar y SIN lanzar;
-//  - valida la lectura; si esta mal formada, descarta SIN lanzar;
+//  - si no existe, avisa y retorna sin insertar y sin lanzar;
+//  - valida la lectura; si esta mal formada, descarta sin lanzar;
 //  - traduce e inserta via deps.insertar.
 // deps = { buscarFuentePorIdentifier(identifier) -> fuente|null, insertar(evento) }
 async function procesarLectura(deps, datos) {

@@ -11,9 +11,7 @@ const LONGITUD_MINIMA = 12;
 // bcrypt solo considera los primeros 72 bytes; 64 queda holgado y cubre NIST.
 const LONGITUD_MAXIMA = 64;
 
-// Lista negra breve de claves comunes y patrones triviales. En produccion se
-// puede ampliar con una lista de credenciales filtradas (p. ej. k-anonimato de
-// HaveIBeenPwned), pero una lista local ya corta los casos mas obvios.
+// Lista negra breve de claves comunes y patrones triviales.
 const CLAVES_COMUNES = new Set([
   'password', 'password1', 'contrasena', 'contraseña', '123456', '12345678',
   '123456789', '1234567890', 'qwerty', 'qwertyuiop', 'admin', 'administrador',
@@ -21,7 +19,7 @@ const CLAVES_COMUNES = new Set([
   'cambiar', 'cambiame', 'secret', 'letmein', 'master', 'root', 'usuario',
 ]);
 
-// Bases comunes que no deben aparecer NI como parte de la clave. Asi tambien se
+// Bases comunes que no deben aparecer ni como parte de la clave. Asi tambien se
 // rechazan variantes como 'password1234' o 'admin2026'.
 const SUBCADENAS_PROHIBIDAS = [
   'password', 'contrasena', 'contraseña', 'qwerty', '123456', 'iloveyou',
@@ -38,7 +36,7 @@ function esTrivial(clave) {
   return false;
 }
 
-// Valida una clave NUEVA contra la politica. Devuelve { ok, errores }.
+// Valida una clave nueva contra la politica. Devuelve { ok, errores }.
 function validarPoliticaClave(clave) {
   const errores = [];
   if (typeof clave !== 'string') {

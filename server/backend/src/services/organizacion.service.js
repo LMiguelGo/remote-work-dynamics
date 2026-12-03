@@ -1,4 +1,4 @@
-// Servicio PURO que arma la forma JSON de la organizacion para el gerente.
+// Funcion pura que prepara la respuesta JSON de la organizacion para el gerente.
 // Reutiliza construirEquipo para que cada equipo tenga el mismo resumen por
 // dimension. No calcula puntajes; solo agrupa y da forma. Nunca lanza.
 

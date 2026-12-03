@@ -1,6 +1,6 @@
 // Pruebas puras de la traduccion de avisos de Jira Automation al contrato.
 //   node --test tests/jira.service.test.js
-// El campo de story points se fija ANTES de requerir el servicio, porque
+// El campo de story points se fija antes de requerir el servicio, porque
 // config/index.js lee process.env una sola vez al cargarse.
 process.env.JIRA_STORY_POINTS_FIELD = 'customfield_20000';
 

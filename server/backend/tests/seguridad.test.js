@@ -1,6 +1,6 @@
-// Prueba autonoma y determinista del endurecimiento de seguridad (Tarea 8B).
+// Prueba de las cabeceras de seguridad y del limite de peticiones.
 // No usa base de datos ni supertest: monta una mini app express con helmet() y
-// un limitador de cuota baja, la levanta en un puerto efimero (app.listen(0)) y
+// un limitador de cuota baja, la inicia en un puerto efimero (app.listen(0)) y
 // hace peticiones reales con el modulo http nativo.
 
 const test = require('node:test');

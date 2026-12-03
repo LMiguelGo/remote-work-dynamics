@@ -29,8 +29,8 @@ async function detalleDePersona(req, res, personaId) {
     ventana.semanas
   );
   const correlaciones = await analitica.correlaciones(personaId);
-  // Cada cuanto recalcula la analitica: con menos de 24 h el panel se vuelve a consultar solo a ese ritmo. Si analitica no
-  // lo dice, se asume el cierre diario y el panel no se refresca solo.
+  // Cada cuanto recalcula la analitica: con menos de 24 h, el frontend vuelve a pedir el detalle a ese ritmo.
+  // Si analitica no lo dice, se asume el cierre diario y el frontend no lo vuelve a pedir solo.
   const recalculo = await analitica.verRecalculo().catch(() => null);
 
   return res.json({

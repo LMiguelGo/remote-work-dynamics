@@ -1,4 +1,4 @@
-// Servicio PURO de la tarjeta de ultimos registros del lider y del gerente.
+// Funciones puras de la tarjeta de ultimos registros del lider y del gerente.
 // Sirve para comprobar que los datos de cada fuente se estan guardando. No
 // consulta la base: recibe las filas ya leidas y devuelve una forma JSON limpia.
 

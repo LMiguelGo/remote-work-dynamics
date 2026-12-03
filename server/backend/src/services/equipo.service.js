@@ -1,5 +1,5 @@
-// Servicio PURO que arma la forma JSON del equipo de un lider.
-// El backend SOLO LEE analiticas; no calcula puntajes SPACE (eso corre en el
+// Funciones puras que preparan la respuesta JSON del equipo de un lider.
+// El backend solo lee las analiticas; no calcula puntajes SPACE (eso corre en el
 // contenedor de analitica). Aqui solo se agrupa y da forma a filas ya leidas.
 
 // Orden canonico de las 5 dimensiones SPACE.
@@ -98,7 +98,7 @@ function agregadoDeEquipo(integrantes) {
 }
 
 // construirEquipo(lider, integrantes, analiticas) -> respuesta
-// PURA. Nunca lanza por falta de datos.
+// No lanza por falta de datos.
 function construirEquipo(lider, integrantes, analiticas) {
   const porUsuario = agruparPorUsuario(analiticas);
 

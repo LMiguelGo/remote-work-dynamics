@@ -1,5 +1,5 @@
-// Prueba smoke del seed. Necesita la base, asi que se corre DENTRO del
-// contenedor backend, DESPUES de haber ejecutado scripts/seed.js.
+// Prueba smoke del seed. Necesita la base de datos, asi que se ejecuta en el
+// contenedor del backend, despues de ejecutar scripts/seed.js.
 //   node --test tests/seed.smoke.test.js
 const test = require('node:test');
 const assert = require('node:assert/strict');

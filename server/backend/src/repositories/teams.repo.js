@@ -1,4 +1,4 @@
-// Acceso a la estructura de equipos. SQL siempre parametrizado.
+// Acceso a la estructura de equipos.
 
 // Integrantes del equipo que lidera `liderId`, sin incluir al propio lider.
 async function miembrosDeLider(pool, liderId) {

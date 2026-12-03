@@ -1,7 +1,6 @@
-// Controlador HTTP de la ingesta de sensores. Recibe el cuerpo YA validado por el
-// middleware (validarLecturaIngesta), resuelve la fuente por 'dispositivo',
-// traduce el crudo al contrato e inserta. Responde 200 con el evento insertado,
-// o 404 si el dispositivo no tiene fuente registrada.
+// Controladores de la ingesta: lecturas del ESP32 (POST /api/ingesta/esp32), eventos
+// del contrato generico (POST /api/ingesta) y avisos de GitHub y de Jira. Los cuerpos
+// llegan ya autenticados y, cuando corresponde, validados por ingesta.routes.js.
 
 const { githubAEventos } = require('../services/github.service');
 const { jiraAEventos } = require('../services/jira.service');
@@ -10,6 +9,8 @@ const dataSources = require('../repositories/dataSources.repo');
 const events = require('../repositories/events.repo');
 const { lecturaAEvento } = require('../services/ingest.service');
 
+// Guarda una lectura del ESP32. Responde 404 si el dispositivo no tiene fuente
+// registrada.
 async function ingestarEsp32(req, res) {
   const datos = req.body;
   const fuente = await dataSources.buscarPorIdentifier(pool, datos.dispositivo);
@@ -27,7 +28,7 @@ async function ingestarEsp32(req, res) {
 }
 
 // Ingesta generica del contrato del equipo: { identifier, event_type, time?, payload }.
-// La usan los conectores (Jira de Karol, y a futuro GitHub y SonarQube). Resuelve la
+// La usan los conectores que ya envian el contrato, como el de Jira. Resuelve la
 // fuente por identifier y guarda el evento tal cual, sin interpretar el payload.
 // 404 si el identifier no tiene fuente registrada: el conector lo trata como fallo
 // y reintenta, y queda claro que falta sembrar esa data_source.
@@ -46,7 +47,7 @@ async function ingestarEvento(req, res) {
   return res.status(200).json({ ok: true, evento });
 }
 
-// Guarda los eventos que traducen los servicios de GitHub y Jira. Cada evento trae
+// Guarda los eventos que traducen los servicios de GitHub y Jira. Cada evento incluye
 // quien lo origino (login de GitHub o accountId de Jira); se busca su data_source por
 // ese identificador y por tipo de fuente. Si no hay fuente, el aviso se ignora.
 async function guardarEventos(eventos, sourceType, quienEs) {

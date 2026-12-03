@@ -1,3 +1,8 @@
+// Traduce los avisos del webhook de GitHub (pull_request, pull_request_review y push)
+// a eventos del contrato. Un tipo o una accion que no se usa devuelve una lista vacia.
+// https://docs.github.com/en/webhooks/webhook-events-and-payloads
+
+// Prefijos de Conventional Commits (https://www.conventionalcommits.org).
 const PREFIJOS = /^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\(.+\))?!?:/;
 
 // Devuelve [{ login, eventType, payload, time }]
@@ -25,7 +30,7 @@ function githubAEventos(tipo, body) {
       time: r.submitted_at,
       payload: {
         pr_number: pr.number,
-        is_first_attempt_approved: null,   // pendiente: requiere contar revisiones previas del PR
+        is_first_attempt_approved: null,   // el aviso de revision no indica si se aprobo en la primera revision
         review_responsiveness_minutes:
           Math.round(((new Date(r.submitted_at) - new Date(pr.created_at)) / 60000) * 10) / 10,
         pr_comment_density: pr.review_comments,
@@ -40,7 +45,7 @@ function githubAEventos(tipo, body) {
       payload: {
         commit_hash: c.id.slice(0, 7),
         conventional_commit_prefix: (c.message.match(PREFIJOS) || [])[1] || null,
-        lines_added: null,   // el push no trae líneas; ver nota
+        lines_added: null,   // el aviso push no incluye las lineas por commit
         lines_deleted: null,
       },
     }));

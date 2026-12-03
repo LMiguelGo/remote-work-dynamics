@@ -138,13 +138,13 @@ function validarLecturaIngesta(body) {
   return { ok: errores.length === 0, errores };
 }
 
-// Evento de ingesta generico del contrato del equipo (Jira, GitHub, SonarQube y
-// cualquier conector). Forma: { identifier, event_type, time?, payload }.
+// Evento de ingesta generico del contrato del equipo (lo usan los conectores,
+// como el de Jira). Forma: { identifier, event_type, time?, payload }.
 //  - identifier: cadena no vacia, resuelve la fila de data_sources.
 //  - event_type: cadena no vacia (p. ej. issue_created, issue_updated).
 //  - time: opcional; si viene, fecha ISO 8601 valida. Si falta, la base pone now().
 //  - payload: objeto (se guarda como JSONB tal cual).
-// No se exige una forma fija del payload: cada fuente trae la suya y el backend la
+// No se exige una forma fija del payload: cada fuente tiene la suya y el backend la
 // persiste sin interpretarla. La semantica la aplica la capa de analitica.
 function validarEventoIngesta(body) {
   const errores = [];

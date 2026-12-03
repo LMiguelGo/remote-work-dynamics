@@ -30,7 +30,7 @@ function exigeRol(rol) {
 }
 
 // Bloquea el uso normal mientras el usuario tenga una clave temporal sin cambiar.
-// Se aplica a las rutas de negocio, NO a la de cambio de clave. Responde 403 con
+// Se aplica a las rutas de negocio, no a la de cambio de clave. Responde 403 con
 // un codigo para que el frontend lleve a la pantalla de cambio obligatorio.
 function exigeClaveActualizada(req, res, next) {
   if (req.usuario && req.usuario.mc === true) {
