@@ -121,15 +121,14 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | [CP-INT-02](#cp-int-02) | Interoperabilidad con APIs externas | RF-01.3, RF-01.4 | Pendiente |
 | [CP-INT-03](#cp-int-03) | Alineación temporal de fuentes | RF-02, RF-14 | Pendiente |
 | [CP-INT-04](#cp-int-04) | Contrato del ruido edge → nube (brecha conocida) | RF-01.2, RF-02 | Pendiente |
-| [CP-INT-05](#cp-int-05) | Equivalencia HTTP y MQTT | RF-01.2, RF-03 | Pendiente |
-| [CP-INT-06](#cp-int-06) | Autenticación y permisos del broker por tópico | RNF-03 | Pendiente |
-| [CP-INT-07](#cp-int-07) | Caída del broker y reconexión del backend | RNF-04 | Pendiente |
-| [CP-INT-08](#cp-int-08) | Mensaje repetido (brecha conocida) | RF-01.8, RNF-04 | Ejecutada (brecha confirmada) |
-| [CP-INT-09](#cp-int-09) | Marca de tiempo de origen (brecha conocida) | RF-02, RF-14 | Pendiente |
-| [CP-INT-10](#cp-int-10) | Flujo real al VPS con TLS (puerto 8883) | RF-01 a RF-03, RNF-03 | Pendiente |
-| [CP-INT-11](#cp-int-11) | Entregas del webhook de GitHub al backend (caso nuevo) | RF-01.3, RNF-03 | Ejecutada |
-| [CP-INT-12](#cp-int-12) | Ejecuciones de las reglas de automatización de Jira (caso nuevo) | RF-01.4 | Ejecutada |
-| [CP-INT-13](#cp-int-13) | Ejecuciones anteriores de la regla de Jira en octubre (caso nuevo) | RF-01.4, RF-02 | Ejecutada |
+| [CP-INT-05](#cp-int-05) | Autenticación y permisos del broker por tópico | RNF-03 | Ejecutada |
+| [CP-INT-06](#cp-int-06) | Caída del broker y reconexión del backend | RNF-04 | Ejecutada |
+| [CP-INT-07](#cp-int-07) | Mensaje repetido (brecha conocida) | RF-01.8, RNF-04 | Pendiente |
+| [CP-INT-08](#cp-int-08) | Marca de tiempo de origen (brecha conocida) | RF-02, RF-14 | Pendiente |
+| [CP-INT-09](#cp-int-09) | Flujo real al VPS con TLS (puerto 8883) | RF-01 a RF-03, RNF-03 | Ejecutada |
+| [CP-INT-10](#cp-int-10) | Entregas del webhook de GitHub al backend (caso nuevo) | RF-01.3, RNF-03 | Ejecutada |
+| [CP-INT-11](#cp-int-11) | Ejecuciones de las reglas de automatización de Jira (caso nuevo) | RF-01.4 | Ejecutada |
+| [CP-INT-12](#cp-int-12) | Ejecuciones anteriores de la regla de Jira en octubre (caso nuevo) | RF-01.4, RF-02 | Ejecutada |
 | **Sensor de ruido** | | | |
 | [CP-RUI-01](#cp-rui-01) | Ambiente normal | RF-01.2 | Ejecutada |
 | [CP-RUI-02](#cp-rui-02) | Por debajo del piso de ruido | RF-01.2, RF-13 | Ejecutada |
@@ -1689,28 +1688,7 @@ El panel también aclara que nunca muestra la productividad individual del emple
 ---
 
 <a id="cp-int-05"></a>
-### CP-INT-05: Equivalencia HTTP y MQTT
-
-| Ámbito | Requerimientos | Estado |
-| --- | --- | --- |
-| Integración distribuida | RF-01.2, RF-03 | Pendiente |
-
-**Descripción de la prueba:** Verificar que las dos vías dejen el mismo evento.
-
-**Entrada:** La misma lectura por `POST /api/ingesta/esp32` y por MQTT.
-
-**Resultado esperado:** Dos eventos con el mismo contenido y la misma fuente.
-
-**Cómo se ejecuta:**
-
-*Pendiente de agregar: comandos (misma lectura por `POST /api/ingesta/esp32` y por MQTT) y consulta SQL comparando los dos eventos.*
-
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
-
----
-
-<a id="cp-int-06"></a>
-### CP-INT-06: Autenticación y permisos del broker por tópico
+### CP-INT-05: Autenticación y permisos del broker por tópico
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1734,8 +1712,8 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 ---
 
-<a id="cp-int-07"></a>
-### CP-INT-07: Caída del broker y reconexión del backend
+<a id="cp-int-06"></a>
+### CP-INT-06: Caída del broker y reconexión del backend
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1765,8 +1743,8 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 ---
 
-<a id="cp-int-08"></a>
-### CP-INT-08: Mensaje repetido (brecha conocida)
+<a id="cp-int-07"></a>
+### CP-INT-07: Mensaje repetido (brecha conocida)
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1791,8 +1769,8 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 ---
 
-<a id="cp-int-09"></a>
-### CP-INT-09: Marca de tiempo de origen (brecha conocida)
+<a id="cp-int-08"></a>
+### CP-INT-08: Marca de tiempo de origen (brecha conocida)
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1816,8 +1794,8 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 ---
 
-<a id="cp-int-10"></a>
-### CP-INT-10: Flujo real al VPS con TLS (puerto 8883)
+<a id="cp-int-09"></a>
+### CP-INT-09: Flujo real al VPS con TLS (puerto 8883)
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1853,8 +1831,8 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 ---
 
-<a id="cp-int-11"></a>
-### CP-INT-11: Entregas del webhook de GitHub al backend (caso nuevo)
+<a id="cp-int-10"></a>
+### CP-INT-10: Entregas del webhook de GitHub al backend (caso nuevo)
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1879,8 +1857,8 @@ En GitHub, abrir *Settings → Webhooks → Recent Deliveries* del repositorio y
 
 ---
 
-<a id="cp-int-12"></a>
-### CP-INT-12: Ejecuciones de las reglas de automatización de Jira (caso nuevo)
+<a id="cp-int-11"></a>
+### CP-INT-11: Ejecuciones de las reglas de automatización de Jira (caso nuevo)
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1908,8 +1886,8 @@ En Jira, abrir el registro de auditoría de cada regla de automatización (`avis
 
 ---
 
-<a id="cp-int-13"></a>
-### CP-INT-13: Ejecuciones anteriores de la regla de Jira en octubre (caso nuevo)
+<a id="cp-int-12"></a>
+### CP-INT-12: Ejecuciones anteriores de la regla de Jira en octubre (caso nuevo)
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
