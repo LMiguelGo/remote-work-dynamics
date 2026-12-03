@@ -7,12 +7,12 @@ Documentación de los casos de prueba del proyecto **Infraestructura Telemática
 ```text
 docs/pruebas/
 ├── PRUEBAS.md        # este documento
-├── imagenes/         # capturas de evidencia (nombradas con el ID del caso, p. ej. cp-api-01-02_*.jpg), referenciadas desde la sección Media
+├── imagenes/         # capturas de evidencia (nombradas con el ID del caso, p. ej. cp-api-01-02_*.jpg), referenciadas desde el índice de imágenes de evidencia
 └── rendimiento/      # simulador y datos crudos de la Actividad 5
 ```
 
 - Los **comandos** de cada prueba están dentro de este documento, en el caso correspondiente.
-- Las **imágenes** se muestran dentro del *Resultado obtenido* de cada caso; la sección [Media](#media) es solo un índice de qué imagen corresponde a qué caso.
+- Las **imágenes** se muestran dentro del *Resultado obtenido* de cada caso; la sección [Índice de imágenes de evidencia](#media) es solo un índice de qué imagen corresponde a qué caso.
 - Las pruebas de rendimiento y carga (Actividad 5) están en la sección *Rendimiento y escalabilidad* (`CP-REN-NN`); sus scripts y datos crudos están en `docs/pruebas/rendimiento`.
 
 ## Cómo son las pruebas
@@ -2897,7 +2897,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 ---
 
 <a id="media"></a>
-## Media (índice de imágenes de evidencia)
+## Índice de imágenes de evidencia
 
 Las imágenes están en [`imagenes/`](imagenes/) y se muestran dentro de cada caso. Se nombran con el ID del caso que evidencian: `cp-<ámbito>-<NN>_<descripción>` (si sirven a varios casos se encadenan los números, p. ej. `cp-api-01-02_...`). Esta tabla es un índice con miniaturas; la imagen completa está en cada caso.
 
