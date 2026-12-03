@@ -1,308 +1,367 @@
 # Backend — Infraestructura Telemática para el Análisis de Dinámicas de Trabajo Remoto
 
-Servicio que recibe la actividad de trabajo, la persiste en PostgreSQL con TimescaleDB y la expone por una API con control de acceso por rol. Es la reescritura del prototipo sobre la base de datos real y en contenedores. Recibe eventos de los sensores y de los conectores, los guarda, lee la analítica que calcula otro contenedor y entrega a cada rol lo que le corresponde.
+El backend es el servicio central del sistema. Recibe los datos que envían el ESP32, GitHub, Jira y la aplicación web, los valida, los guarda en PostgreSQL con TimescaleDB y los entrega por medio de una API REST con control de acceso por rol. Los puntajes del marco SPACE los calcula el contenedor de analítica, y el backend lee esos resultados y le entrega a cada rol solo la información que le corresponde.
 
-Construido con **Node.js 22**, **Express**, **JWT** y el cliente **pg** sobre **PostgreSQL** con la extensión **TimescaleDB**. Las lecturas de los sensores entran por HTTP y por un broker **MQTT**.
+Está desarrollado con **Node.js 22** y **Express 4**, usa **JSON Web Tokens (JWT)** para las sesiones y el cliente **pg** para conectarse a PostgreSQL. Las lecturas del ESP32 llegan por medio del broker **MQTT** Mosquitto o por HTTP.
+
+## Contenido
+
+- [Descripción](#descripción)
+- [Integración con los demás módulos](#integración-con-los-demás-módulos)
+- [Arquitectura interna](#arquitectura-interna)
+- [Requisitos](#requisitos)
+- [Variables de entorno](#variables-de-entorno)
+- [Ejecución](#ejecución)
+- [API](#api)
+- [Seguridad](#seguridad)
+- [Pruebas](#pruebas)
+- [Problemas que pueden presentarse y cómo solucionarlos](#problemas-que-pueden-presentarse-y-cómo-solucionarlos)
+- [Limitaciones conocidas](#limitaciones-conocidas)
+- [Decisiones de diseño](#decisiones-de-diseño)
 
 ---
 
 ## Descripción
 
-El backend recoge señales de trabajo sin acceder a contenido privado. El principio de diseño es la minimización. Se guardan agregados y actividad verificable, nunca contenido de comunicaciones ni navegación específica. Los datos de la persona se referencian por su identificador y el token de sesión solo lleva el id y el rol, sin información personal.
+El backend registra señales de la actividad de trabajo sin acceder a contenido privado, y su principio de diseño es guardar solo los datos necesarios. De cada commit guarda el hash corto y el prefijo de Conventional Commits, como `feat` o `fix`, y de cada pull request guarda el número, la acción y la cantidad de líneas agregadas y borradas, pero nunca guarda el mensaje del commit ni el código. De cada tarea de Jira guarda la clave, el tipo, los estados y los puntos de historia, pero nunca guarda el título ni la descripción. Del ESP32 guarda la temperatura, la humedad y el nivel de ruido, y nunca guarda audio. El token de sesión solo contiene el id y el rol de la persona y un indicador de si su clave todavía es temporal.
 
-El servicio cubre la entrada de datos, el almacenamiento y el acceso. No calcula el puntaje SPACE ni genera alertas. Ese trabajo vive en el contenedor de analítica, que escribe sus resultados en dos tablas. El backend solo las lee y las entrega por la API. Si todavía no hay analítica, la respuesta sale vacía pero válida.
+El servicio se encarga de recibir los datos, guardarlos y controlar quién accede a ellos, pero no calcula el puntaje SPACE. Ese cálculo lo hace el contenedor de analítica, que escribe sus resultados en dos tablas de la base de datos, y el backend lee esas tablas y entrega los resultados por la API. Si la analítica todavía no ha calculado resultados, la API responde con una estructura válida sin datos.
 
 ### Roles y visibilidad
 
-| Rol | Qué ve |
+| Rol | Información a la que accede y acciones que puede hacer |
 |---|---|
-| Administrador del sistema | Crea las cuentas y asigna los roles. No ve métricas. Es una figura técnica, distinta del gerente |
-| Empleado | El contexto de su espacio, su jornada, sus alertas y qué datos se recogen. Inicia y cierra la jornada, responde las microencuestas y ajusta sus umbrales ambientales. Ninguna métrica de productividad, ni la propia |
-| Líder de equipo | El puntaje de cada integrante de su equipo con el desglose por dimensión, el agregado del equipo y la conectividad de sus integrantes en solo lectura |
-| Gerente | Los equipos en cascada con la métrica de cada líder, y la operación de los dispositivos y la conectividad de toda la organización |
+| Administrador del sistema | Crea las cuentas, asigna los roles, restablece claves y configura cada cuántos minutos la analítica recalcula los resultados del día. No tiene acceso a las métricas |
+| Empleado | Consulta las condiciones ambientales de su puesto de trabajo, su jornada, sus alertas y la información de qué datos se recogen. Inicia y finaliza su jornada, responde las encuestas y ajusta sus umbrales de temperatura, humedad y ruido. No tiene acceso a ninguna métrica de productividad, ni siquiera a las suyas |
+| Líder de equipo | Consulta el puntaje de cada integrante de su equipo con el detalle por dimensión, el resultado agregado del equipo, los últimos registros de cada integrante y la conectividad del equipo |
+| Gerente | Consulta los equipos de su organización agrupados por líder, el detalle de cualquier integrante de su organización, el estado de los dispositivos y la conectividad |
 
-Solo se mide al empleado. El líder y el gerente consumen esas métricas, no las generan sobre sí mismos. El líder es miembro del equipo de líderes y a cada equipo de empleados le corresponde uno de esos líderes.
+Las métricas solo se calculan para el rol de empleado. El líder y el gerente consultan esas métricas, pero el sistema no calcula métricas sobre ellos.
 
 ---
 
-## Arquitectura
+## Integración con los demás módulos
 
-Separación por responsabilidad. Cada capa tiene una sola tarea y no conoce las de arriba.
-
-```
-src/
-├── config/        Variables de entorno y constantes del servicio
-├── db/            Pool de conexiones a PostgreSQL
-├── repositories/  Acceso a cada tabla, SQL siempre parametrizado
-├── services/      Logica pura sobre las filas ya consultadas
-├── controllers/   Traducen la peticion HTTP a llamadas de servicio
-├── routes/        API, prefijos y guardas de rol
-├── middlewares/   Sesion, rol, validacion, limite de intentos, errores
-├── mqtt/          Suscriptor que recibe las lecturas del ESP32
-├── utils/         Fechas y validadores reutilizables
-├── app.js         Ensamblaje de Express
-└── server.js      Arranque del servidor y del suscriptor MQTT
-```
-
-Los servicios son funciones puras sobre datos ya leídos, así que se prueban sin base. Los repositorios se verifican contra el stack levantado. El motor de puntaje no conoce HTTP. Una lectura que llega por el broker y una que llega por la ingesta HTTP terminan en el mismo `INSERT`, y el cálculo no cambia.
-
-Recorrido de una consulta por rol:
+El backend es el único componente que procesa los datos que llegan desde fuera del servidor y el único que guarda eventos en la base de datos. Todos los contenedores están conectados a la red interna de Docker `app-network`, y desde Internet solo se puede acceder al contenedor de Nginx Proxy Manager, por los puertos 80, 443 y 8883.
 
 ```
-GET /api/equipo   (token de un lider)
+ Internet                                    Servidor (red interna app-network)
+
+ Navegador ── HTTPS 443 ──┐                 ┌── /      ──► frontend :3000
+ GitHub ───── HTTPS 443 ──┤                 │
+ Jira ─────── HTTPS 443 ──┼──► nginx ───────┼── /api   ──► backend :3000 ──── SQL ────► database :5432
+ ESP32 ────── MQTTS 8883 ─┘  (Nginx Proxy   │                 ▲   │                         ▲
+                              Manager)      │                 │   └── HTTP ──► analytics :8000 ┘ SQL
+                                            └── 8883 ──► mosquitto :1883
+                                                              │
+                                                              └── el backend se suscribe al tópico del ESP32
+```
+
+### Comunicación con cada módulo
+
+| Módulo | Forma de comunicación | Autenticación | Datos que se intercambian | Configuración en el backend |
+|---|---|---|---|---|
+| Nginx Proxy Manager | Recibe las conexiones HTTPS y reenvía al backend las peticiones cuya ruta empieza por `/api`, por HTTP dentro de la red interna, a `backend:3000`. También recibe las conexiones MQTT cifradas del puerto 8883 y las reenvía a `mosquitto:1883` | La conexión desde Internet está cifrada con TLS hasta Nginx Proxy Manager, con certificados de Let's Encrypt | Todas las peticiones de la API y de la ingesta | `trust proxy` en 1, para que el backend lea la IP real del cliente en la cabecera `X-Forwarded-For` |
+| Frontend | Peticiones REST con cuerpo JSON a `/api`, que pasan por Nginx Proxy Manager | Token JWT en la cabecera `Authorization: Bearer` | Inicio de sesión, paneles por rol, jornada, encuestas, umbrales y administración de cuentas | `CORS_ORIGIN` |
+| Mosquitto | El backend se conecta como cliente MQTT y se suscribe al tópico donde publican los ESP32 | Usuario y clave del broker, guardados en `password_file`. La lista de control de acceso (`acl_file`) le permite al backend leer los tópicos de los dispositivos y a cada ESP32 publicar solo en el suyo | Un mensaje JSON con una lectura cada 5 s por dispositivo | `MQTT_URL`, `MQTT_TOPIC`, `MQTT_USERNAME`, `MQTT_PASSWORD` |
+| ESP32 por HTTP | `POST /api/ingesta/esp32`, como alternativa a MQTT | Token de ingesta en la cabecera `X-Ingest-Token` | La misma lectura JSON que se publica por MQTT | `INGEST_TOKEN` |
+| GitHub | Webhook que envía cada notificación a `POST /api/ingesta/github` | Firma HMAC SHA-256 del cuerpo en la cabecera `X-Hub-Signature-256` | Notificaciones de los eventos `push`, `pull_request` y `pull_request_review` | `GITHUB_WEBHOOK_SECRET` |
+| Jira | Dos reglas de Jira Automation que envían una solicitud web a `POST /api/ingesta/jira` | Token de ingesta en la cabecera `X-Ingest-Token` | Notificaciones de tarea creada y de cambio de estado de una tarea | `INGEST_TOKEN`, `JIRA_STORY_POINTS_FIELD` |
+| Base de datos | Consultas SQL por medio de un pool de conexiones de `pg` hacia `database:5432` | Usuario y clave de PostgreSQL | Lee y escribe las cuentas, las fuentes de datos y los eventos, y lee los resultados de la analítica | `DATABASE_URL` |
+| Analítica | Peticiones HTTP dentro de la red interna a `analytics:8000` | Ninguna, porque el puerto 8000 solo es accesible dentro de la red interna | Catálogo de las 28 métricas, correlaciones de cada persona y configuración del recálculo | `ANALYTICS_URL`, `ANALYTICS_TIMEOUT_MS`, `ANALYTICS_CATALOGO_TTL_MS` |
+
+### Escritura y lectura de las tablas
+
+| Tabla | Módulo que escribe | Módulo que lee |
+|---|---|---|
+| `users`, `roles`, `teams`, `team_roles` | El backend. El seed carga las cuatro tablas, y el administrador agrega filas a `users` cuando crea una cuenta | El backend |
+| `employee_profiles` | El backend, con el seed, cuando el administrador crea una cuenta de empleado y cuando el empleado cambia sus umbrales | El backend y la analítica, que lee la jornada pactada |
+| `data_sources` | El backend, con el seed y cuando el administrador crea una cuenta de empleado, que recibe su fuente `web_app`. Las fuentes de GitHub, Jira y el ESP32 se registran con una inserción SQL manual | El backend y la analítica |
+| `events` | Solo el backend | El backend y la analítica |
+| `dimension_analyses`, `metric_analyses` | Solo la analítica | El backend |
+| `alerts` | Ningún módulo, porque la generación automática de alertas no está implementada | El backend |
+
+### Comportamiento ante la falla de un módulo
+
+| Módulo que falla | Efecto en el backend |
+|---|---|
+| La base de datos | El contenedor del backend sigue en ejecución, pero todas las rutas que consultan la base de datos responden 500 hasta que la base de datos vuelve a funcionar. Las lecturas MQTT que llegan durante ese tiempo no se pueden guardar y se pierden |
+| Mosquitto | El cliente MQTT del backend intenta reconectarse cada 5 s y el resto del backend sigue en funcionamiento. Las lecturas que el ESP32 toma mientras el broker no está disponible se pierden, porque el firmware no tiene un búfer local |
+| La analítica, antes de que el backend haya obtenido el catálogo de métricas | Las rutas de detalle de una persona responden 503. Las demás rutas siguen funcionando con normalidad |
+| La analítica, cuando el backend ya obtuvo el catálogo de métricas | El backend usa el catálogo que tiene guardado en memoria, aunque ya haya vencido, y la respuesta del detalle incluye `correlaciones: null` |
+| El backend, por ejemplo mientras se reinicia | GitHub y Jira registran la entrega como fallida y no la vuelven a enviar automáticamente. En GitHub se puede reenviar manualmente desde *Recent Deliveries* con la opción *Redeliver*, y Jira deja el error en el registro de auditoría de la regla. Las lecturas MQTT de ese intervalo se pierden |
+
+### Contratos con los demás módulos
+
+- [`docs/data_guide.md`](../../docs/data_guide.md) define el tipo y los campos de cada evento que guarda el backend.
+- [`docs/interoperabilidad.md`](../../docs/interoperabilidad.md) indica qué módulo escribe y qué módulo lee cada tabla, y qué se debe revisar cuando una de ellas cambia.
+- [`server/analytics/docs/contrato_backend.md`](../analytics/docs/contrato_backend.md) define las rutas que el backend consulta en la analítica y el formato de sus respuestas.
+- [`integrations/jira/README.md`](../../integrations/jira/README.md) contiene la configuración de las dos reglas de Jira Automation, con su URL, sus encabezados y su cuerpo.
+
+---
+
+## Arquitectura interna
+
+El código está organizado en capas. Cada capa tiene una sola responsabilidad y no depende de las capas que están por encima de ella.
+
+```
+backend/
+├── scripts/
+│   └── seed.js        Carga los roles, las cuentas iniciales y la estructura de equipos
+├── src/
+│   ├── server.js      Inicia el servidor HTTP y el cliente MQTT, y los cierra en orden cuando el contenedor se detiene
+│   ├── app.js         Configura Express (helmet, CORS y el analizador de JSON) y registra las rutas
+│   ├── config/        Lee las variables de entorno e impide que el servicio inicie en producción sin los secretos
+│   ├── routes/        Define cada ruta y la cadena de middlewares que la protege
+│   ├── middlewares/   Sesión, rol, clave temporal, token de ingesta, firma de GitHub, tipo de contenido, validación, límites y errores
+│   ├── controllers/   Leen los datos de la petición, llaman a los repositorios y a los servicios y definen la respuesta HTTP
+│   ├── services/      Lógica sin acceso a la base de datos, como la conversión de las notificaciones y de las lecturas en eventos, la preparación de los paneles y el cliente HTTP de la analítica
+│   ├── repositories/  Consultas SQL parametrizadas, agrupadas por tabla
+│   ├── db/            Pool de conexiones a PostgreSQL
+│   ├── mqtt/          Cliente MQTT que se suscribe al tópico de los dispositivos y recibe las lecturas del ESP32
+│   └── utils/         Validadores de entrada, política de claves y manejo de fechas
+├── tests/             Pruebas automáticas con node:test
+├── Dockerfile         Imagen de producción basada en node:22-alpine, sin las dependencias de desarrollo y con el usuario node
+├── .env.example       Variables de ejemplo para desarrollo
+└── package.json
+```
+
+### Flujo de control de una petición
+
+1. Express recibe la petición y la procesa con la configuración de `app.js`, en este orden: `trust proxy`, helmet, CORS y el analizador del cuerpo JSON. Cuando el analizador lee el cuerpo, también guarda una copia sin modificar en `req.rawBody`, porque la firma de GitHub se calcula sobre el cuerpo exacto que se envió.
+2. Según su ruta, la petición pasa al enrutador de `/api`, que atiende los paneles, o al de `/api/ingesta`, que recibe los datos de los sensores y de las integraciones. Cada ruta ejecuta en orden su cadena de middlewares, y cualquier middleware puede detener la petición y responder con un código de error.
+3. En las rutas de los paneles, la cadena es `exigeSesion`, que responde 401 si el token no está, fue modificado o ya venció, `exigeClaveActualizada`, que responde 403 si la persona todavía no ha cambiado su clave temporal, `exigeRol`, que responde 403 si el rol no corresponde, `exigeJson`, que responde 415 si el cuerpo no es JSON, y `validarCon`, que responde 400 con la lista de errores de validación.
+4. En las rutas de ingesta, la cadena es el límite de 60 peticiones por minuto, que responde 429, `exigeTokenIngesta` o `exigeFirmaGithub`, que responden 401, `exigeJson`, que responde 415, y la validación de la lectura, que responde 400.
+5. El controlador lee los datos de la petición, llama a los repositorios para leer o escribir en la base de datos y a los servicios para preparar la respuesta, y define el código HTTP. Cuando el líder o el gerente consultan los datos de una persona, el controlador comprueba que la persona pertenezca a su equipo o a su organización y, si no pertenece, responde 404.
+6. Si un controlador o un repositorio lanza un error, `error.middleware` lo escribe en el registro del contenedor y responde con el código HTTP del error o, si el error no tiene uno, con 500.
+
+### Flujo de datos por capa
+
+| Capa | Datos que recibe | Datos que entrega |
+|---|---|---|
+| `routes` | La petición HTTP con su método y su ruta | La petición a la cadena de middlewares y al controlador de esa ruta |
+| `middlewares` | Las cabeceras y el cuerpo de la petición | `req.usuario` con el id y el rol de la persona cuando el token es válido, o una respuesta de error que detiene la petición |
+| `controllers` | `req.params`, `req.query`, `req.body` y `req.usuario` | Los parámetros que necesitan los repositorios y los servicios, y al final la respuesta JSON con su código HTTP |
+| `services` | Una notificación de GitHub o de Jira, una lectura del ESP32 o las filas que leyeron los repositorios | Eventos que solo contienen metadatos, o la respuesta del panel ya preparada. `analitica.client` entrega además el catálogo de métricas y las correlaciones que consulta en la analítica |
+| `repositories` | Los valores de la consulta, por ejemplo el id de una persona o un evento para guardar | Las filas que devuelve PostgreSQL |
+| `db` | La consulta SQL y sus parámetros | El resultado de PostgreSQL, por medio de una conexión del pool |
+| `mqtt` | Cada mensaje que el broker entrega del tópico de los dispositivos | La lectura convertida a un objeto JSON, que se procesa con el mismo servicio de la ingesta por HTTP |
+
+### Recorrido de una consulta del líder
+
+```
+GET /api/equipo   (token de un líder)
    │
-   ├─ auth.middleware    verifica el token y extrae el rol
-   ├─ api.routes         exige rol lider ──── si no ──→ 403
-   ├─ lider.controller   pide el equipo y su analitica
-   ├─ repositories       leen miembros y tablas de analisis
-   ├─ equipo.service     arma el desglose por dimension
-   └─ 200 con el equipo y el agregado
+   ├─ exigeSesion          verifica el token ──── si no es válido ──→ 401
+   ├─ exigeRol('lider')    revisa el rol ──── si no es líder ──→ 403
+   ├─ lider.controller     pide los integrantes del equipo y sus resultados
+   ├─ repositories         leen los integrantes y las tablas de análisis
+   ├─ equipo.service       prepara el detalle por dimensión y el resultado agregado del equipo
+   └─ 200 con los datos del equipo
 ```
 
-Recorrido del detalle de una persona (la ruta nueva, que además habla con la analítica):
+### Recorrido del detalle de una persona
 
 ```
-GET /api/equipo/integrantes/4/analitica   (token de un lider)
+GET /api/equipo/integrantes/4/analitica   (token de un líder)
    │
-   ├─ auth.middleware      verifica el token y extrae el rol
-   ├─ api.routes           exige rol lider ──── si no ──→ 403
-   ├─ lider.controller     comprueba que la persona sea de su equipo ──── si no ──→ 404
-   ├─ analitica.controller valida dias y semanas ──── si fallan ──→ 400
-   ├─ analitica.client     pide a la analitica el catalogo de metricas (lo guarda en memoria) ──── si no hay ──→ 503
-   ├─ analyses.repo        lee de la base los resultados guardados de la persona
-   ├─ analitica.client     pide a la analitica las correlaciones de la persona (si falla, van en null)
-   ├─ analitica.service    arma las cinco dimensiones con historial, franjas y correlaciones
+   ├─ exigeSesion, exigeRol ──── si no son válidos ──→ 401 o 403
+   ├─ lider.controller      comprueba que la persona pertenezca a su equipo ──── si no pertenece ──→ 404
+   ├─ analitica.controller  valida los parámetros dias y semanas ──── si no son válidos ──→ 400
+   ├─ analitica.client      pide a la analítica el catálogo de métricas y lo guarda 10 minutos
+   │                        ──── si no lo obtiene y no tiene uno guardado ──→ 503
+   ├─ analyses.repo         lee de la base de datos los resultados guardados de la persona
+   ├─ analitica.client      pide a la analítica las correlaciones (si la analítica no responde, quedan en null)
+   ├─ analitica.service     prepara las cinco dimensiones con su historial, sus franjas y sus correlaciones
    └─ 200 con el detalle
 ```
 
-Recorrido de una ingesta de sensor:
+### Recorrido de una lectura del ESP32
+
+Por MQTT, que es la vía que usa el ESP32 en el despliegue actual:
 
 ```
-POST /api/ingesta/esp32   (ESP32 por HTTP, o el broker por MQTT)
+El ESP32 publica en el tópico ──► mosquitto ──► mqtt/subscriber.js
    │
-   ├─ exigeTokenIngesta   compara el token compartido ──── si no ──→ 401
-   ├─ validacion          valida los campos de la lectura ──── si falla ──→ 400
-   ├─ ingest.service      convierte la lectura en evento
-   ├─ events.repo         INSERT en la hypertable
-   └─ 200 con el acuse
+   ├─ JSON.parse              si el mensaje no es JSON válido, lo descarta y lo escribe en el registro
+   ├─ ingest.service          valida la lectura ──── si está mal formada, la descarta
+   ├─ dataSources.repo        busca la fuente por el campo dispositivo ──── si no existe, descarta la lectura
+   ├─ ingest.service          convierte la lectura en un evento ambiental_reading
+   └─ events.repo             INSERT en la tabla events
 ```
 
----
+Por HTTP, el recorrido es el mismo, pero antes la petición pasa por el límite de peticiones, la validación del token de ingesta y la validación de la lectura. En lugar de descartar la lectura, el backend responde 401, 400 o 404.
 
-## Cambios de esta versión
+### Recorrido de una notificación de GitHub o de Jira
 
-Esta versión conecta el backend con el contenedor de analítica y le permite entregar, por persona, el historial de resultados listo para dibujar. La autenticación, los roles, la ingesta, el panel del empleado y la operación no cambiaron. El acuerdo con los demás componentes está en [`docs/interoperabilidad.md`](../../docs/interoperabilidad.md).
-
-### Agregado
-
-| Qué | Dónde |
-|---|---|
-| Ruta `GET /api/equipo/integrantes/:id/analitica` (líder) y `GET /api/organizacion/integrantes/:id/analitica` (gerente), con `dias` y `semanas` opcionales | `routes/api.routes.js`, `controllers/lider.controller.js`, `controllers/gerente.controller.js` |
-| Controlador compartido por las dos rutas | `controllers/analitica.controller.js` |
-| Cliente de la analítica: catálogo de métricas (en memoria) y correlaciones | `services/analitica.client.js` |
-| Servicio puro que arma el detalle de una persona | `services/analitica.service.js` |
-| Lectura del historial de resultados de una persona | `repositories/analyses.repo.js` (`historialDePersona`) |
-| Validación de `dias` (1 a 120) y `semanas` (1 a 26) | `utils/validacion.js` (`validarVentana`) |
-| Variables `ANALYTICS_URL`, `ANALYTICS_TIMEOUT_MS`, `ANALYTICS_CATALOGO_TTL_MS` | `config/index.js`, `.env.example` |
-
-El empleado **no** tiene ruta de detalle: nadie ve sus propias métricas.
-
-### Corregido
-
-- **`/api/equipo` y `/api/organizacion` juntaban las métricas de todas las semanas.** Analítica guarda una fila de dimensión por semana, y la consulta las traía todas; el servicio se quedaba con el puntaje de la más reciente pero metía en una sola lista las métricas de todas (en el entorno de prueba, 21 métricas en lugar de 3 para la dimensión A). Ahora `analyses.repo.deUsuarios` trae solo el periodo más reciente de cada persona, dimensión y frecuencia.
-- **S y P salían siempre vacías en el resumen.** Solo tienen métricas diarias y la consulta solo leía las filas semanales (`frequency = 'week'`). Ahora, por dimensión, el resumen trae el resultado de la última semana: el de sus métricas semanales y por sprint si lo tiene y, si no, el promedio de la semana de sus métricas diarias (la fila `day` con rango de lunes a domingo).
-
-### Cambios de comportamiento (misma forma de respuesta)
-
-- En `/api/equipo` y `/api/organizacion` los campos son los mismos, pero `frequency` puede ser `day` en las dimensiones S y P (el promedio de la semana de sus métricas diarias; su lista `metricas` va vacía porque esas filas no tienen métricas ligadas), y `metricas` trae solo las del periodo más reciente.
-- El agregado del equipo (`equipo.agregado`) ahora incluye S y P, por lo que el radar del frontend ya no las dibuja en 0.
-- En A y E, el resumen muestra el resultado semanal de las métricas semanales y por sprint, mientras que el detalle por persona abre en la vista del día. Los dos números son correctos y pueden diferir.
-
-### Sigue igual
-
-- Inicio de sesión, tokens, cambio de clave, roles y guardas de ruta, límite de intentos y cabeceras de seguridad.
-- Panel del empleado, jornada, encuestas, umbrales y alertas.
-- Ingesta de sensores (HTTP y MQTT), de GitHub, de Jira y por contrato.
-- Operación del gerente (dispositivos, conectividad y configuración) y conectividad del líder.
-- Cómo se alcanza la base de datos y el proxy de nginx hacia `/api`.
-- Rutas ya existentes: misma dirección y misma estructura de respuesta.
-
-### Dependencia nueva y qué pasa si falla
-
-El backend ahora es **cliente de la analítica** (`http://analytics:8000`, solo red interna). No agrega paquetes: usa `fetch`, incluido en Node 22.
-
-| Si la analítica... | Efecto |
-|---|---|
-| No responde y el backend nunca tuvo el catálogo | Las rutas de detalle contestan `503`. Todo lo demás sigue funcionando |
-| No responde, pero el backend ya tenía el catálogo | Sigue usando el último catálogo, aunque haya vencido |
-| No responde a las correlaciones | El detalle se entrega con `correlaciones: null` |
-| Cambia sus correlaciones (texto, números, relaciones nuevas) | Nada: el backend las pasa tal cual y no valida su contenido |
-| Cambia su catálogo | El backend lo toma al vencer su copia en memoria (10 minutos) |
+```
+POST /api/ingesta/github   (o /api/ingesta/jira)
+   │
+   ├─ límite de 60 peticiones por minuto ──── si se supera ──→ 429
+   ├─ exigeFirmaGithub        (o exigeTokenIngesta en Jira) ──── si no es válido ──→ 401
+   ├─ github.service          (o jira.service) convierte la notificación en eventos que solo contienen metadatos
+   ├─ dataSources.repo        busca la fuente por el usuario de GitHub o por el accountId de Jira
+   │                          ──── si no existe, no guarda el evento y escribe "Aviso de github ignorado" en el registro
+   ├─ events.repo             INSERT de cada evento
+   └─ 200 con { ok, guardados }
+```
 
 ---
 
 ## Requisitos
 
-- Docker y Docker Compose
-- Node.js 22 o superior, solo para correr las pruebas y el seed fuera del contenedor
+- Docker y Docker Compose.
+- Node.js 22 o una versión posterior, solo para ejecutar las pruebas fuera del contenedor.
 
-La base y el broker se levantan como servicios del `docker-compose.yml`. El servicio de base no publica puerto hacia el host. Solo es alcanzable desde la red interna por los otros contenedores.
+La base de datos, el broker, la analítica y el frontend se ejecutan como servicios del mismo `docker-compose.yml`. La base de datos no publica ningún puerto hacia la máquina anfitriona ni hacia Internet, y solo los otros contenedores pueden conectarse a ella por la red interna.
 
 ---
 
 ## Variables de entorno
 
-Las variables se documentan en `.env.example`. Para una copia local se copia a `.env` y se ajusta.
+En el servidor, el backend no usa un archivo `.env` propio. Las variables se definen en `server/.env`, que se crea a partir de `server/.env.example`, y Docker Compose se las pasa al contenedor sin valores por defecto. Algunas variables cambian de nombre en ese paso. `CORS_ORIGINS` llega al backend como `CORS_ORIGIN`, `BACKEND_PORT` llega como `PORT`, y `DATABASE_URL` se forma con `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT` y `POSTGRES_DB`.
+
+Si una variable no está definida en `server/.env`, Docker Compose la pasa al contenedor como una cadena vacía y el backend usa su valor de desarrollo. Por ejemplo, sin `MQTT_URL` el backend intenta conectarse a `mqtt://broker-mqtt:1883`, un nombre de host que no existe en este despliegue, porque el contenedor del broker se llama `mosquitto`. En producción, si falta `JWT_SECRET` o `INGEST_TOKEN`, el proceso del backend se detiene con un mensaje de error cuando intenta iniciar, y si falta `GITHUB_WEBHOOK_SECRET`, la ruta de GitHub responde 503.
 
 | Variable | Descripción |
 |---|---|
-| `PORT` | Puerto donde escucha el backend |
+| `PORT` | Puerto en el que el backend recibe las peticiones. En el servidor toma el valor de `BACKEND_PORT`, que debe coincidir con el puerto configurado en Nginx Proxy Manager para `/api` (3000) |
+| `NODE_ENV` | `production` en el servidor, definido en `server/.env`. En ese modo el backend no inicia sin un `JWT_SECRET` y un `INGEST_TOKEN` propios |
 | `DATABASE_URL` | Cadena de conexión a PostgreSQL |
-| `JWT_SECRET` | Clave para firmar los JWT de sesión |
-| `MQTT_URL` | URL del broker MQTT |
-| `MQTT_TOPIC` | Tópico donde el ESP32 publica sus lecturas |
-| `MQTT_USERNAME`, `MQTT_PASSWORD` | Credenciales del broker, opcionales. Vacías si el broker es anónimo |
-| `INGEST_TOKEN` | Token compartido que autentica la ingesta HTTP de sensores |
-| `CORS_ORIGIN` | Orígenes permitidos para CORS, separados por comas |
-| `GITHUB_WEBHOOK_SECRET` | Secreto compartido con el webhook de GitHub. Valida la firma de cada aviso |
-| `GITHUB_TOKEN` | Token de la API de GitHub. Opcional y reservado: aún no se usa en el código |
-| `JIRA_STORY_POINTS_FIELD` | Id del campo de story points en Jira, por ejemplo `customfield_10016` |
-| `ANALYTICS_URL` | Dirección del contenedor de analítica por la red interna. Por defecto `http://analytics:8000` |
-| `ANALYTICS_TIMEOUT_MS`, `ANALYTICS_CATALOGO_TTL_MS` | Espera máxima por respuesta de analítica (4000) y tiempo que se guarda en memoria su catálogo de métricas (10 minutos) |
+| `JWT_SECRET` | Clave con la que se firman los tokens de sesión |
+| `INGEST_TOKEN` | Token que comparten el ESP32 cuando envía por HTTP, la ingesta por contrato y las reglas de Jira |
+| `MQTT_URL` | Dirección del broker, por ejemplo `mqtt://mosquitto:1883` |
+| `MQTT_TOPIC` | Tópico al que se suscribe el backend para recibir las lecturas del ESP32 |
+| `MQTT_USERNAME`, `MQTT_PASSWORD` | Usuario y clave con los que el backend se autentica en el broker |
+| `CORS_ORIGIN` | Orígenes que CORS permite, separados por comas |
+| `GITHUB_WEBHOOK_SECRET` | Clave compartida con el webhook de GitHub, con la que se comprueba la firma de cada notificación |
+| `GITHUB_TOKEN` | Variable reservada. El código actual no la usa |
+| `JIRA_STORY_POINTS_FIELD` | Identificador del campo de puntos de historia en Jira, por ejemplo `customfield_10016` |
+| `ANALYTICS_URL` | Dirección de la analítica en la red interna. El valor por defecto es `http://analytics:8000` |
+| `ANALYTICS_TIMEOUT_MS`, `ANALYTICS_CATALOGO_TTL_MS` | Tiempo máximo que el backend espera una respuesta de la analítica (4000 ms) y tiempo que conserva el catálogo de métricas en memoria (10 minutos) |
 
-En producción el `JWT_SECRET` y el `INGEST_TOKEN` se fijan con cadenas largas y aleatorias, por ejemplo la salida de `openssl rand -hex 32`, y el `CORS_ORIGIN` se acota al dominio real del frontend. Los valores de `.env.example` son solo de desarrollo.
+Las tres variables de la analítica no están en el `docker-compose.yml`, así que en el servidor el backend usa sus valores por defecto.
+
+El `JWT_SECRET` y el `INGEST_TOKEN` de producción se generan como cadenas largas y aleatorias, por ejemplo con `openssl rand -hex 32`. Los valores que traen los archivos `.env.example` solo sirven para desarrollo.
+
+Los valores reales solo se guardan en `server/.env`, que está incluido en `.gitignore`, y se comparten con el equipo por un canal privado. Si una clave se sube al repositorio por error, no es suficiente con borrarla en un commit nuevo, porque queda en el historial. En ese caso se genera una clave nueva y se cambia en todos los lugares donde se usa. El `INGEST_TOKEN` está en `server/.env` y en las dos reglas de Jira, y la clave del webhook está en `server/.env` y en la configuración del webhook en GitHub. Después de cambiar `server/.env`, se vuelve a crear el contenedor del backend con `docker compose up -d backend`.
 
 ---
 
 ## Ejecución
 
-Desde la carpeta `server`, levantar todo el stack:
+La [guía de despliegue](../../docs/deploy-guide.md) explica cómo se configuran Nginx Proxy Manager y el modo de producción. Esta sección contiene los comandos propios del backend.
+
+Desde la carpeta `server`, con el archivo `server/.env` ya creado a partir de `server/.env.example`, se construyen las imágenes y se inician todos los contenedores:
 
 ```bash
-docker compose up --build
+docker compose up -d --build
 ```
 
-Con los contenedores arriba, sembrar dentro del contenedor del backend los roles, las cuentas de las personas y la estructura de equipos.
+La primera vez que se inicia el sistema, se cargan los roles, las cuentas iniciales y la estructura de equipos con el script de seed, que se ejecuta dentro del contenedor del backend:
 
 ```bash
 docker compose exec backend npm run seed
 ```
 
-**Salida esperada:**
+Salida esperada:
 
 ```
 Seed completado. Usuarios creados: admin1, gerente1, lider1, empleado1, empleado2
 Conteos: { ... }
 ```
 
-El backend queda en `http://localhost:3000` y el frontend en `http://localhost`. Cada cuenta se crea con su propia clave temporal, que el seed genera al azar y escribe en `server/backend/.seed-credenciales.txt`. Cada persona debe cambiar esa clave la primera vez que entra. Ese archivo está fuera de git y no se sube al repositorio.
+Cada cuenta se crea con una clave temporal aleatoria, que cada persona debe cambiar la primera vez que inicia sesión. El seed escribe esas claves en el archivo `.seed-credenciales.txt`, dentro del contenedor. Las claves se entregan a cada persona por un canal privado y después el archivo se borra:
 
-El seed no crea datos de analítica. Para ver las gráficas con datos en un entorno de pruebas, hay que cargar los datos sintéticos desde el contenedor de analítica después del sembrado. El README de analítica explica cómo hacerlo en la sección «Cargar datos de prueba».
+```bash
+docker compose exec backend cat .seed-credenciales.txt
+docker compose exec backend rm .seed-credenciales.txt
+```
 
-| Usuario | Rol | Qué demuestra al entrar |
+| Usuario | Rol | Información que muestra la aplicación cuando la persona inicia sesión |
 |---|---|---|
-| admin1 | administrador | Crea cuentas y asigna roles |
-| gerente1 | gerente | Los equipos en cascada y la operación de la organización |
-| lider1 | líder | Su equipo con el desglose y la conectividad de sus integrantes |
-| empleado1, empleado2 | empleado | El contexto de su espacio, sus alertas y la transparencia. Sin métricas de productividad |
+| admin1 | administrador | La creación de cuentas y la configuración del recálculo |
+| gerente1 | gerente | Los equipos de la organización agrupados por líder y el estado de los dispositivos |
+| lider1 | líder | Su equipo, con el detalle de cada integrante y la conectividad |
+| empleado1, empleado2 | empleado | Las condiciones ambientales de su puesto, sus alertas y el módulo de transparencia, sin métricas de productividad |
 
-La imagen del backend no siembra en el build. El seed es un paso aparte para no acoplar la construcción de la imagen a los datos.
+El contenedor del backend no publica ningún puerto hacia la máquina anfitriona. Para acceder a la API desde el navegador, se configura en Nginx Proxy Manager el proxy host que reenvía las rutas `/api` al backend, como indica la guía de despliegue. Para comprobar que el backend responde, se puede hacer una consulta desde el mismo contenedor:
 
-Las dos tablas de analítica las llena el contenedor de analítica. El seed deja filas de ejemplo para que las vistas de líder y gerente muestren datos en la demo. En un despliegue real el backend solo lee lo que la analítica haya escrito.
+```bash
+docker compose exec backend sh -c 'wget -qO- "http://localhost:$PORT/api/estado"'
+```
+
+El seed no crea datos de analítica. En un entorno de pruebas, para que las gráficas muestren datos, se cargan los datos sintéticos desde el contenedor de analítica, como explica el README de analítica en la sección «Cargar datos de prueba».
+
+Para que el backend guarde los datos de un ESP32, de una cuenta de GitHub o de una cuenta de Jira, cada uno necesita una fila en `data_sources` con su identificador exacto y el id de la persona a la que pertenece:
+
+```sql
+INSERT INTO data_sources (user_id, source_type, identifier, description)
+VALUES (4, 'github', 'usuario-de-github', 'Cuenta de GitHub de empleado1');
+```
 
 ---
 
 ## API
 
-Los endpoints de la API cuelgan del prefijo `/api`. La ingesta de sensores cuelga de `/api/ingesta`.
+Todas las rutas de la API empiezan por `/api`, y las de ingesta empiezan por `/api/ingesta`. La columna Acceso indica qué se necesita para usar cada ruta. `sesión` es cualquier token de sesión válido, el nombre de un rol exige un token de ese rol, `token` exige el token de ingesta y `firma` exige la firma HMAC de GitHub.
 
-| Método | Ruta | Rol | Descripción |
+| Método | Ruta | Acceso | Descripción |
 |---|---|---|---|
-| `POST` | `/api/login` | público | Entrega un token según usuario y clave |
-| `POST` | `/api/cambiar-clave` | sesión | El usuario cambia su propia clave |
-| `POST` | `/api/usuarios` | admin | Crea una cuenta y asigna su rol, con clave temporal |
-| `POST` | `/api/usuarios/:id/restablecer-clave` | admin | Restablece la clave de una cuenta |
-| `GET` | `/api/estado` | público | Estado del servicio y si hay datos sembrados |
-| `GET` | `/api/salud` | público | Comprobación de estado del servicio y la base |
-| `GET` | `/api/mi-panel` | empleado | Contexto del espacio, jornada, umbrales y alertas. Sin métricas de productividad |
-| `POST` | `/api/jornada/iniciar` | empleado | Abre la jornada del día |
-| `POST` | `/api/jornada/finalizar` | empleado | Cierra la jornada abierta |
-| `POST` | `/api/encuesta-diaria` | empleado | Registra la microencuesta del día |
-| `GET` | `/api/encuesta-semanal/estado` | empleado | Dice si falta la encuesta de la semana |
+| `GET` | `/api/estado` | público | Indica si el servicio responde y si la base de datos ya tiene los datos del seed |
+| `GET` | `/api/salud` | público | Estado del servicio y de la conexión con la base de datos |
+| `POST` | `/api/login` | público | Entrega el token de sesión a partir del usuario y la clave |
+| `POST` | `/api/cambiar-clave` | sesión | Cambia la clave de la persona que tiene la sesión |
+| `POST` | `/api/usuarios` | admin | Crea una cuenta con su rol y una clave temporal |
+| `GET` | `/api/usuarios` | admin | Lista las cuentas, sin el hash de la clave |
+| `POST` | `/api/usuarios/:id/restablecer-clave` | admin | Genera una clave temporal nueva para una cuenta |
+| `GET` | `/api/admin/analitica/recalculo` | admin | Consulta cada cuántos minutos la analítica recalcula los resultados del día en curso |
+| `PUT` | `/api/admin/analitica/recalculo` | admin | Cambia ese intervalo, con un valor de 1 a 1440 minutos |
+| `GET` | `/api/mi-panel` | empleado | Condiciones ambientales de su puesto, jornada, umbrales y alertas, sin métricas de productividad |
+| `POST` | `/api/jornada/iniciar` | empleado | Inicia la jornada |
+| `POST` | `/api/jornada/finalizar` | empleado | Finaliza la jornada abierta con su hora de fin |
+| `POST` | `/api/encuesta-diaria` | empleado | Registra la encuesta del día, con valores enteros de 1 a 5 |
+| `GET` | `/api/encuesta-semanal/estado` | empleado | Indica si la persona ya respondió la encuesta de la semana |
 | `POST` | `/api/encuesta-semanal` | empleado | Registra la encuesta de la semana |
-| `GET` | `/api/umbrales` | empleado | Sus umbrales ambientales |
-| `PUT` | `/api/umbrales` | empleado | Ajusta sus umbrales ambientales |
-| `GET` | `/api/equipo` | líder | Su equipo, individual y agregado. Por dimensión trae el resultado de la última semana: el de sus métricas semanales y por sprint, o el promedio de sus métricas diarias si no tiene semanales |
-| `GET` | `/api/equipo/conectividad` | líder | Conectividad de sus integrantes, solo lectura |
-| `GET` | `/api/organizacion` | gerente | Los equipos en cascada |
-| `GET` | `/api/organizacion/equipo/:liderId` | gerente | Un equipo de su cadena de mando |
-| `GET` | `/api/equipo/integrantes/:id/analitica` | líder | Historial por dimensión y por métrica de un integrante de su equipo, listo para graficar |
-| `GET` | `/api/organizacion/integrantes/:id/analitica` | gerente | Lo mismo para un integrante de cualquier equipo de su organización |
-| `GET` | `/api/operacion/dispositivos` | gerente | Estado de los dispositivos de la organización |
+| `GET` | `/api/umbrales` | empleado | Consulta sus umbrales de temperatura, humedad y ruido |
+| `PUT` | `/api/umbrales` | empleado | Cambia sus umbrales |
+| `GET` | `/api/equipo` | líder | Su equipo, cada integrante y el resultado agregado, con el resultado de la última semana por dimensión |
+| `GET` | `/api/equipo/conectividad` | líder | Conectividad de los integrantes de su equipo |
+| `GET` | `/api/equipo/integrantes/:id/analitica` | líder | Historial por dimensión y por métrica de un integrante de su equipo |
+| `GET` | `/api/equipo/integrantes/:id/registros?tipo=` | líder | Los 10 registros más recientes de un tipo de dato de un integrante de su equipo |
+| `GET` | `/api/organizacion` | gerente | Los equipos de su organización agrupados por líder |
+| `GET` | `/api/organizacion/equipo/:liderId` | gerente | Un equipo de su organización |
+| `GET` | `/api/organizacion/integrantes/:id/analitica` | gerente | Historial por dimensión y por métrica de un integrante de su organización |
+| `GET` | `/api/organizacion/integrantes/:id/registros?tipo=` | gerente | Los 10 registros más recientes de un tipo de dato de un integrante de su organización |
+| `GET` | `/api/operacion/dispositivos` | gerente | Estado de cada fuente de datos: «en vivo» si envió datos en los últimos 120 s, «con historial» si solo tiene datos anteriores y «sin datos» si nunca ha enviado datos |
 | `GET` | `/api/operacion/conectividad` | gerente | Conectividad de toda la organización |
-| `GET` | `/api/operacion/config` | gerente | Parámetros de operación |
-| `PUT` | `/api/operacion/config` | gerente | Ajusta los parámetros de operación |
-| `POST` | `/api/ingesta/esp32` | token | Recibe una lectura cruda del ESP32 y la traduce al contrato |
-| `POST` | `/api/ingesta` | token | Recibe un evento ya en el contrato del equipo, de cualquier conector |
-| `POST` | `/api/ingesta/github` | firma | Recibe webhooks de GitHub (PRs, revisiones y commits) |
-| `POST` | `/api/ingesta/jira` | token | Recibe avisos de Jira Automation (tareas creadas y cambios de estado) |
+| `GET` | `/api/operacion/config` | gerente | Consulta los parámetros de monitoreo, que son el tiempo para considerar una fuente «en vivo» y la ventana de retención |
+| `PUT` | `/api/operacion/config` | gerente | Cambia los parámetros de monitoreo |
+| `POST` | `/api/ingesta/esp32` | token | Recibe una lectura del ESP32 y la convierte en un evento |
+| `POST` | `/api/ingesta` | token | Recibe un evento que ya tiene el formato del contrato de datos |
+| `POST` | `/api/ingesta/github` | firma | Recibe las notificaciones del webhook de GitHub |
+| `POST` | `/api/ingesta/jira` | token | Recibe las solicitudes web de las reglas de Jira Automation |
 
 ### Detalle de analítica de una persona
 
-`GET /api/equipo/integrantes/:id/analitica` (líder) y `GET /api/organizacion/integrantes/:id/analitica` (gerente) entregan, para una persona, todo lo que el frontend necesita para dibujar la vista del día y la de la semana sin calcular nada. Si la persona no es del equipo u organización de la sesión responde `404`. El empleado no tiene esta ruta: nadie ve sus propias métricas.
+`GET /api/equipo/integrantes/:id/analitica` y `GET /api/organizacion/integrantes/:id/analitica` entregan todos los datos que el frontend necesita para dibujar las gráficas de una persona, de forma que el frontend no tiene que hacer ningún cálculo. Si la persona no pertenece al equipo o a la organización de quien hace la consulta, la respuesta es 404. El rol de empleado no tiene acceso a esta ruta.
 
-Parámetros opcionales: `dias` (1 a 120, por defecto 30) y `semanas` (1 a 26, por defecto 8). La ventana se cuenta hacia atrás desde el **día de referencia**, el último día con resultado de al menos dos dimensiones. Un día suelto con una sola dimensión, como un fin de semana en que solo se guarda "días sin commits", no cuenta como último día y sus filas posteriores se omiten.
+Los parámetros opcionales son `dias`, de 1 a 120 con 30 por defecto, y `semanas`, de 1 a 26 con 8 por defecto. El periodo se cuenta hacia atrás desde el último día que la analítica ya calculó.
 
-```json
-{
-  "usuario": { "id": 4, "username": "empleado1", "full_name": "Elena Castro" },
-  "referencia": "2026-10-16",
-  "ventana": { "dias": 30, "semanas": 8 },
-  "catalogo_version": "391e7aa58a63",
-  "dimensiones": [
-    {
-      "dimension": "E", "nombre": "Eficiencia y flujo",
-      "diaria": {
-        "ultimo": { "start_date": "2026-10-16", "end_date": "2026-10-16", "normalized_score": 5.9,
-                    "criticality_status": "critico", "metricas_medidas": 5, "metricas_total": 5 },
-        "anterior": { "...": "el punto del dia previo" },
-        "variacion": -0.3,
-        "historial": [ { "start_date": "2026-09-21", "end_date": "2026-09-21", "normalized_score": 8.4, "criticality_status": "optimo" } ],
-        "promedios_semanales": [ { "start_date": "2026-10-12", "end_date": "2026-10-18", "normalized_score": 6.4, "criticality_status": "precaucion" } ]
-      },
-      "semanal": { "ultimo": { "...": "igual que en diaria" }, "anterior": {}, "variacion": -2.7, "historial": [] },
-      "metricas": [
-        {
-          "metric_name": "latencia_red_ms", "nombre": "Latencia de red", "unidad": "ms", "formato": "{v} ms", "decimales": 0,
-          "mejor": "menos", "frecuencia": "diaria", "escala": { "min": 0, "max": 225 },
-          "franjas": [ { "desde": 0, "hasta": 50, "estado": "optimo" }, { "desde": 50, "hasta": 150, "estado": "precaucion" },
-                       { "desde": 150, "hasta": 225, "estado": "critico" } ],
-          "ultimo": { "start_date": "2026-10-16", "end_date": "2026-10-16", "raw_value": 188.1, "normalized_value": 5.3, "criticality": "critico" },
-          "historial": [ { "start_date": "2026-09-21", "end_date": "2026-09-21", "raw_value": 55, "normalized_value": 7.1, "criticality": "precaucion" } ]
-        }
-      ]
-    }
-  ],
-  "correlaciones": { "calculado_en": "2026-10-24T00:10:03-05:00", "metricas": [], "dimensiones": [] }
-}
-```
+- La respuesta siempre incluye las cinco dimensiones. Los campos `diaria` y `semanal` tienen el valor `null` cuando la dimensión no tiene resultados de esa frecuencia. Por ejemplo, la dimensión C solo tiene resultados semanales, y las dimensiones S y P solo tienen resultados diarios.
+- Cada métrica incluye su historial ordenado del valor más antiguo al más reciente, su último valor y las franjas de óptimo, precaución y crítico que define el catálogo de la analítica.
+- Los puntajes van de 0 a 10. El backend no calcula ninguno, sino que los lee de `dimension_analyses` y `metric_analyses`.
+- `correlaciones` tiene el valor `null` si la analítica no responde, y `recalculo_minutos` indica cada cuántos minutos se recalculan los resultados del día en curso.
 
-- Siempre vienen las cinco dimensiones. `diaria` o `semanal` es `null` cuando la dimensión no tiene resultados de esa frecuencia (C solo tiene semanal; S y P solo diaria).
-- `diaria` y `semanal` no se mezclan ni se promedian entre sí. `promedios_semanales` es el promedio de la semana de los puntos diarios, para la vista de la semana.
-- Cada métrica trae su `historial` ordenado de más antiguo a más reciente, con la fecha de cada punto, y `ultimo`. `frecuencia` dice si se dibuja por día (línea) o por semana o sprint (barras).
-- `franjas` y `escala` son las del catálogo de analítica, en la unidad de la métrica. En las métricas por sprint `franjas` es `null`, porque su puntaje sale de la diferencia con el promedio de sus sprints anteriores (`umbrales_relativos`). La escala es una sugerencia: si algún valor la supera, quien dibuja la amplía.
-- `normalized_score` y `normalized_value` están en escala 0 a 10 (óptimo 8 a 10, precaución 6 a 7.9, crítico 0 a 5.9). El backend no calcula ninguno: los lee de `dimension_analyses` y `metric_analyses`.
-- `correlaciones` se lee de analítica en cada petición (ella las guarda en memoria y las renueva con cada cierre) y es `null` si analítica no responde. El catálogo se guarda en memoria del backend; si analítica no responde y no hay ninguno guardado, la ruta responde `503`.
+En `/api/equipo` y en `/api/organizacion`, las dimensiones A y E muestran el resultado semanal, mientras que el detalle de una persona muestra primero el resultado del día. Por eso el puntaje puede ser distinto en las dos vistas, aunque los dos valores son correctos.
 
-### Control de acceso
+### Últimos registros
 
-Cada endpoint de la API verifica el token y el rol en el servidor. Sin token responde `401`. Con un rol que no corresponde responde `403`. El empleado no tiene ningún endpoint que devuelva métricas de productividad, ni las de otros ni las suyas. Lo que ve por su panel es el contexto de su propio espacio.
-
-La ingesta no usa sesión. La autentica un token compartido que viaja en la cabecera `X-Ingest-Token` o `X-Ingesta-Token`, o como `Bearer`. Sin token válido responde `401`.
+`GET .../registros?tipo=` devuelve los 10 eventos más recientes de un tipo de dato de una persona, por ejemplo con `tipo=commit`. Los tipos permitidos son `working_session`, `daily_survey`, `weekly_survey`, `ambiental_reading`, `pull_request`, `pull_request_review`, `commit`, `issue_created` e `issue_updated`. Si el tipo no está en la lista, la respuesta es 400. La respuesta solo incluye los campos permitidos para el tipo de cada evento, aunque el evento guardado tenga más campos.
 
 ### Ingesta por contrato
 
-`POST /api/ingesta` recibe eventos ya en el contrato del equipo, para los conectores que no son el firmware. El cuerpo es `{ identifier, event_type, time, payload }`. El backend ubica la fuente por `identifier` en `data_sources`, guarda el evento en `events` con su `payload` tal cual y responde `2xx`. Si el `identifier` no tiene fuente registrada responde `404`, y el conector puede reintentar. El `esp32` tiene su propio endpoint porque envía crudo que hay que traducir, mientras que por aquí el evento ya llega con su forma final.
+`POST /api/ingesta` recibe eventos que ya tienen el formato del contrato de datos. El cuerpo es `{ identifier, event_type, time, payload }`. El backend busca la fuente por `identifier` y guarda el `payload` tal como llega, y si la fuente no está registrada, responde 404. El ESP32 usa una ruta propia porque envía la lectura con otros nombres de campo, y el backend tiene que convertirla al formato del contrato.
 
 ```json
 {
@@ -317,99 +376,190 @@ La ingesta no usa sesión. La autentica un token compartido que viaja en la cabe
 
 ## Seguridad
 
-Los controles siguen las guías de OWASP para autenticación, límites de recursos y cabeceras.
+Los controles siguen las recomendaciones de OWASP para la autenticación, los límites de uso y las cabeceras HTTP.
 
-- **Claves con bcrypt.** Las contraseñas se guardan como hash, nunca en claro.
-- **Sesión con JWT.** El token lleva solo el id y el rol, sin información personal, y caduca a las ocho horas.
-- **Guardas de rol.** Cada endpoint exige sesión y el rol que le corresponde, resuelto en el servidor.
-- **Token de ingesta.** La entrada de sensores exige un token compartido que se compara en tiempo constante.
-- **Validación de entrada.** Las peticiones con cuerpo exigen `application/json` y pasan por un validador. Un tipo distinto responde `415` y un campo inválido responde `400`.
-- **Límite de intentos.** El login acepta diez intentos por IP cada quince minutos y la ingesta sesenta lecturas por minuto. Al pasar el límite responde `429`.
-- **Cabeceras de seguridad.** Helmet fija las cabeceras recomendadas y oculta la firma del servidor.
-- **CORS restringido.** Solo se aceptan los orígenes de `CORS_ORIGIN`, no cualquiera.
-- **Firma de webhooks.** Los avisos de GitHub se validan con HMAC-SHA256 sobre el cuerpo crudo y se comparan en tiempo constante. Los de Jira se autentican con el token de ingesta.
+- **Claves con bcrypt.** Las claves se guardan como hash y nunca en texto plano.
+- **Sesión con JWT.** El token contiene solo el id, el rol y el indicador de clave temporal, y vence 8 horas después del inicio de sesión.
+- **Control de acceso en el servidor.** Cada ruta exige una sesión y el rol que le corresponde, y las rutas de detalle comprueban además que la persona pertenezca al equipo o a la organización de quien hace la consulta.
+- **Token de ingesta.** Las rutas de ingesta exigen un token compartido, que se compara en tiempo constante para que no se pueda deducir a partir del tiempo de respuesta.
+- **Firma de GitHub.** La firma de cada notificación de GitHub se comprueba con HMAC SHA-256 sobre el cuerpo exacto. En producción, si la clave no está configurada, la ruta responde 503.
+- **Validación de entrada.** Las peticiones con cuerpo deben tener el tipo de contenido `application/json`, o el backend responde 415, y pasan por un validador que solo acepta los campos permitidos, o el backend responde 400.
+- **Límite de intentos.** El inicio de sesión acepta 10 intentos por IP cada 15 minutos, y las rutas de ingesta aceptan 60 peticiones por IP cada minuto. Cuando se supera el límite, el backend responde 429.
+- **Cabeceras y CORS.** Helmet agrega las cabeceras de seguridad, y CORS solo acepta los orígenes definidos en `CORS_ORIGIN`.
+- **Inicio seguro.** En producción, el backend no inicia si el `JWT_SECRET` o el `INGEST_TOKEN` no están definidos o tienen el valor de ejemplo.
 
-### Seguridad de cuentas
+### Seguridad de las cuentas
 
-Sigue OWASP y NIST SP 800-63B.
+La gestión de cuentas sigue las recomendaciones de OWASP y de la guía NIST SP 800-63B.
 
-- **Sin registro abierto.** Las cuentas las crea el administrador del sistema y les asigna el rol. Nadie ajeno puede crearse una cuenta.
-- **Clave propia por persona.** El administrador entrega una clave temporal y el sistema obliga a cambiarla en el primer ingreso. Mientras no se cambie, las rutas de negocio responden `403` con el código `debe_cambiar_clave`.
-- **Política de contraseñas.** Mínimo doce caracteres, se admiten frases largas, se bloquean las claves comunes o triviales, sin reglas de composición obligatorias y sin rotación periódica forzada.
-- **Sin enumeración de cuentas.** El login responde un error genérico, no dice si falló el usuario o la clave. El usuario se escribe a mano, no hay ninguna ruta que liste las cuentas.
-- **Cuentas desactivables.** Una cuenta inactiva no inicia sesión, sin borrarla.
-
-## Qué no subir a GitHub
-
-Regla general: el código sí, los secretos no. Lo que nunca va al repositorio, ya cubierto por `.gitignore`:
-
-- El archivo `.env` con los valores reales. Al repositorio va solo `.env.example`, la plantilla sin secretos.
-- La clave `JWT_SECRET` y el `INGEST_TOKEN` de producción. Se entregan por un canal privado y se cargan por entorno en el servidor. El token de ingesta lo comparte el equipo de Jira, también por canal privado.
-- El archivo `.seed-credenciales.txt` que genera el seed con las claves de la demo en claro.
-- `node_modules` y la carpeta de datos de la base.
-
-Si un secreto llega a subirse por error, no basta con borrarlo en un commit nuevo, porque queda en el historial. Hay que rotarlo, es decir, generar uno nuevo y reemplazarlo en todos lados.
+- **Sin registro abierto.** Solo el administrador puede crear cuentas.
+- **Clave temporal.** El administrador entrega una clave temporal, y el sistema obliga a cambiarla en el primer inicio de sesión. Mientras no se cambie, las rutas responden 403 con el código `debe_cambiar_clave`.
+- **Política de claves.** La clave nueva debe tener entre 12 y 64 caracteres, no puede ser una clave común ni contener cadenas conocidas como `password` o `123456`, y no puede estar formada por un solo carácter repetido. No se exige combinar mayúsculas, números y símbolos, como recomienda NIST.
+- **Sin enumeración de cuentas.** El inicio de sesión responde con el mismo error si el usuario no existe, si la cuenta está desactivada o si la clave es incorrecta. La única ruta que lista las cuentas es la del administrador.
+- **Cuentas desactivables.** Una cuenta se puede desactivar en lugar de borrarla, y una cuenta desactivada no puede iniciar sesión. Las sesiones que ya estaban abiertas siguen activas hasta que vence su token, como se explica en [Problemas que pueden presentarse](#una-cuenta-desactivada-o-con-la-clave-restablecida-sigue-con-acceso-hasta-por-8-horas).
 
 ---
 
 ## Pruebas
 
-Las pruebas de los servicios corren sin base porque son funciones puras:
+Las pruebas automáticas del backend no necesitan la base de datos, porque prueban los servicios y los middlewares con datos de ejemplo. Se ejecutan desde la carpeta `server/backend`:
 
 ```bash
 npm install
 npm test
 ```
 
-Los repositorios y la ingesta se verifican contra el stack levantado, no con pruebas unitarias.
+Las pruebas están en 20 archivos y usan `node:test`, el ejecutor de pruebas incluido en Node.js. Las pruebas de la API sobre el servidor desplegado, con sus comandos y sus capturas, están en [`pruebas/PRUEBAS.md`](../../pruebas/PRUEBAS.md), en la sección Backend y APIs.
 
 ---
 
-## Estructura del proyecto
+## Problemas que pueden presentarse y cómo solucionarlos
 
+Los siguientes problemas se pueden presentar con el despliegue actual en la máquina virtual de Oracle Cloud, porque se deben a la forma en que está construido y desplegado el sistema, y no a errores de configuración que ya se corrigieron. Cada problema describe el síntoma, la causa, la forma de comprobarlo y la solución. Los comandos se ejecutan en la terminal SSH del servidor, desde la carpeta `server` del repositorio.
+
+### Se pierden todos los datos del sistema
+
+**Síntoma.** Después de reiniciar los contenedores o de cambiar la contraseña de la base de datos, el sistema no tiene cuentas, eventos ni resultados de la analítica, y el seed se tiene que ejecutar otra vez.
+
+**Causa.** Los eventos, las cuentas y los resultados de la analítica están en el volumen de Docker `db_data`, en el disco de la misma máquina virtual, y no hay copias de seguridad programadas. El comando `docker compose down -v` borra ese volumen junto con los contenedores. La guía de despliegue indica ese comando cuando se cambia la contraseña de la base de datos, porque PostgreSQL solo toma el valor de `POSTGRES_PASSWORD` la primera vez que crea la base de datos. Si se sigue ese paso en el servidor, o si falla el disco de la máquina virtual, se pierde todo el historial y la analítica ya no puede volver a calcular los días anteriores.
+
+**Solución.** Para reiniciar los contenedores se usa `docker compose down` o `docker compose restart`, nunca con la opción `-v`. Para cambiar la contraseña sin borrar los datos, primero se cambia la contraseña del usuario dentro de PostgreSQL. El comando `\password` la pide dos veces y no la muestra en pantalla:
+
+```bash
+docker exec -it database sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "\password"'
 ```
-backend/
-├── scripts/
-│   └── seed.js          Siembra roles, cuentas y equipos
-├── src/
-│   ├── config/          Entorno y constantes
-│   ├── db/              Pool de PostgreSQL
-│   ├── repositories/    Acceso por tabla
-│   ├── services/        Logica pura
-│   ├── controllers/     Peticion HTTP a servicio
-│   ├── routes/          API y guardas de rol
-│   ├── middlewares/     Sesion, validacion, limite, errores
-│   ├── mqtt/            Suscriptor del ESP32
-│   ├── utils/           Fechas y validadores
-│   ├── app.js           Ensamblaje de Express
-│   └── server.js        Arranque
-├── tests/
-├── Dockerfile
-├── .env.example
-├── package.json
-└── README.md
+
+Después se escribe la misma contraseña en `POSTGRES_PASSWORD` de `server/.env` y se vuelven a crear los contenedores con `docker compose up -d`, que conserva el volumen.
+
+Para tener una copia de seguridad, se exporta la base de datos con `pg_dump` y el archivo se copia fuera del servidor, porque si la copia queda en el mismo disco, se pierde junto con él:
+
+```bash
+docker exec database sh -c 'pg_dump -U "$POSTGRES_USER" -Fc "$POSTGRES_DB"' > respaldo_$(date +%F).dump
 ```
+
+Este comando se puede programar con `cron` en la máquina virtual. Para restaurar la copia se sigue el procedimiento de TimescaleDB, que ejecuta `timescaledb_pre_restore()` antes de `pg_restore` y `timescaledb_post_restore()` después.
+
+### GitHub, Jira o un ESP32 envían datos, pero no se guardan
+
+**Síntoma.** GitHub muestra la entrega con el código 200 y Jira registra la regla como ejecutada con éxito, pero el evento no aparece en la tabla `events` ni en los paneles. En el caso del ESP32, el dispositivo publica sus lecturas, pero el panel no las muestra.
+
+**Causa.** El backend solo guarda un evento cuando encuentra en `data_sources` el identificador de quien lo envía, que es el usuario de GitHub, el `accountId` de Jira o el campo `dispositivo` de la lectura del ESP32. Si no lo encuentra, descarta el evento. A GitHub y a Jira les responde 200 para que no marquen la entrega como fallida, así que en los dos servicios la entrega aparece como correcta aunque no se haya guardado nada. Esta situación se presenta cuando se integra una persona nueva al equipo, cuando alguien trabaja con otra cuenta de GitHub o cuando se conecta otro ESP32, porque estas fuentes no se registran desde la aplicación, sino con una inserción SQL manual.
+
+Un ESP32 nuevo también necesita su propio usuario en el broker. Si no lo tiene, o si su tópico no está en la lista de control de acceso, Mosquitto rechaza la conexión o la publicación y el backend nunca recibe la lectura.
+
+**Cómo se comprueba.**
+
+```bash
+docker logs backend --since 30m 2>&1 | grep "sin data_source"
+```
+
+Los mensajes `Aviso de github ignorado: 'usuario' sin data_source.` y `Dispositivo 'id' sin data_source asignada.` muestran el identificador exacto que llegó. En la vista de operación del gerente, un dispositivo que no está guardando lecturas aparece como «con historial» o «sin datos», y no como «en vivo».
+
+**Solución.** Registrar en `data_sources` el identificador tal como aparece en el mensaje, con el `user_id` de la persona y el `source_type` que corresponde (`github`, `jira` o `esp32`), como muestra la sección [Ejecución](#ejecución). Para un ESP32 nuevo, además, se crea su usuario en el broker, se agrega en `acl_file` una línea que solo le permita publicar en su propio tópico, se comprueba que el `MQTT_TOPIC` del backend incluya ese tópico, por ejemplo con un tópico que termine en `/#`, y se reinicia el broker:
+
+```bash
+docker exec -it mosquitto mosquitto_passwd /mosquitto/config/password_file usuario-del-dispositivo
+docker compose restart mosquitto
+```
+
+Los datos que llegaron antes de registrar la fuente no se recuperan automáticamente. En GitHub, esas entregas se pueden reenviar desde *Recent Deliveries* con la opción *Redeliver*.
+
+### Una cuenta desactivada o con la clave restablecida sigue con acceso hasta por 8 horas
+
+**Síntoma.** Una persona cuya cuenta se desactivó, cuyo rol cambió o cuya clave se restableció sigue usando el sistema con los permisos que tenía antes del cambio.
+
+**Causa.** `exigeSesion` solo comprueba la firma y el vencimiento del token, y no consulta la base de datos. Por eso, si se desactiva una cuenta, se le cambia el rol en la tabla `users` o el administrador le restablece la clave porque otra persona la conoce, los tokens emitidos antes del cambio siguen siendo válidos, con el rol que tenían, hasta que vencen 8 horas después del inicio de sesión. Durante ese tiempo, por ejemplo, un líder que ya salió de la empresa puede seguir consultando las métricas de su equipo.
+
+**Solución.** Para cerrar todas las sesiones de inmediato, se cambia el `JWT_SECRET` en `server/.env` y se vuelve a crear el contenedor del backend:
+
+```bash
+docker compose up -d backend
+```
+
+Todas las personas tienen que iniciar sesión otra vez, pero el ESP32 y Jira no se ven afectados, porque usan el `INGEST_TOKEN`. La corrección de fondo es que `exigeSesion` consulte en la tabla `users` si la cuenta sigue activa y si su rol coincide con el del token, o que se guarde la fecha del último cambio de clave y se rechacen los tokens emitidos antes de esa fecha.
+
+### Varias personas que comparten la misma IP no pueden iniciar sesión
+
+**Síntoma.** Varias personas reciben el mensaje de demasiados intentos cuando inician sesión, aunque escriban correctamente su usuario y su clave.
+
+**Causa.** El límite de 10 intentos cada 15 minutos se cuenta por IP e incluye todos los inicios de sesión, también los correctos, porque el limitador no tiene activada la opción `skipSuccessfulRequests`. En una oficina o en una universidad, las personas que se conectan a Internet a través de la misma red llegan al servidor con la misma IP pública, así que después de 10 inicios de sesión en 15 minutos el backend les responde 429 a todas.
+
+**Cómo se comprueba.** El inicio de sesión responde 429 con el mensaje `Demasiados intentos de inicio de sesion. Espere unos minutos e intente de nuevo.`
+
+**Solución.** Mientras se aplica la corrección, el conteo se borra cuando se reinicia el backend, porque el limitador guarda los intentos en la memoria del proceso:
+
+```bash
+docker compose restart backend
+```
+
+La corrección es activar la opción `skipSuccessfulRequests` en el limitador del inicio de sesión, en `rateLimit.middleware.js` y en `api.routes.js`, para que solo se cuenten los intentos fallidos.
+
+### El ESP32 deja de conectarse al broker cuando se renueva el certificado
+
+**Síntoma.** El ESP32 enviaba lecturas con normalidad, pero deja de enviarlas sin que se haya cambiado el firmware ni la configuración del servidor.
+
+**Causa.** Con `VALIDAR_CERT` en 1, el ESP32 solo acepta la conexión del puerto 8883 si el certificado del servidor está firmado por alguno de los certificados guardados en `CA_CERT`. El README del ESP32 indica obtener esos certificados con `openssl s_client -showcerts`, y ese comando muestra los certificados que envía el servidor, que normalmente son el certificado del dominio y el certificado intermedio de Let's Encrypt, sin el certificado raíz. Nginx Proxy Manager renueva el certificado antes de que venza, y Let's Encrypt no siempre lo firma con el mismo certificado intermedio. Si en `CA_CERT` no está el certificado raíz y el certificado nuevo queda firmado por otro intermedio, el ESP32 rechaza la conexión y deja de publicar lecturas. El backend no registra ningún error, porque las lecturas nunca llegan al broker.
+
+**Cómo se comprueba.** En la vista de operación del gerente, el dispositivo pasa de «en vivo» a «con historial», y en el monitor serie del ESP32 aparece `MQTT rc=-2` junto con `TLS lastError`.
+
+**Solución.** Guardar en `CA_CERT` el certificado raíz de Let's Encrypt, ISRG Root X1, que se descarga de la página de certificados de Let's Encrypt, y volver a cargar el firmware en el ESP32. Así el ESP32 acepta el certificado aunque cambie el certificado intermedio que lo firma.
+
+### Un ESP32 no puede enviar lecturas desde una red que bloquea el puerto 8883
+
+**Síntoma.** El ESP32 se conecta a la red WiFi, pero no logra conectarse al broker.
+
+**Causa.** El ESP32 publica por MQTT con TLS en el puerto 8883, y en las redes de empresas o de universidades es frecuente que el firewall bloquee las conexiones salientes hacia ese puerto. En ese caso, el dispositivo no llega al broker y el backend no recibe sus lecturas. El documento final del proyecto registra esta situación como una restricción técnica.
+
+**Cómo se comprueba.** En el monitor serie del ESP32 aparece `MQTT rc=-2` aunque el WiFi esté conectado, y en la vista de operación del gerente el dispositivo no aparece como «en vivo».
+
+**Solución.** El backend ya recibe la misma lectura por HTTPS en el puerto 443, en `POST /api/ingesta/esp32` con el `INGEST_TOKEN`, y ese puerto normalmente está permitido en esas redes. El firmware actual solo publica por MQTT, así que para usar esta vía se debe agregar al firmware el envío por HTTPS a esa ruta. Por HTTPS, los dispositivos que salen a Internet por la misma IP pública comparten el límite de 60 peticiones por minuto, así que, con una lectura cada 5 s, el límite alcanza para un máximo de 5 dispositivos por red.
+
+### Un día queda sin puntajes en los paneles
+
+**Síntoma.** En las gráficas de los paneles falta el puntaje de un día o de una semana.
+
+**Causa.** La analítica calcula el día anterior a las 00:00 y la semana anterior los lunes a las 00:10, y guarda esas tareas programadas en la memoria del contenedor. Si el contenedor de analítica está detenido o reiniciándose a esa hora, por ejemplo porque superó su límite de 300 MB de memoria o porque se estaba volviendo a desplegar, ese cierre no se ejecuta y no se recupera automáticamente. El backend muestra los resultados que encuentra en la base de datos, así que ese día o esa semana no aparece en las gráficas.
+
+**Cómo se comprueba.**
+
+```bash
+docker exec -i database sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' <<'SQL'
+SELECT DISTINCT start_date FROM dimension_analyses
+WHERE frequency = 'day' AND start_date = end_date
+ORDER BY start_date DESC LIMIT 14;
+SQL
+```
+
+La consulta muestra los últimos 14 días que tienen puntajes. Si en la lista falta un día, es probable que ese cierre no se haya ejecutado.
+
+**Solución.** Ejecutar manualmente el cierre de ese día o de esa semana con los comandos de la sección «Cuándo se calcula» del [README de analítica](../analytics/README.md). Si se repite un cierre, los resultados no se duplican, porque la analítica revisa antes si ya existen.
+
+---
+
+## Limitaciones conocidas
+
+- **Conversión incorrecta del ruido.** El firmware envía el nivel de ruido ya en decibeles en el campo `ruido_raw`, pero el backend lo trata como un valor de 0 a 4095 y lo convierte con la fórmula `30 + ruido_raw / 4095 × 60`. Por eso una lectura de 85 dB queda guardada como 31,2 dB. La corrección es guardar el valor de `ruido_raw` sin convertirlo.
+- **Ingesta por contrato sin filtro de campos.** `POST /api/ingesta` guarda el `payload` tal como llega, así que puede guardar campos como el título o la descripción de una tarea. Las rutas de GitHub y Jira no tienen este problema, porque solo guardan los campos del contrato.
+- **Valores fuera del rango físico.** La validación de las lecturas solo exige que los valores sean números, así que acepta, por ejemplo, 150 °C o 120 % de humedad.
+- **Commits repetidos.** Cuando un pull request se integra en `main`, la notificación del push incluye otra vez los commits de la rama y el backend los guarda de nuevo, porque no revisa si ya existe un commit con el mismo hash.
+- **Commits sin autor.** Si el correo del commit no está vinculado a una cuenta de GitHub, la notificación llega sin el usuario del autor y el backend le asigna el commit a la persona que hizo el push.
+- **Hora de las lecturas.** Las lecturas del ESP32 se guardan con la hora en que llegan al backend, porque el firmware no envía la hora de la medición.
+- **Lecturas perdidas.** El ESP32 publica con QoS 0, sin sesión persistente y sin un búfer local, así que las lecturas que se publican mientras el backend o el broker se reinician no se recuperan.
+- **Tiempo bloqueado de Jira.** El evento de cambio de estado guarda `blocked_time_hours` con el valor `null`, porque para calcularlo se necesita el historial completo de cambios de la tarea.
+- **Configuración de operación en memoria.** Los parámetros de monitoreo que cambia el gerente con `PUT /api/operacion/config` se guardan en la memoria del proceso, y vuelven a sus valores por defecto cuando se reinicia el backend.
 
 ---
 
 ## Decisiones de diseño
 
-**PostgreSQL con TimescaleDB en lugar del SQLite del prototipo.** Los eventos de sensores crecen con el tiempo y encajan en una hypertable, que particiona por tiempo y permite una política de retención. El modelo pasa a una base real pensada para series temporales.
+**PostgreSQL con TimescaleDB en lugar del SQLite del prototipo.** La cantidad de eventos crece con el tiempo, y por eso se guardan en una tabla de series de tiempo (hypertable), que TimescaleDB divide por fechas y a la que aplica una política de retención de 365 días. SQLite solo permite que un proceso escriba a la vez, y en este sistema escriben el backend y la analítica.
 
-**El backend solo lee la analítica.** El puntaje SPACE y las alertas los calcula el contenedor de analítica y los escribe en dos tablas. El backend las lee y le pide a la analítica el catálogo de métricas y las correlaciones, pero no calcula nada. Separar el cálculo del acceso deja que cada parte evolucione sin tocar la otra.
+**El backend solo lee los resultados de la analítica.** Los puntajes los calcula el contenedor de analítica y los guarda en dos tablas. El backend lee esas tablas y le pide a la analítica el catálogo de métricas y las correlaciones, pero no calcula ningún puntaje. Así, cada servicio se puede modificar sin cambiar el código del otro.
 
-**Las lecturas entran por HTTP y por MQTT.** El ESP32 publica en el broker y el suscriptor las guarda. Un envío directo por HTTP toma el mismo camino. El servicio de ingesta no sabe por dónde llegó la lectura.
+**Las lecturas entran por MQTT y por HTTP.** Las dos vías pasan por la misma validación y guardan el mismo tipo de evento, así que para la analítica no hay diferencia entre una lectura que llegó por MQTT y una que llegó por HTTP.
 
-**El empleado no ve métricas de productividad.** Su panel trae el contexto de su propio espacio, su jornada, sus alertas y la transparencia sobre qué se recoge. Interactúa con la herramienta, pero nunca ve un puntaje, para que no se vuelva vigilancia.
+**GitHub y Jira envían notificaciones al backend.** El backend recibe las notificaciones en el momento en que ocurren los cambios y no consulta las APIs de GitHub ni de Jira, así que no necesita guardar un token con permiso de lectura sobre los repositorios.
 
-**El control de acceso se aplica siempre en el servidor.** El token dice quién pregunta y solo se devuelve lo que a ese rol le corresponde. El frontend no decide la visibilidad.
+**El empleado no ve métricas de productividad.** Su panel muestra las condiciones ambientales de su puesto, su jornada, sus alertas y la información de qué datos se recogen, pero nunca un puntaje, para que el sistema no se convierta en una herramienta de vigilancia.
 
-**La seguridad se aplica en el código, no solo se documenta.** El hash de claves, las guardas de rol, el token de ingesta, la validación, el límite de intentos y las cabeceras viven en el servicio desde el arranque.
-
----
-
-## Estado
-
-Implementado. Autenticación con JWT y roles, panel del empleado con jornada, microencuestas y umbrales, vistas de líder y gerente que leen la analítica, operación de dispositivos y conectividad, ingesta de sensores por HTTP y por MQTT, y los controles de seguridad.
-
-Conectado a la analítica. El contenedor de analítica llena las tablas de puntaje; el backend las lee y le pide el catálogo y las correlaciones. Previsto. Los conectores reales de GitHub y Jira (el de Jira hoy envía `blocked_time_hours` en `null`, lo que impide calcular `tiempo_bloqueado_pct`), y el ajuste de los orígenes y los secretos para un despliegue de producción.
+**El control de acceso siempre se aplica en el servidor.** El token identifica a la persona que hace la petición, y el backend solo devuelve los datos que ese rol puede ver. El frontend no decide qué datos se muestran.
