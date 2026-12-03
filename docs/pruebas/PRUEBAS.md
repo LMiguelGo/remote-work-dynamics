@@ -1113,7 +1113,7 @@ ORDER BY e.id DESC LIMIT 15;
 SQL
 ```
 
-La consulta se cruza con la pestaña *Recent Deliveries* (ver [CP-INT-11](#cp-int-11)). La Consulta 1 y la Consulta 2 (ver [Consultas a la base de datos](#consultas-bd)) muestran el mismo contenido junto con Jira.
+La consulta se cruza con la pestaña *Recent Deliveries* (ver [CP-INT-10](#cp-int-10)). La Consulta 1 y la Consulta 2 (ver [Consultas a la base de datos](#consultas-bd)) muestran el mismo contenido junto con Jira.
 
 **Resultado obtenido y evidencia:** Todas las entregas que el backend debe guardar tienen su fila a nombre de `empleado1`, con 2 a 4 s de diferencia respecto a la hora de entrega (en los commits la diferencia es mayor porque se guarda la hora del commit):
 
@@ -1194,7 +1194,7 @@ echo "SELECT count(*) AS fuentes_de_la_cuenta FROM data_sources WHERE identifier
 
 **Cómo se ejecuta:**
 
-1. Con la cuenta de Jira vinculada a `empleado1`, cerrar SCRUM-1, crear SCRUM-9 y moverlo a «En revisión» (ver [CP-INT-12](#cp-int-12)).
+1. Con la cuenta de Jira vinculada a `empleado1`, cerrar SCRUM-1, crear SCRUM-9 y moverlo a «En revisión» (ver [CP-INT-11](#cp-int-11)).
 2. Consultar en la base de datos los últimos eventos de Jira (**Consulta 4**):
 
 ```bash
