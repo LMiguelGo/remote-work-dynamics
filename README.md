@@ -65,8 +65,7 @@ remote-work-dynamics/
     ├── backend/               # API REST Node.js/Express, ingesta y consumidor MQTT
     ├── database/              # Scripts de inicialización y esquema TimescaleDB
     ├── frontend/              # Aplicación web React + TypeScript + Vite
-    ├── mosquitto/             # Configuración del broker MQTT
-    └── nginx/                 # Proxy inverso (Nginx Proxy Manager)
+    └── mosquitto/             # Configuración del broker MQTT
 ```
 
 ---
