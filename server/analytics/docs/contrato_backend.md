@@ -1,6 +1,6 @@
 # Contrato entre analítica y backend
 
-Este documento reemplaza al antiguo `contrato_frontend.md`. El **frontend nunca llama a analítica**: pide al backend, y el backend pide a analítica. Aquí está lo que analítica entrega al backend y lo que el backend lee por su cuenta de la base de datos. Cómo se calcula cada cosa está en el [README del contenedor](../README.md); el panorama de los cuatro componentes, en [`docs/interoperabilidad.md`](../../../docs/interoperabilidad.md).
+Este documento reemplaza al antiguo `contrato_frontend.md`. El **frontend nunca llama a analítica**: pide al backend, y el backend pide a analítica. Aquí está lo que analítica entrega al backend y lo que el backend lee por su cuenta de la base de datos. Cómo se calcula cada cosa está en el [README del contenedor](../README.md); el panorama de los cuatro componentes, en [`docs/guia-despliegue/interoperabilidad.md`](../../../docs/guia-despliegue/interoperabilidad.md).
 
 ## Cómo se consumen
 

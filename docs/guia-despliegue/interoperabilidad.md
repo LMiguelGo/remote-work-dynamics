@@ -5,10 +5,10 @@ Este documento es el acuerdo entre los equipos de la base de datos, la analític
 | Componente | Documento |
 |---|---|
 | Eventos que entran (contrato de los payloads) | [`data_guide.md`](data_guide.md) |
-| Base de datos | [`database.md`](database.md) y `server/database/init/02-schema.sql` |
-| Analítica | [`server/analytics/README.md`](../server/analytics/README.md) y [`contrato_backend.md`](../server/analytics/docs/contrato_backend.md) |
-| Backend | [`server/backend/README.md`](../server/backend/README.md) |
-| Frontend | [`server/frontend/README.md`](../server/frontend/README.md) |
+| Base de datos | [`server/database/init/02-schema.sql`](../../server/database/init/02-schema.sql) |
+| Analítica | [`server/analytics/README.md`](../../server/analytics/README.md) y [`contrato_backend.md`](../../server/analytics/docs/contrato_backend.md) |
+| Backend | [`server/backend/README.md`](../../server/backend/README.md) |
+| Frontend | [`server/frontend/README.md`](../../server/frontend/README.md) |
 
 ## 1. Cómo viaja un dato
 
@@ -70,7 +70,7 @@ Reglas que se derivan:
 
 **Las 5 dimensiones SPACE** se llaman siempre `S`, `P`, `A`, `C`, `E` (enum `space_dimension`). S Satisfacción y bienestar, P Rendimiento, A Actividad, C Comunicación y colaboración, E Eficiencia y flujo.
 
-**Las 28 métricas** se identifican por su clave en minúsculas con guiones bajos (`latencia_red_ms`), que es el valor de `metric_analyses.metric_name`. La lista completa con su dimensión, unidad, frecuencia y umbrales está en el [README de analítica, sección 4.3](../server/analytics/README.md#43-umbrales-de-las-28-métricas) y se consulta por programa en `GET /metricas/catalogo`. 19 son diarias y 9 semanales o por sprint.
+**Las 28 métricas** se identifican por su clave en minúsculas con guiones bajos (`latencia_red_ms`), que es el valor de `metric_analyses.metric_name`. La lista completa con su dimensión, unidad, frecuencia y umbrales está en el [README de analítica, sección 4.3](../../server/analytics/README.md#43-umbrales-de-las-28-métricas) y se consulta por programa en `GET /metricas/catalogo`. 19 son diarias y 9 semanales o por sprint.
 
 **Puntaje y criticidad** son siempre los mismos para métricas y dimensiones:
 
@@ -90,7 +90,7 @@ Reglas que se derivan:
 | Promedio de la semana de las diarias | `day` | lunes a domingo | Promedio de la semana de los puntos diarios |
 | Resultado semanal | `week` | lunes a domingo | Promedio de las métricas semanales y por sprint |
 
-S y P solo tienen filas del primero y segundo tipo; C solo del tercero; A y E de los tres. Detalle en el [README de analítica, sección 5](../server/analytics/README.md#5-cómo-se-guarda-el-resultado).
+S y P solo tienen filas del primero y segundo tipo; C solo del tercero; A y E de los tres. Detalle en el [README de analítica, sección 5](../../server/analytics/README.md#5-cómo-se-guarda-el-resultado).
 
 **Tiempo.**
 
@@ -108,11 +108,11 @@ S y P solo tienen filas del primero y segundo tipo; C solo del tercero; A y E de
 | Entre | Qué | Documento |
 |---|---|---|
 | Fuentes → backend → `events` | Tipos de evento y campos del payload | [`data_guide.md`](data_guide.md) |
-| `events` → analítica | Qué eventos y campos lee, cómo y con qué ventana de tiempo | [Analítica, sección 2](../server/analytics/README.md#2-de-dónde-salen-los-datos) |
-| Analítica → base de datos | Qué filas escribe y cómo se relacionan | [Analítica, sección 5](../server/analytics/README.md#5-cómo-se-guarda-el-resultado) |
-| Analítica → backend (HTTP) | Correlaciones, catálogo y recálculo | [`contrato_backend.md`](../server/analytics/docs/contrato_backend.md) |
-| Base de datos → backend | Lectura de resultados | [`contrato_backend.md`](../server/analytics/docs/contrato_backend.md), "Lo que el backend lee directamente" |
-| Backend → frontend (HTTP) | Resumen del equipo y detalle por persona | [Backend, "Detalle de analítica de una persona"](../server/backend/README.md#detalle-de-analítica-de-una-persona) |
+| `events` → analítica | Qué eventos y campos lee, cómo y con qué ventana de tiempo | [Analítica, sección 2](../../server/analytics/README.md#2-de-dónde-salen-los-datos) |
+| Analítica → base de datos | Qué filas escribe y cómo se relacionan | [Analítica, sección 5](../../server/analytics/README.md#5-cómo-se-guarda-el-resultado) |
+| Analítica → backend (HTTP) | Correlaciones, catálogo y recálculo | [`contrato_backend.md`](../../server/analytics/docs/contrato_backend.md) |
+| Base de datos → backend | Lectura de resultados | [`contrato_backend.md`](../../server/analytics/docs/contrato_backend.md), "Lo que el backend lee directamente" |
+| Backend → frontend (HTTP) | Resumen del equipo y detalle por persona | [Backend, "Detalle de analítica de una persona"](../../server/backend/README.md#detalle-de-analítica-de-una-persona) |
 
 ## 5. Cuándo hay datos nuevos
 
@@ -191,4 +191,4 @@ Cosas que hoy no son del todo coherentes entre componentes y necesitan una decis
 9. **Resumen y detalle muestran periodos distintos.** En el resumen del equipo, A y E muestran el resultado semanal (el de sus métricas semanales y por sprint), mientras que la fila abierta de una persona empieza en la pestaña Día. Por eso los números pueden diferir (por ejemplo A 5.7 frente a 10.0). Ambos son correctos. Está documentado en el README del backend. *Equipos: backend y frontend.*
 10. **Frontend: vista de Operación.** En el entorno de prueba se queda en "Cargando operación..." aunque el backend responde bien; ocurre también con el frontend de la rama original, sin los cambios de analítica. Sin diagnosticar. *Equipo: frontend.*
 
-Las limitaciones propias de analítica (programador en memoria, `existe_analisis` por persona y no por dimensión, validación solo con datos sintéticos) están en el [README de analítica, sección 9](../server/analytics/README.md#9-límites-conocidos).
+Las limitaciones propias de analítica (programador en memoria, `existe_analisis` por persona y no por dimensión, validación solo con datos sintéticos) están en el [README de analítica, sección 9](../../server/analytics/README.md#9-límites-conocidos).

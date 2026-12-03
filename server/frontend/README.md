@@ -76,7 +76,7 @@ export default defineConfig([
 
 ## Cambios de esta versión
 
-Esta versión agrega el detalle de analítica por persona a las vistas de líder y gerente, con una gráfica por métrica. Todo lo demás (inicio de sesión, empleado, administración, operación) quedó como estaba. El acuerdo con el backend, la analítica y la base de datos está en [`docs/interoperabilidad.md`](../../docs/interoperabilidad.md).
+Esta versión agrega el detalle de analítica por persona a las vistas de líder y gerente, con una gráfica por métrica. Todo lo demás (inicio de sesión, empleado, administración, operación) quedó como estaba. El acuerdo con el backend, la analítica y la base de datos está en [`docs/guia-despliegue/interoperabilidad.md`](../../docs/guia-despliegue/interoperabilidad.md).
 
 ### Agregado
 

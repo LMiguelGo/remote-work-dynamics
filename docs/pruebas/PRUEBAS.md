@@ -2,19 +2,18 @@
 
 Documentación de los casos de prueba del proyecto **Infraestructura Telemática para el Análisis de Dinámicas de Trabajo Remoto** (Énfasis IV, Universidad del Cauca): qué se prueba, cómo se ejecuta, qué se espera y la evidencia de lo ejecutado hasta ahora.
 
-## Estructura de la carpeta `pruebas/`
+## Estructura de la carpeta `docs/pruebas/`
 
 ```text
-pruebas/
+docs/pruebas/
 ├── PRUEBAS.md        # este documento
 ├── imagenes/         # capturas de evidencia (nombradas con el ID del caso, p. ej. cp-api-01-02_*.jpg), referenciadas desde la sección Media
-├── scripts/          # scripts y resultados (hoy vacío; los comandos están dentro de este md)
 └── rendimiento/      # simulador y datos crudos de la Actividad 5
 ```
 
 - Los **comandos** de cada prueba están dentro de este documento, en el caso correspondiente.
 - Las **imágenes** se muestran dentro del *Resultado obtenido* de cada caso; la sección [Media](#media) es solo un índice de qué imagen corresponde a qué caso.
-- Las pruebas de rendimiento y carga (Actividad 5) están en la sección *Rendimiento y escalabilidad* (`CP-REN-NN`); sus scripts y datos crudos están en `pruebas/rendimiento`.
+- Las pruebas de rendimiento y carga (Actividad 5) están en la sección *Rendimiento y escalabilidad* (`CP-REN-NN`); sus scripts y datos crudos están en `docs/pruebas/rendimiento`.
 
 ## Cómo son las pruebas
 
@@ -40,14 +39,14 @@ Cada caso de prueba establece de antemano qué se prueba, con qué entrada y qu�
 | Comunicaciones | `CP-COM-NN` | Conectividad, broker MQTT, reintentos y credenciales | 5 |
 | Backend y APIs | `CP-API-NN` | Autenticación, roles, validación de datos, ingesta y persistencia | 23 |
 | Dashboards | `CP-DSH-NN` | Vistas por rol, actualización y alertas | 5 |
-| Integración distribuida | `CP-INT-NN` | Flujo edge → nube → dashboard, webhooks GitHub/Jira y TLS | 13 |
+| Integración distribuida | `CP-INT-NN` | Flujo edge → nube → dashboard, webhooks GitHub/Jira y TLS | 12 |
 | Sensor de ruido | `CP-RUI-NN` | Rangos, valores nulos y frecuencia de muestreo del sensor de ruido | 15 |
 | Rendimiento y escalabilidad | `CP-REN-NN` | Métricas de infraestructura, comunicaciones, backend y dashboards, y escenarios de carga (Actividad 5) | 19 |
-| **Total** | | | **84** |
+| **Total** | | | **83** |
 
 ### Identificador de cada prueba
 
-Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicaciones, `API` backend y APIs, `DSH` dashboards, `INT` integración, `RUI` sensor de ruido, `REN` rendimiento y escalabilidad) y `NN` es el consecutivo dentro del ámbito. Los números no se reutilizan: los casos nuevos se agregan al final de su ámbito.
+Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicaciones, `API` backend y APIs, `DSH` dashboards, `INT` integración, `RUI` sensor de ruido, `REN` rendimiento y escalabilidad) y `NN` es el consecutivo dentro del ámbito. Los casos nuevos se agregan al final de su ámbito. Si se quita un caso, los siguientes de su ámbito bajan un número, y se actualizan sus referencias y los nombres de sus capturas.
 
 ### Campos de cada caso
 
@@ -65,11 +64,11 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 
 | Estado | Casos |
 | --- | --- |
-| Ejecutada | 66 |
+| Ejecutada | 69 |
 | Ejecutada (brecha confirmada) | 8 |
 | Ejecutada parcialmente | 0 |
-| Pendiente | 10 |
-| **Total** | **84** |
+| Pendiente | 6 |
+| **Total** | **83** |
 
 ## Lista de pruebas
 
@@ -123,7 +122,7 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | [CP-INT-04](#cp-int-04) | Contrato del ruido edge → nube (brecha conocida) | RF-01.2, RF-02 | Pendiente |
 | [CP-INT-05](#cp-int-05) | Autenticación y permisos del broker por tópico | RNF-03 | Ejecutada |
 | [CP-INT-06](#cp-int-06) | Caída del broker y reconexión del backend | RNF-04 | Ejecutada |
-| [CP-INT-07](#cp-int-07) | Mensaje repetido (brecha conocida) | RF-01.8, RNF-04 | Pendiente |
+| [CP-INT-07](#cp-int-07) | Mensaje repetido (brecha conocida) | RF-01.8, RNF-04 | Ejecutada (brecha confirmada) |
 | [CP-INT-08](#cp-int-08) | Marca de tiempo de origen (brecha conocida) | RF-02, RF-14 | Pendiente |
 | [CP-INT-09](#cp-int-09) | Flujo real al VPS con TLS (puerto 8883) | RF-01 a RF-03, RNF-03 | Ejecutada |
 | [CP-INT-10](#cp-int-10) | Entregas del webhook de GitHub al backend (caso nuevo) | RF-01.3, RNF-03 | Ejecutada |
@@ -208,7 +207,7 @@ Alimentar el ESP32 (DHT22 + INMP441) con el firmware actual y observar el monito
 **Cómo se ejecuta:**
 
 1. Con la cuenta de GitHub vinculada a `empleado1`, abrir e integrar en `main` un PR (aquí, el PR #2 y el PR #3 del 17 de noviembre).
-2. En GitHub, abrir *Settings → Webhooks → Recent Deliveries* y comprobar que el aviso `pull_request.closed` salió con la marca verde (ver [CP-INT-11](#cp-int-11)).
+2. En GitHub, abrir *Settings → Webhooks → Recent Deliveries* y comprobar que el aviso `pull_request.closed` salió con la marca verde (ver [CP-INT-10](#cp-int-10)).
 3. Consultar la base de datos con la **Consulta 3** de [CP-API-16](#cp-api-16) para ver el evento guardado.
 4. En el frontend, iniciar sesión como Líder, abrir la tarjeta «Últimos registros», elegir a Elena Castro (`empleado1`) y el tipo de dato «Pull requests».
 
@@ -218,8 +217,8 @@ Así, el evento queda registrado y clasificado: el tipo (`pull_request`) y la ac
 
 **Evidencia:**
 
-![IMG-02: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/cp-int-11_github-recent-deliveries.jpg)
-*IMG-02. GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde). Es la misma imagen de [CP-INT-11](#cp-int-11).*
+![IMG-02: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/cp-int-10_github-recent-deliveries.jpg)
+*IMG-02. GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde). Es la misma imagen de [CP-INT-10](#cp-int-10).*
 
 ![IMG-03: Frontend: tarjeta «Últimos registros» de Elena Castro con los pull requests #2 abierto e integrado.](imagenes/cp-cap-02_front-pull-requests-elena-castro.png)
 *IMG-03. Frontend: tarjeta «Últimos registros» de Elena Castro con los pull requests #2 abierto e integrado.*
@@ -1579,7 +1578,7 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 **Cómo se ejecuta:**
 
-1. Ejecutar las acciones de Jira descritas en [CP-INT-12](#cp-int-12).
+1. Ejecutar las acciones de Jira descritas en [CP-INT-11](#cp-int-11).
 2. Iniciar sesión en el frontend, seleccionar a Elena Castro (`empleado1`) y abrir la tarjeta «Últimos registros», filtrando por creación y actualización de issues de Jira.
 
 **Resultado obtenido y evidencia:** Los tres eventos aparecen con la etiqueta «Nuevo», con la misma hora, la misma tarea, el mismo cambio de estado y los mismos puntos que la base de datos: SCRUM-9 creada a las 23:53:49, SCRUM-1 a Finalizado a las 23:52:22 y SCRUM-9 a En revisión a las 23:55:07. Las filas U1-31 y U1-32 son datos del sembrado.
@@ -1639,7 +1638,7 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento y captura.* (Los datos de GitHub y Jira ingresan hoy por webhooks, ver [CP-INT-11](#cp-int-11) y [CP-INT-12](#cp-int-12).)
+*Pendiente de agregar: procedimiento y captura.* (Los datos de GitHub y Jira ingresan hoy por webhooks, ver [CP-INT-10](#cp-int-10) y [CP-INT-11](#cp-int-11).)
 
 **Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
 
@@ -1692,7 +1691,7 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RNF-03 | Pendiente |
+| Integración distribuida | RNF-03 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que solo el publicador simulado pueda publicar mensajes en su tópico. 
 
@@ -1704,11 +1703,11 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 **Resultado obtenido y evidencia:** 
 
-![IMG-39: MQTT Explorer: publicación en el tópico no autorizado `topico-incorrecto/` con el cuerpo JSON `{"test": true}` (CP-INT-06).](imagenes/cp-int-06_verificacion_broker1.png)
-*IMG-39. MQTT Explorer: publicación en el tópico no autorizado `topico-incorrecto/` con el cuerpo JSON `{"test": true}` (CP-INT-06).*
+![IMG-39: MQTT Explorer: publicación en el tópico no autorizado `topico-incorrecto/` con el cuerpo JSON `{"test": true}` (CP-INT-05).](imagenes/cp-int-05_verificacion_broker1.png)
+*IMG-39. MQTT Explorer: publicación en el tópico no autorizado `topico-incorrecto/` con el cuerpo JSON `{"test": true}` (CP-INT-05).*
 
-![IMG-40: Registro del contenedor de mosquitto: «Denied PUBLISH» del cliente `mqtt-explorer-220d202a` en el tópico `topico-incorrecto/` (CP-INT-06).](imagenes/cp-int-06_verificacion_broker2.png)
-*IMG-40. Registro del contenedor de mosquitto: «Denied PUBLISH» del cliente `mqtt-explorer-220d202a` en el tópico `topico-incorrecto/` (CP-INT-06).*
+![IMG-40: Registro del contenedor de mosquitto: «Denied PUBLISH» del cliente `mqtt-explorer-220d202a` en el tópico `topico-incorrecto/` (CP-INT-05).](imagenes/cp-int-05_verificacion_broker2.png)
+*IMG-40. Registro del contenedor de mosquitto: «Denied PUBLISH» del cliente `mqtt-explorer-220d202a` en el tópico `topico-incorrecto/` (CP-INT-05).*
 
 ---
 
@@ -1729,17 +1728,17 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 **Resultado obtenido y evidencia:** 
 
-![IMG-41: Terminal del servidor: `docker stop mosquitto` detiene el broker (CP-INT-07).](imagenes/cp-int-07-test1.png)
-*IMG-41. Terminal del servidor: `docker stop mosquitto` detiene el broker (CP-INT-07).*
+![IMG-41: Terminal del servidor: `docker stop mosquitto` detiene el broker (CP-INT-06).](imagenes/cp-int-06-test1.png)
+*IMG-41. Terminal del servidor: `docker stop mosquitto` detiene el broker (CP-INT-06).*
 
-![IMG-42: Registro del backend con el broker caído: «Reintentando conexion al broker MQTT» y «Error del cliente MQTT: getaddrinfo EAI_AGAIN mosquitto» (CP-INT-07).](imagenes/cp-int-07-test2.png)
-*IMG-42. Registro del backend con el broker caído: «Reintentando conexion al broker MQTT» y «Error del cliente MQTT: getaddrinfo EAI_AGAIN mosquitto» (CP-INT-07).*
+![IMG-42: Registro del backend con el broker caído: «Reintentando conexion al broker MQTT» y «Error del cliente MQTT: getaddrinfo EAI_AGAIN mosquitto» (CP-INT-06).](imagenes/cp-int-06-test2.png)
+*IMG-42. Registro del backend con el broker caído: «Reintentando conexion al broker MQTT» y «Error del cliente MQTT: getaddrinfo EAI_AGAIN mosquitto» (CP-INT-06).*
 
-![IMG-43: Terminal del servidor: `docker start mosquitto` vuelve a iniciar el broker (CP-INT-07).](imagenes/cp-int-07-test3.png)
-*IMG-43. Terminal del servidor: `docker start mosquitto` vuelve a iniciar el broker (CP-INT-07).*
+![IMG-43: Terminal del servidor: `docker start mosquitto` vuelve a iniciar el broker (CP-INT-06).](imagenes/cp-int-06-test3.png)
+*IMG-43. Terminal del servidor: `docker start mosquitto` vuelve a iniciar el broker (CP-INT-06).*
 
-![IMG-44: Registro del backend tras los reintentos: «Suscritor MQTT conectado a mqtt://mosquitto:1883» y suscripción al tópico `telemetry/#` (CP-INT-07).](imagenes/cp-int-07-test4.png)
-*IMG-44. Registro del backend tras los reintentos: «Suscritor MQTT conectado a mqtt://mosquitto:1883» y suscripción al tópico `telemetry/#` (CP-INT-07).*
+![IMG-44: Registro del backend tras los reintentos: «Suscritor MQTT conectado a mqtt://mosquitto:1883» y suscripción al tópico `telemetry/#` (CP-INT-06).](imagenes/cp-int-06-test4.png)
+*IMG-44. Registro del backend tras los reintentos: «Suscritor MQTT conectado a mqtt://mosquitto:1883» y suscripción al tópico `telemetry/#` (CP-INT-06).*
 
 ---
 
@@ -1799,7 +1798,7 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-01 a RF-03, RNF-03 | Pendiente |
+| Integración distribuida | RF-01 a RF-03, RNF-03 | Ejecutada |
 
 **Descripción de la prueba:** Verificar el uso de cifrado en la conexión del publicador al broker. 
 
@@ -1811,23 +1810,23 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 **Resultado obtenido y evidencia:** 
 
-![IMG-46: MQTT Explorer: conexión «BrokerWD» a `mqtt.workdynamics.duckdns.org` por el puerto 1883, sin el puerto seguro 8883 (CP-INT-10).](imagenes/cp-int-10_test1.png)
-*IMG-46. MQTT Explorer: conexión «BrokerWD» a `mqtt.workdynamics.duckdns.org` por el puerto 1883, sin el puerto seguro 8883 (CP-INT-10).*
+![IMG-46: MQTT Explorer: conexión «BrokerWD» a `mqtt.workdynamics.duckdns.org` por el puerto 1883, sin el puerto seguro 8883 (CP-INT-09).](imagenes/cp-int-09_test1.png)
+*IMG-46. MQTT Explorer: conexión «BrokerWD» a `mqtt.workdynamics.duckdns.org` por el puerto 1883, sin el puerto seguro 8883 (CP-INT-09).*
 
-![IMG-47: MQTT Explorer: error «connect ETIMEDOUT 157.137.204.34:1883» al intentar conectar por el puerto 1883 (CP-INT-10).](imagenes/cp-int-10_test2.png)
-*IMG-47. MQTT Explorer: error «connect ETIMEDOUT 157.137.204.34:1883» al intentar conectar por el puerto 1883 (CP-INT-10).*
+![IMG-47: MQTT Explorer: error «connect ETIMEDOUT 157.137.204.34:1883» al intentar conectar por el puerto 1883 (CP-INT-09).](imagenes/cp-int-09_test2.png)
+*IMG-47. MQTT Explorer: error «connect ETIMEDOUT 157.137.204.34:1883» al intentar conectar por el puerto 1883 (CP-INT-09).*
 
-![IMG-48: MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS desactivado (CP-INT-10).](imagenes/cp-int-10_test3.png)
-*IMG-48. MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS desactivado (CP-INT-10).*
+![IMG-48: MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS desactivado (CP-INT-09).](imagenes/cp-int-09_test3.png)
+*IMG-48. MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS desactivado (CP-INT-09).*
 
-![IMG-49: MQTT Explorer: error «read ECONNRESET» al conectar por el puerto 8883 sin cifrado (CP-INT-10).](imagenes/cp-int-10_test4.png)
-*IMG-49. MQTT Explorer: error «read ECONNRESET» al conectar por el puerto 8883 sin cifrado (CP-INT-10).*
+![IMG-49: MQTT Explorer: error «read ECONNRESET» al conectar por el puerto 8883 sin cifrado (CP-INT-09).](imagenes/cp-int-09_test4.png)
+*IMG-49. MQTT Explorer: error «read ECONNRESET» al conectar por el puerto 8883 sin cifrado (CP-INT-09).*
 
-![IMG-50: MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS activado (CP-INT-10).](imagenes/cp-int-10_test5.png)
-*IMG-50. MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS activado (CP-INT-10).*
+![IMG-50: MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS activado (CP-INT-09).](imagenes/cp-int-09_test5.png)
+*IMG-50. MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS activado (CP-INT-09).*
 
-![IMG-51: MQTT Explorer: conexión establecida, con «Connection health "online"» (CP-INT-10).](imagenes/cp-int-10_test6.png)
-*IMG-51. MQTT Explorer: conexión establecida, con «Connection health "online"» (CP-INT-10).*
+![IMG-51: MQTT Explorer: conexión establecida, con «Connection health "online"» (CP-INT-09).](imagenes/cp-int-09_test6.png)
+*IMG-51. MQTT Explorer: conexión establecida, con «Connection health "online"» (CP-INT-09).*
 
 ---
 
@@ -1852,7 +1851,7 @@ En GitHub, abrir *Settings → Webhooks → Recent Deliveries* del repositorio y
 
 **Evidencia:**
 
-![IMG-02: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/cp-int-11_github-recent-deliveries.jpg)
+![IMG-02: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/cp-int-10_github-recent-deliveries.jpg)
 *IMG-02. GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).*
 
 ---
@@ -1878,10 +1877,10 @@ En Jira, abrir el registro de auditoría de cada regla de automatización (`avis
 
 **Evidencia:**
 
-![IMG-52: Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.](imagenes/cp-int-12_jira-auditlog-cambio-estado.jpg)
+![IMG-52: Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.](imagenes/cp-int-11_jira-auditlog-cambio-estado.jpg)
 *IMG-52. Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.*
 
-![IMG-53: Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.](imagenes/cp-int-12_jira-auditlog-storypoints.jpg)
+![IMG-53: Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.](imagenes/cp-int-11_jira-auditlog-storypoints.jpg)
 *IMG-53. Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.*
 
 ---
@@ -1916,7 +1915,7 @@ En Jira, abrir el registro de auditoría de `avisarCambioEstado` y revisar las e
 
 **Evidencia:**
 
-![IMG-54: Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.](imagenes/cp-int-13_jira-auditlog-octubre.jpg)
+![IMG-54: Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.](imagenes/cp-int-12_jira-auditlog-octubre.jpg)
 *IMG-54. Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.*
 
 ![IMG-23: Consulta 4: últimos 10 eventos de Jira guardados.](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg)
@@ -1927,7 +1926,7 @@ En Jira, abrir el registro de auditoría de `avisarCambioEstado` y revisar las e
 <a id="consultas-bd"></a>
 ### Consultas a la base de datos de lo que el backend guardó de GitHub y Jira
 
-Cuatro consultas de solo lectura (no muestran claves) que se usan como evidencia de CP-API-16, CP-API-18, CP-INT-08 y CP-INT-11 a CP-INT-13. Ordenan por orden de llegada (`e.id`), así que el evento más reciente sale arriba. La hora que se ve no siempre es la de llegada al backend: en un commit es la hora del commit, en un PR su última actualización, en una revisión la hora de envío, en una tarea creada la hora de creación en Jira y en un cambio de estado la hora en que el aviso llegó al backend.
+Cuatro consultas de solo lectura (no muestran claves) que se usan como evidencia de CP-API-16, CP-API-18, CP-INT-07 y CP-INT-10 a CP-INT-12. Ordenan por orden de llegada (`e.id`), así que el evento más reciente sale arriba. La hora que se ve no siempre es la de llegada al backend: en un commit es la hora del commit, en un PR su última actualización, en una revisión la hora de envío, en una tarea creada la hora de creación en Jira y en un cambio de estado la hora en que el aviso llegó al backend.
 
 **Consulta 1: últimos 10 eventos de GitHub y Jira, mezclados** (con el JSON recortado a 70 caracteres; muestra que de Jira solo se guardan clave, tipo, estados y puntos, y de GitHub hash, acción y líneas, sin mensaje del commit ni título de la tarea). Evidencia: IMG-20.
 
@@ -2478,7 +2477,7 @@ Con el ESP32 conectado, observar en el monitor serie que cada mensaje trae tempe
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Herramienta: `docker stats`. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Herramienta: `docker stats`. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** Reposo: 0,1 %; con 100 ESP32 (20 mensajes/s): 5,5 %; con 500 ESP32: 18,7 %; API con carga: 75 % (de 4 vCPU). La CPU crece casi en proporción a la tasa de mensajes y la base de datos consume más que el backend (a 500 mensajes/s: 41,7 % frente a 28,9 %). **Línea base.**
 
@@ -2499,7 +2498,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Herramienta: `docker stats`. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Herramienta: `docker stats`. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** Reposo: 244 MiB; pico con carga: 422 MiB (11 % de 3,77 GiB). La memoria apenas cambia con la carga (de 344 a 390 MiB). **Línea base.**
 
@@ -2520,7 +2519,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Estimación a partir de la hoja de datos del ESP32 (no hay medidor USB). *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Estimación a partir de la hoja de datos del ESP32 (no hay medidor USB). *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** Estimado: ≈ 80 mA promedio (rango 60 a 120 mA), ≈ 1,3 J por mensaje y ≈ 6,3 Wh/día. Entre 8 y 32 kHz la corriente varía menos de 1 mA (< 1,5 %). **Línea base (estimación, sin medición real).**
 
@@ -2541,7 +2540,7 @@ Estimación a partir de la hoja de datos del ESP32 (no hay medidor USB). *Pendie
 
 **Cómo se ejecuta:**
 
-Cálculo: tamaño medido del mensaje × 720 envíos/h. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Cálculo: tamaño medido del mensaje × 720 envíos/h. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** 172 B por lectura; ≈ 3,2 MB/día por dispositivo. **Línea base.**
 
@@ -2562,7 +2561,7 @@ Cálculo: tamaño medido del mensaje × 720 envíos/h. *Pendiente de agregar: co
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Para el ESP32 real: latencia = hora de la fila en la BD − `utc_ms` impreso por el monitor serie (solo 10 muestras). *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Para el ESP32 real: latencia = hora de la fila en la BD − `utc_ms` impreso por el monitor serie (solo 10 muestras). *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** Local (simulado): mediana 4,6 ms y p95 11,3 ms, sin WiFi ni TLS. Con el ESP32 real: mediana ≈ 175 ms (n = 10). **Limitación:** no se midió hacia el VPS desde Colombia frente a la meta de RTT p95 ≤ 100 ms.
 
@@ -2583,7 +2582,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** Local: 0 % de pérdida (0 de 24 720 mensajes). **Limitación:** no se midió hacia el VPS desde Colombia (meta ≤ 1 %).
 
@@ -2604,7 +2603,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Revisión de los registros del broker y del backend. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Revisión de los registros del broker y del backend. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** 0 desconexiones en 35,5 h. **Limitación:** el periodo observado (35,5 h) no cubre los 30 días necesarios para validar la disponibilidad mensual ≥ 99 %.
 
@@ -2625,7 +2624,7 @@ Revisión de los registros del broker y del backend. *Pendiente de agregar: coma
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. `docker stop` del broker durante 10 s y `docker start`. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. `docker stop` del broker durante 10 s y `docker start`. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** Con el simulador (reintento cada 3 s): 3,9 s hasta la primera lectura guardada, sin reiniciar el backend. En la prueba de corte de 10 s se perdieron las 15 lecturas enviadas en ese lapso (el ESP32 publica con QoS 0 y sin búfer). El firmware real usa espera creciente (tope 5 min). **Cumple.**
 
@@ -2646,7 +2645,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Script Node.js 22 (`fetch`) con usuarios virtuales sin pausa, a través de `nginx`. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Script Node.js 22 (`fetch`) con usuarios virtuales sin pausa, a través de `nginx`. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** p95 con 1 usuario: 97,8 ms; con 10 usuarios: 537 ms; con 25 usuarios: 1,2 s; con 50 usuarios: 1,8 s. Con 100 usuarios p95 = 3,9 s (supera los 3 s) y con 200 usuarios p95 = 5,7 s (supera los 5 s), siempre con 0 % de errores. El rendimiento se estabiliza en 36 a 38 peticiones/s desde 10 usuarios. **Cumple hasta 50 usuarios.**
 
@@ -2667,7 +2666,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Mismo script de carga HTTP que CP-REN-09. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Mismo script de carga HTTP que CP-REN-09. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** 50 usuarios con p95 de 1,8 s y 0 % de errores. **Cumple** (meta: 30 usuarios).
 
@@ -2688,7 +2687,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Dispositivo simulado a tasa creciente. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Dispositivo simulado a tasa creciente. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** 200 eventos/s sin pérdida (equivalente a 1000 ESP32); máximo ≈ 251 eventos/s. **Línea base.**
 
@@ -2709,7 +2708,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Análisis del código de la vista de Operación sumado a las latencias medidas. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Análisis del código de la vista de Operación sumado a las latencias medidas. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** Actualización cada 30 s; un dato nuevo es visible en ≤ 30,1 s. **Línea base.**
 
@@ -2730,7 +2729,7 @@ Análisis del código de la vista de Operación sumado a las latencias medidas. 
 
 **Cómo se ejecuta:**
 
-Chrome sin interfaz controlado por CDP, caché desactivada, 15 repeticiones. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Chrome sin interfaz controlado por CDP, caché desactivada, 15 repeticiones. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** 7 gráficas: mediana 0,14 s y máximo 1,2 s; el tablero completo se dibuja en una mediana de 0,7 s. **Cumple** (meta ≤ 3 s).
 
@@ -2772,7 +2771,7 @@ Chrome sin interfaz controlado por CDP, caché desactivada, 15 repeticiones. *Pe
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** 120 de 120 mensajes recibidos. Latencia mediana 4,6 ms y p95 11,3 ms. CPU total 1 %. API con 1 usuario: p95 97,8 ms.
 
@@ -2793,7 +2792,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** 600 de 600 recibidos. Latencia mediana 4,4 ms y p95 12,2 ms. CPU total 5,4 %. API con 10 usuarios: p95 537 ms.
 
@@ -2814,7 +2813,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** 3000 de 3000 recibidos. Latencia mediana 4,0 ms y p95 17,7 ms. CPU total 18,7 %. API con 50 usuarios: p95 1,8 s y 0 % de errores; cumple la meta de 3 s.
 
@@ -2835,7 +2834,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** 6000 de 6000 recibidos. Latencia mediana 38 ms y p95 572 ms. CPU total 43,5 %. API con 100 usuarios: p95 3,9 s, **por encima de la meta de 3 s: aquí empieza la degradación.**
 
@@ -2856,7 +2855,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
 
 **Resultado obtenido y evidencia:** 15 000 de 15 000 recibidos, sin pérdida, pero el backend solo guarda ≈ 251 eventos/s: latencia mediana 19,5 s y p95 29,7 s por acumulación en cola. CPU total 70,7 % (base de datos 41,7 %, backend 28,9 %). API con 200 usuarios: p95 5,7 s, por encima de los 5 s fijados, con 0 % de errores. **Cuello de botella: la base de datos y el límite de un solo hilo del backend (dos consultas por mensaje).**
 
@@ -2865,12 +2864,12 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 ## Observaciones y brechas detectadas
 
 - **Entregas de GitHub y reglas de Jira:** todas las entregas que el backend debe guardar y todas las ejecuciones con éxito de las reglas de Jira tienen su fila en la base de datos, con una diferencia de 1 a 4 s. La única entrega sin fila es `pull_request.edited`, que el backend no guarda a propósito.
-- **Brecha CP-INT-08 (duplicados):** al integrar un PR en `main`, el push trae otra vez los commits de la rama y el backend los guarda dos veces.
+- **Brecha CP-INT-07 (duplicados):** al integrar un PR en `main`, el push trae otra vez los commits de la rama y el backend los guarda dos veces.
 - **Brecha CP-API-23:** la ruta genérica `POST /api/ingesta` guarda título y descripción de una tarea. Las rutas de Jira y GitHub no.
 - **Brechas CP-CAP-03 y CP-COM-01:** el firmware descarta la lectura completa si falla el DHT o si no hay conexión MQTT; no hay búfer local ni se envía el estado de error al backend.
 - **Revisiones de GitHub:** `pr_comment_density` queda en `null` porque el aviso no trae el número de comentarios.
 - **Puntos de Jira:** solo se leen al crear la tarea y al cambiar de estado.
-- **Versiones de firmware:** IMG-01 muestra un mensaje con `lectura_id` y `ruido_raw`, mientras que IMG-45 e IMG-55 (nodo v1.1) muestran `ts`, `seq`, `ruido_leq`, `ruido_max` y estados por variable. Conviene confirmar cuál es el formato vigente antes de ejecutar CP-INT-04 y CP-INT-09.
+- **Versiones de firmware:** IMG-01 muestra un mensaje con `lectura_id` y `ruido_raw`, mientras que IMG-45 e IMG-55 (nodo v1.1) muestran `ts`, `seq`, `ruido_leq`, `ruido_max` y estados por variable. Conviene confirmar cuál es el formato vigente antes de ejecutar CP-INT-04 y CP-INT-08.
 
 ![IMG-01: Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).](imagenes/cp-cap-01_lectura-ambiental-publicada.png)
 *IMG-01. Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).*
@@ -2888,11 +2887,12 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 ### Cambios de numeración respecto a la presentación final
 
 - La presentación numeraba las pruebas por diapositiva (1, 2, 3, 5, 6, 7, 09, 09…) con saltos y repeticiones. En este documento solo se usan los IDs `CP-AMB-NN`.
-- **Casos nuevos** (no estaban en el informe de la Actividad 3): `CP-CAP-04` (lectura atípica), `CP-DSH-05` (eventos de Jira en el frontend), `CP-INT-11` (entregas del webhook de GitHub), `CP-INT-12` (reglas de Jira) y `CP-INT-13` (ejecuciones de octubre). Hay que agregarlos al informe de la Actividad 3 y a su matriz de validación.
+- **Casos nuevos** (no estaban en el informe de la Actividad 3): `CP-CAP-04` (lectura atípica), `CP-DSH-05` (eventos de Jira en el frontend), `CP-INT-10` (entregas del webhook de GitHub), `CP-INT-11` (reglas de Jira) y `CP-INT-12` (ejecuciones de octubre). Hay que agregarlos al informe de la Actividad 3 y a su matriz de validación.
 - La diapositiva «Lectura de sensores sin datos (desconexión)» mostraba la caída de WiFi, por lo que su captura se asoció a `CP-COM-01`; `CP-RUI-08` (SCK/WS desconectado) queda pendiente de captura. Con las capturas del PPT también se marcaron como ejecutadas `CP-CAP-01`, `CP-RUI-01`, `CP-RUI-02`, `CP-RUI-11`, `CP-RUI-13` y `CP-RUI-15`.
 - **Rendimiento:** se agregaron `CP-REN-01` a `CP-REN-14` a partir de las métricas M-01 a M-14 de la Actividad 5 (mismo número) y `CP-REN-15` a `CP-REN-19` para los cinco escenarios de carga.
-- Las diapositivas de GitHub y Jira, que no tenían ID, se asociaron a `CP-INT-11`, `CP-API-16`, `CP-INT-12`, `CP-API-18`, `CP-DSH-05` y `CP-INT-13`.
+- Las diapositivas de GitHub y Jira, que no tenían ID, se asociaron a `CP-INT-10`, `CP-API-16`, `CP-INT-11`, `CP-API-18`, `CP-DSH-05` y `CP-INT-12`.
 - Las diapositivas «Intervalo de envío constante» (dos veces) y «Ruido sostenido» (dos veces) estaban duplicadas; se consolidaron en `CP-RUI-13` y `CP-RUI-05`.
+- Se quitó CP-INT-05 (Equivalencia HTTP y MQTT), y CP-INT-06 a CP-INT-13 pasaron a ser CP-INT-05 a CP-INT-12.
 
 ---
 
@@ -2904,7 +2904,7 @@ Las imágenes están en [`imagenes/`](imagenes/) y se muestran dentro de cada ca
 | IMG | Vista | Archivo | Casos que la usan |
 | --- | --- | --- | --- |
 | IMG-01 | <img src="imagenes/cp-cap-01_lectura-ambiental-publicada.png" width="160" alt="IMG-01"> | `cp-cap-01_lectura-ambiental-publicada.png` | [CP-CAP-01](#cp-cap-01) |
-| IMG-02 | <img src="imagenes/cp-int-11_github-recent-deliveries.jpg" width="160" alt="IMG-02"> | `cp-int-11_github-recent-deliveries.jpg` | [CP-INT-11](#cp-int-11), [CP-CAP-02](#cp-cap-02) |
+| IMG-02 | <img src="imagenes/cp-int-10_github-recent-deliveries.jpg" width="160" alt="IMG-02"> | `cp-int-10_github-recent-deliveries.jpg` | [CP-INT-10](#cp-int-10), [CP-CAP-02](#cp-cap-02) |
 | IMG-03 | <img src="imagenes/cp-cap-02_front-pull-requests-elena-castro.png" width="160" alt="IMG-03"> | `cp-cap-02_front-pull-requests-elena-castro.png` | [CP-CAP-02](#cp-cap-02) |
 | IMG-04 | <img src="imagenes/cp-cap-03_dht-descartado.png" width="160" alt="IMG-04"> | `cp-cap-03_dht-descartado.png` | [CP-CAP-03](#cp-cap-03) |
 | IMG-05 | <img src="imagenes/cp-com-01_wifi-caido-lectura-descartada.png" width="160" alt="IMG-05"> | `cp-com-01_wifi-caido-lectura-descartada.png` | [CP-COM-01](#cp-com-01) |
@@ -2921,11 +2921,11 @@ Las imágenes están en [`imagenes/`](imagenes/) y se muestran dentro de cada ca
 | IMG-16 | <img src="imagenes/cp-api-11-12-15-21_lecturas-esp32.jpg" width="160" alt="IMG-16"> | `cp-api-11-12-15-21_lecturas-esp32.jpg` | [CP-API-11](#cp-api-11), [CP-API-12](#cp-api-12), [CP-API-15](#cp-api-15), [CP-API-21](#cp-api-21) |
 | IMG-17 | <img src="imagenes/cp-api-13_microencuesta-fuera-de-escala.jpg" width="160" alt="IMG-17"> | `cp-api-13_microencuesta-fuera-de-escala.jpg` | [CP-API-13](#cp-api-13) |
 | IMG-18 | <img src="imagenes/cp-api-14_umbrales-imposibles.jpg" width="160" alt="IMG-18"> | `cp-api-14_umbrales-imposibles.jpg` | [CP-API-14](#cp-api-14) |
-| IMG-19 | <img src="imagenes/cp-api-16_bd-consulta3_solo-github.jpg" width="160" alt="IMG-19"> | `cp-api-16_bd-consulta3_solo-github.jpg` | [CP-API-16](#cp-api-16), [CP-INT-08](#cp-int-08) |
+| IMG-19 | <img src="imagenes/cp-api-16_bd-consulta3_solo-github.jpg" width="160" alt="IMG-19"> | `cp-api-16_bd-consulta3_solo-github.jpg` | [CP-API-16](#cp-api-16), [CP-INT-07](#cp-int-07) |
 | IMG-20 | <img src="imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg" width="160" alt="IMG-20"> | `cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg` | [CP-API-16](#cp-api-16) |
 | IMG-21 | <img src="imagenes/cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg" width="160" alt="IMG-21"> | `cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg` | [CP-API-16](#cp-api-16) |
 | IMG-22 | <img src="imagenes/cp-api-17_github-sin-vincular.jpg" width="160" alt="IMG-22"> | `cp-api-17_github-sin-vincular.jpg` | [CP-API-17](#cp-api-17) |
-| IMG-23 | <img src="imagenes/cp-api-18_bd-consulta4_solo-jira.jpg" width="160" alt="IMG-23"> | `cp-api-18_bd-consulta4_solo-jira.jpg` | [CP-API-18](#cp-api-18), [CP-INT-13](#cp-int-13) |
+| IMG-23 | <img src="imagenes/cp-api-18_bd-consulta4_solo-jira.jpg" width="160" alt="IMG-23"> | `cp-api-18_bd-consulta4_solo-jira.jpg` | [CP-API-18](#cp-api-18), [CP-INT-12](#cp-int-12) |
 | IMG-24 | <img src="imagenes/cp-api-19_jornada-y-microencuesta.jpg" width="160" alt="IMG-24"> | `cp-api-19_jornada-y-microencuesta.jpg` | [CP-API-19](#cp-api-19) |
 | IMG-25 | <img src="imagenes/cp-api-19_front-jornada-inicio-fin.png" width="160" alt="IMG-25"> | `cp-api-19_front-jornada-inicio-fin.png` | [CP-API-19](#cp-api-19) |
 | IMG-26 | <img src="imagenes/cp-api-20_persistencia-reinicio.jpg" width="160" alt="IMG-26"> | `cp-api-20_persistencia-reinicio.jpg` | [CP-API-20](#cp-api-20) |
@@ -2941,20 +2941,20 @@ Las imágenes están en [`imagenes/`](imagenes/) y se muestran dentro de cada ca
 | IMG-36 | <img src="imagenes/cp-dsh-05_front-jira-creacion-issue.jpg" width="160" alt="IMG-36"> | `cp-dsh-05_front-jira-creacion-issue.jpg` | [CP-DSH-05](#cp-dsh-05) |
 | IMG-37 | <img src="imagenes/cp-dsh-05_front-jira-actualizacion-1.jpg" width="160" alt="IMG-37"> | `cp-dsh-05_front-jira-actualizacion-1.jpg` | [CP-DSH-05](#cp-dsh-05) |
 | IMG-38 | <img src="imagenes/cp-dsh-05_front-jira-actualizacion-2.jpg" width="160" alt="IMG-38"> | `cp-dsh-05_front-jira-actualizacion-2.jpg` | [CP-DSH-05](#cp-dsh-05) |
-| IMG-39 | <img src="imagenes/cp-int-06_verificacion_broker1.png" width="160" alt="IMG-39"> | `cp-int-06_verificacion_broker1.png` | [CP-INT-06](#cp-int-06) |
-| IMG-40 | <img src="imagenes/cp-int-06_verificacion_broker2.png" width="160" alt="IMG-40"> | `cp-int-06_verificacion_broker2.png` | [CP-INT-06](#cp-int-06) |
-| IMG-41 | <img src="imagenes/cp-int-07-test1.png" width="160" alt="IMG-41"> | `cp-int-07-test1.png` | [CP-INT-07](#cp-int-07) |
-| IMG-42 | <img src="imagenes/cp-int-07-test2.png" width="160" alt="IMG-42"> | `cp-int-07-test2.png` | [CP-INT-07](#cp-int-07) |
-| IMG-43 | <img src="imagenes/cp-int-07-test3.png" width="160" alt="IMG-43"> | `cp-int-07-test3.png` | [CP-INT-07](#cp-int-07) |
-| IMG-44 | <img src="imagenes/cp-int-07-test4.png" width="160" alt="IMG-44"> | `cp-int-07-test4.png` | [CP-INT-07](#cp-int-07) |
+| IMG-39 | <img src="imagenes/cp-int-05_verificacion_broker1.png" width="160" alt="IMG-39"> | `cp-int-05_verificacion_broker1.png` | [CP-INT-05](#cp-int-05) |
+| IMG-40 | <img src="imagenes/cp-int-05_verificacion_broker2.png" width="160" alt="IMG-40"> | `cp-int-05_verificacion_broker2.png` | [CP-INT-05](#cp-int-05) |
+| IMG-41 | <img src="imagenes/cp-int-06-test1.png" width="160" alt="IMG-41"> | `cp-int-06-test1.png` | [CP-INT-06](#cp-int-06) |
+| IMG-42 | <img src="imagenes/cp-int-06-test2.png" width="160" alt="IMG-42"> | `cp-int-06-test2.png` | [CP-INT-06](#cp-int-06) |
+| IMG-43 | <img src="imagenes/cp-int-06-test3.png" width="160" alt="IMG-43"> | `cp-int-06-test3.png` | [CP-INT-06](#cp-int-06) |
+| IMG-44 | <img src="imagenes/cp-int-06-test4.png" width="160" alt="IMG-44"> | `cp-int-06-test4.png` | [CP-INT-06](#cp-int-06) |
 | IMG-45 | <img src="imagenes/cp-rui-13_intervalo-envio-5000ms.png" width="160" alt="IMG-45"> | `cp-rui-13_intervalo-envio-5000ms.png` | [CP-RUI-13](#cp-rui-13) |
-| IMG-46 | <img src="imagenes/cp-int-10_test1.png" width="160" alt="IMG-46"> | `cp-int-10_test1.png` | [CP-INT-10](#cp-int-10) |
-| IMG-47 | <img src="imagenes/cp-int-10_test2.png" width="160" alt="IMG-47"> | `cp-int-10_test2.png` | [CP-INT-10](#cp-int-10) |
-| IMG-48 | <img src="imagenes/cp-int-10_test3.png" width="160" alt="IMG-48"> | `cp-int-10_test3.png` | [CP-INT-10](#cp-int-10) |
-| IMG-49 | <img src="imagenes/cp-int-10_test4.png" width="160" alt="IMG-49"> | `cp-int-10_test4.png` | [CP-INT-10](#cp-int-10) |
-| IMG-50 | <img src="imagenes/cp-int-10_test5.png" width="160" alt="IMG-50"> | `cp-int-10_test5.png` | [CP-INT-10](#cp-int-10) |
-| IMG-51 | <img src="imagenes/cp-int-10_test6.png" width="160" alt="IMG-51"> | `cp-int-10_test6.png` | [CP-INT-10](#cp-int-10) |
-| IMG-52 | <img src="imagenes/cp-int-12_jira-auditlog-cambio-estado.jpg" width="160" alt="IMG-52"> | `cp-int-12_jira-auditlog-cambio-estado.jpg` | [CP-INT-12](#cp-int-12) |
-| IMG-53 | <img src="imagenes/cp-int-12_jira-auditlog-storypoints.jpg" width="160" alt="IMG-53"> | `cp-int-12_jira-auditlog-storypoints.jpg` | [CP-INT-12](#cp-int-12) |
-| IMG-54 | <img src="imagenes/cp-int-13_jira-auditlog-octubre.jpg" width="160" alt="IMG-54"> | `cp-int-13_jira-auditlog-octubre.jpg` | [CP-INT-13](#cp-int-13) |
+| IMG-46 | <img src="imagenes/cp-int-09_test1.png" width="160" alt="IMG-46"> | `cp-int-09_test1.png` | [CP-INT-09](#cp-int-09) |
+| IMG-47 | <img src="imagenes/cp-int-09_test2.png" width="160" alt="IMG-47"> | `cp-int-09_test2.png` | [CP-INT-09](#cp-int-09) |
+| IMG-48 | <img src="imagenes/cp-int-09_test3.png" width="160" alt="IMG-48"> | `cp-int-09_test3.png` | [CP-INT-09](#cp-int-09) |
+| IMG-49 | <img src="imagenes/cp-int-09_test4.png" width="160" alt="IMG-49"> | `cp-int-09_test4.png` | [CP-INT-09](#cp-int-09) |
+| IMG-50 | <img src="imagenes/cp-int-09_test5.png" width="160" alt="IMG-50"> | `cp-int-09_test5.png` | [CP-INT-09](#cp-int-09) |
+| IMG-51 | <img src="imagenes/cp-int-09_test6.png" width="160" alt="IMG-51"> | `cp-int-09_test6.png` | [CP-INT-09](#cp-int-09) |
+| IMG-52 | <img src="imagenes/cp-int-11_jira-auditlog-cambio-estado.jpg" width="160" alt="IMG-52"> | `cp-int-11_jira-auditlog-cambio-estado.jpg` | [CP-INT-11](#cp-int-11) |
+| IMG-53 | <img src="imagenes/cp-int-11_jira-auditlog-storypoints.jpg" width="160" alt="IMG-53"> | `cp-int-11_jira-auditlog-storypoints.jpg` | [CP-INT-11](#cp-int-11) |
+| IMG-54 | <img src="imagenes/cp-int-12_jira-auditlog-octubre.jpg" width="160" alt="IMG-54"> | `cp-int-12_jira-auditlog-octubre.jpg` | [CP-INT-12](#cp-int-12) |
 | IMG-55 | <img src="imagenes/cp-rui-05_ruido-sostenido.png" width="160" alt="IMG-55"> | `cp-rui-05_ruido-sostenido.png` | [CP-RUI-05](#cp-rui-05) |
