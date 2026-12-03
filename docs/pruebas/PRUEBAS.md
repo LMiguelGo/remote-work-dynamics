@@ -67,9 +67,9 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | Ejecutada | 70 |
 | Ejecutada (brecha confirmada) | 9 |
 | Ejecutada parcialmente | 0 |
-| Pendiente | 3 |
+| Pendiente | 2 |
 | No aplica | 1 |
-| **Total** | **83** |
+| **Total** | **82** |
 
 ## Lista de pruebas
 
@@ -119,16 +119,15 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | **Integración distribuida** | | | |
 | [CP-INT-01](#cp-int-01) | Flujo edge → nube → dashboard | RF-01 a RF-03 | Pendiente |
 | [CP-INT-02](#cp-int-02) | Interoperabilidad con APIs externas | RF-01.3, RF-01.4 | No aplica |
-| [CP-INT-03](#cp-int-03) | Alineación temporal de fuentes | RF-02, RF-14 | Pendiente |
-| [CP-INT-04](#cp-int-04) | Contrato del ruido edge → nube (brecha conocida) | RF-01.2, RF-02 | Ejecutada (brecha confirmada) |
-| [CP-INT-05](#cp-int-05) | Autenticación y permisos del broker por tópico | RNF-03 | Ejecutada |
-| [CP-INT-06](#cp-int-06) | Caída del broker y reconexión del backend | RNF-04 | Ejecutada |
-| [CP-INT-07](#cp-int-07) | Mensaje repetido (brecha conocida) | RF-01.8, RNF-04 | Ejecutada (brecha confirmada) |
-| [CP-INT-08](#cp-int-08) | Marca de tiempo de origen (brecha conocida) | RF-02, RF-14 | Pendiente |
-| [CP-INT-09](#cp-int-09) | Flujo real al VPS con TLS (puerto 8883) | RF-01 a RF-03, RNF-03 | Ejecutada |
-| [CP-INT-10](#cp-int-10) | Entregas del webhook de GitHub al backend (caso nuevo) | RF-01.3, RNF-03 | Ejecutada |
-| [CP-INT-11](#cp-int-11) | Ejecuciones de las reglas de automatización de Jira (caso nuevo) | RF-01.4 | Ejecutada |
-| [CP-INT-12](#cp-int-12) | Ejecuciones anteriores de la regla de Jira en octubre (caso nuevo) | RF-01.4, RF-02 | Ejecutada |
+| [CP-INT-03](#cp-int-03) | Contrato del ruido edge → nube (brecha conocida) | RF-01.2, RF-02 | Ejecutada (brecha confirmada) |
+| [CP-INT-04](#cp-int-04) | Autenticación y permisos del broker por tópico | RNF-03 | Ejecutada |
+| [CP-INT-05](#cp-int-05) | Caída del broker y reconexión del backend | RNF-04 | Ejecutada |
+| [CP-INT-06](#cp-int-06) | Mensaje repetido (brecha conocida) | RF-01.8, RNF-04 | Ejecutada (brecha confirmada) |
+| [CP-INT-07](#cp-int-07) | Marca de tiempo de origen (brecha conocida) | RF-02, RF-14 | Pendiente |
+| [CP-INT-08](#cp-int-08) | Flujo real al VPS con TLS (puerto 8883) | RF-01 a RF-03, RNF-03 | Ejecutada |
+| [CP-INT-09](#cp-int-09) | Entregas del webhook de GitHub al backend (caso nuevo) | RF-01.3, RNF-03 | Ejecutada |
+| [CP-INT-10](#cp-int-10) | Ejecuciones de las reglas de automatización de Jira (caso nuevo) | RF-01.4 | Ejecutada |
+| [CP-INT-11](#cp-int-11) | Ejecuciones anteriores de la regla de Jira en octubre (caso nuevo) | RF-01.4, RF-02 | Ejecutada |
 | **Sensor de ruido** | | | |
 | [CP-RUI-01](#cp-rui-01) | Ambiente normal | RF-01.2 | Ejecutada |
 | [CP-RUI-02](#cp-rui-02) | Por debajo del piso de ruido | RF-01.2, RF-13 | Ejecutada |
@@ -208,7 +207,7 @@ Alimentar el ESP32 (DHT22 + INMP441) con el firmware actual y observar el monito
 **Cómo se ejecuta:**
 
 1. Con la cuenta de GitHub vinculada a `empleado1`, abrir e integrar en `main` un PR (aquí, el PR #2 y el PR #3 del 17 de noviembre).
-2. En GitHub, abrir *Settings → Webhooks → Recent Deliveries* y comprobar que el aviso `pull_request.closed` salió con la marca verde (ver [CP-INT-10](#cp-int-10)).
+2. En GitHub, abrir *Settings → Webhooks → Recent Deliveries* y comprobar que el aviso `pull_request.closed` salió con la marca verde (ver [CP-INT-09](#cp-int-09)).
 3. Consultar la base de datos con la **Consulta 3** de [CP-API-16](#cp-api-16) para ver el evento guardado.
 4. En el frontend, iniciar sesión como Líder, abrir la tarjeta «Últimos registros», elegir a Elena Castro (`empleado1`) y el tipo de dato «Pull requests».
 
@@ -218,8 +217,8 @@ Así, el evento queda registrado y clasificado: el tipo (`pull_request`) y la ac
 
 **Evidencia:**
 
-![IMG-02: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/cp-int-10_github-recent-deliveries.jpg)
-*IMG-02. GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde). Es la misma imagen de [CP-INT-10](#cp-int-10).*
+![IMG-02: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/cp-int-09_github-recent-deliveries.jpg)
+*IMG-02. GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde). Es la misma imagen de [CP-INT-09](#cp-int-09).*
 
 ![IMG-03: Frontend: tarjeta «Últimos registros» de Elena Castro con los pull requests #2 abierto e integrado.](imagenes/cp-cap-02_front-pull-requests-elena-castro.png)
 *IMG-03. Frontend: tarjeta «Últimos registros» de Elena Castro con los pull requests #2 abierto e integrado.*
@@ -1070,7 +1069,7 @@ ver CP-API-14 igual "$([ "$U1" = "$U2" ] && echo igual || echo distinto)" "Umbra
 
 Se ejecuta junto con CP-API-11 (ver el comando en [CP-API-11](#cp-api-11)). Es la primera lectura del bloque, del dispositivo `esp32_prueba_api`, con temperatura 25, humedad 50 y `ruido_raw` 85.0.
 
-**Resultado obtenido y evidencia:** **OK**. El backend responde 200 y guarda el evento 9093, de tipo `ambiental_reading`, a nombre de `prueba-api`, con la hora `2026-12-02T23:56:21.697Z` en UTC y con la temperatura y la humedad que se enviaron. El ruido quedó guardado como 31.2 aunque se envió 85.0, y ese valor confirma la brecha [CP-INT-04](#cp-int-04), porque el backend convierte el ruido como si fuera un valor crudo de 0 a 4095 y no un valor que ya está en decibeles.
+**Resultado obtenido y evidencia:** **OK**. El backend responde 200 y guarda el evento 9093, de tipo `ambiental_reading`, a nombre de `prueba-api`, con la hora `2026-12-02T23:56:21.697Z` en UTC y con la temperatura y la humedad que se enviaron. El ruido quedó guardado como 31.2 aunque se envió 85.0, y ese valor confirma la brecha [CP-INT-03](#cp-int-03), porque el backend convierte el ruido como si fuera un valor crudo de 0 a 4095 y no un valor que ya está en decibeles.
 
 **Evidencia:**
 
@@ -1113,7 +1112,7 @@ ORDER BY e.id DESC LIMIT 15;
 SQL
 ```
 
-La consulta se cruza con la pestaña *Recent Deliveries* (ver [CP-INT-10](#cp-int-10)). La Consulta 1 y la Consulta 2 (ver [Consultas a la base de datos](#consultas-bd)) muestran el mismo contenido junto con Jira.
+La consulta se cruza con la pestaña *Recent Deliveries* (ver [CP-INT-09](#cp-int-09)). La Consulta 1 y la Consulta 2 (ver [Consultas a la base de datos](#consultas-bd)) muestran el mismo contenido junto con Jira.
 
 **Resultado obtenido y evidencia:** Todas las entregas que el backend debe guardar tienen su fila a nombre de `empleado1`, con 2 a 4 s de diferencia respecto a la hora de entrega (en los commits la diferencia es mayor porque se guarda la hora del commit):
 
@@ -1194,7 +1193,7 @@ echo "SELECT count(*) AS fuentes_de_la_cuenta FROM data_sources WHERE identifier
 
 **Cómo se ejecuta:**
 
-1. Con la cuenta de Jira vinculada a `empleado1`, cerrar SCRUM-1, crear SCRUM-9 y moverlo a «En revisión» (ver [CP-INT-11](#cp-int-11)).
+1. Con la cuenta de Jira vinculada a `empleado1`, cerrar SCRUM-1, crear SCRUM-9 y moverlo a «En revisión» (ver [CP-INT-10](#cp-int-10)).
 2. Consultar en la base de datos los últimos eventos de Jira (**Consulta 4**):
 
 ```bash
@@ -1595,7 +1594,7 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 **Cómo se ejecuta:**
 
-1. Ejecutar las acciones de Jira descritas en [CP-INT-11](#cp-int-11).
+1. Ejecutar las acciones de Jira descritas en [CP-INT-10](#cp-int-10).
 2. Iniciar sesión en el frontend, seleccionar a Elena Castro (`empleado1`) y abrir la tarjeta «Últimos registros», filtrando por creación y actualización de issues de Jira.
 
 **Resultado obtenido y evidencia:** Los tres eventos aparecen con la etiqueta «Nuevo», con la misma hora, la misma tarea, el mismo cambio de estado y los mismos puntos que la base de datos: SCRUM-9 creada a las 23:53:49, SCRUM-1 a Finalizado a las 23:52:22 y SCRUM-9 a En revisión a las 23:55:07. Las filas U1-31 y U1-32 son datos del sembrado.
@@ -1657,33 +1656,12 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 No se ejecuta, porque el sistema no hace solicitudes a esas API.
 
-**Resultado obtenido y evidencia:** **No aplica.** El sistema no consulta las API de GitHub ni de Jira: estas plataformas envían cada evento al backend por webhooks, y esa integración se prueba en [CP-INT-10](#cp-int-10) y [CP-INT-11](#cp-int-11).
+**Resultado obtenido y evidencia:** **No aplica.** El sistema no consulta las API de GitHub ni de Jira: estas plataformas envían cada evento al backend por webhooks, y esa integración se prueba en [CP-INT-09](#cp-int-09) y [CP-INT-10](#cp-int-10).
 
 ---
 
 <a id="cp-int-03"></a>
-### CP-INT-03: Alineación temporal de fuentes
-
-| Ámbito | Requerimientos | Estado |
-| --- | --- | --- |
-| Integración distribuida | RF-02, RF-14 | Pendiente |
-
-**Descripción de la prueba:** Verificar que los datos de distintas fuentes se puedan cruzar en el tiempo.
-
-**Entrada:** Lectura ambiental y evento de GitHub generados en el mismo minuto.
-
-**Resultado esperado:** Ambos almacenados con timestamp UTC y consultables en la misma ventana temporal.
-
-**Cómo se ejecuta:**
-
-*Pendiente de agregar: procedimiento (lectura ambiental y evento de GitHub en el mismo minuto) y consulta SQL por ventana temporal.*
-
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
-
----
-
-<a id="cp-int-04"></a>
-### CP-INT-04: Contrato del ruido edge → nube (brecha conocida)
+### CP-INT-03: Contrato del ruido edge → nube (brecha conocida)
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1708,8 +1686,8 @@ Se ejecuta con la lectura válida de [CP-API-15](#cp-api-15) (ver el comando en 
 
 ---
 
-<a id="cp-int-05"></a>
-### CP-INT-05: Autenticación y permisos del broker por tópico
+<a id="cp-int-04"></a>
+### CP-INT-04: Autenticación y permisos del broker por tópico
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1725,16 +1703,16 @@ Se ejecuta con la lectura válida de [CP-API-15](#cp-api-15) (ver el comando en 
 
 **Resultado obtenido y evidencia:** 
 
-![IMG-39: MQTT Explorer: publicación en el tópico no autorizado `topico-incorrecto/` con el cuerpo JSON `{"test": true}` (CP-INT-05).](imagenes/cp-int-05_verificacion_broker1.png)
-*IMG-39. MQTT Explorer: publicación en el tópico no autorizado `topico-incorrecto/` con el cuerpo JSON `{"test": true}` (CP-INT-05).*
+![IMG-39: MQTT Explorer: publicación en el tópico no autorizado `topico-incorrecto/` con el cuerpo JSON `{"test": true}` (CP-INT-04).](imagenes/cp-int-04_verificacion_broker1.png)
+*IMG-39. MQTT Explorer: publicación en el tópico no autorizado `topico-incorrecto/` con el cuerpo JSON `{"test": true}` (CP-INT-04).*
 
-![IMG-40: Registro del contenedor de mosquitto: «Denied PUBLISH» del cliente `mqtt-explorer-220d202a` en el tópico `topico-incorrecto/` (CP-INT-05).](imagenes/cp-int-05_verificacion_broker2.png)
-*IMG-40. Registro del contenedor de mosquitto: «Denied PUBLISH» del cliente `mqtt-explorer-220d202a` en el tópico `topico-incorrecto/` (CP-INT-05).*
+![IMG-40: Registro del contenedor de mosquitto: «Denied PUBLISH» del cliente `mqtt-explorer-220d202a` en el tópico `topico-incorrecto/` (CP-INT-04).](imagenes/cp-int-04_verificacion_broker2.png)
+*IMG-40. Registro del contenedor de mosquitto: «Denied PUBLISH» del cliente `mqtt-explorer-220d202a` en el tópico `topico-incorrecto/` (CP-INT-04).*
 
 ---
 
-<a id="cp-int-06"></a>
-### CP-INT-06: Caída del broker y reconexión del backend
+<a id="cp-int-05"></a>
+### CP-INT-05: Caída del broker y reconexión del backend
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1750,22 +1728,22 @@ Se ejecuta con la lectura válida de [CP-API-15](#cp-api-15) (ver el comando en 
 
 **Resultado obtenido y evidencia:** 
 
-![IMG-41: Terminal del servidor: `docker stop mosquitto` detiene el broker (CP-INT-06).](imagenes/cp-int-06-test1.png)
-*IMG-41. Terminal del servidor: `docker stop mosquitto` detiene el broker (CP-INT-06).*
+![IMG-41: Terminal del servidor: `docker stop mosquitto` detiene el broker (CP-INT-05).](imagenes/cp-int-05-test1.png)
+*IMG-41. Terminal del servidor: `docker stop mosquitto` detiene el broker (CP-INT-05).*
 
-![IMG-42: Registro del backend con el broker caído: «Reintentando conexion al broker MQTT» y «Error del cliente MQTT: getaddrinfo EAI_AGAIN mosquitto» (CP-INT-06).](imagenes/cp-int-06-test2.png)
-*IMG-42. Registro del backend con el broker caído: «Reintentando conexion al broker MQTT» y «Error del cliente MQTT: getaddrinfo EAI_AGAIN mosquitto» (CP-INT-06).*
+![IMG-42: Registro del backend con el broker caído: «Reintentando conexion al broker MQTT» y «Error del cliente MQTT: getaddrinfo EAI_AGAIN mosquitto» (CP-INT-05).](imagenes/cp-int-05-test2.png)
+*IMG-42. Registro del backend con el broker caído: «Reintentando conexion al broker MQTT» y «Error del cliente MQTT: getaddrinfo EAI_AGAIN mosquitto» (CP-INT-05).*
 
-![IMG-43: Terminal del servidor: `docker start mosquitto` vuelve a iniciar el broker (CP-INT-06).](imagenes/cp-int-06-test3.png)
-*IMG-43. Terminal del servidor: `docker start mosquitto` vuelve a iniciar el broker (CP-INT-06).*
+![IMG-43: Terminal del servidor: `docker start mosquitto` vuelve a iniciar el broker (CP-INT-05).](imagenes/cp-int-05-test3.png)
+*IMG-43. Terminal del servidor: `docker start mosquitto` vuelve a iniciar el broker (CP-INT-05).*
 
-![IMG-44: Registro del backend tras los reintentos: «Suscritor MQTT conectado a mqtt://mosquitto:1883» y suscripción al tópico `telemetry/#` (CP-INT-06).](imagenes/cp-int-06-test4.png)
-*IMG-44. Registro del backend tras los reintentos: «Suscritor MQTT conectado a mqtt://mosquitto:1883» y suscripción al tópico `telemetry/#` (CP-INT-06).*
+![IMG-44: Registro del backend tras los reintentos: «Suscritor MQTT conectado a mqtt://mosquitto:1883» y suscripción al tópico `telemetry/#` (CP-INT-05).](imagenes/cp-int-05-test4.png)
+*IMG-44. Registro del backend tras los reintentos: «Suscritor MQTT conectado a mqtt://mosquitto:1883» y suscripción al tópico `telemetry/#` (CP-INT-05).*
 
 ---
 
-<a id="cp-int-07"></a>
-### CP-INT-07: Mensaje repetido (brecha conocida)
+<a id="cp-int-06"></a>
+### CP-INT-06: Mensaje repetido (brecha conocida)
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1790,8 +1768,8 @@ Se ejecuta con la lectura válida de [CP-API-15](#cp-api-15) (ver el comando en 
 
 ---
 
-<a id="cp-int-08"></a>
-### CP-INT-08: Marca de tiempo de origen (brecha conocida)
+<a id="cp-int-07"></a>
+### CP-INT-07: Marca de tiempo de origen (brecha conocida)
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1815,8 +1793,8 @@ Se ejecuta con la lectura válida de [CP-API-15](#cp-api-15) (ver el comando en 
 
 ---
 
-<a id="cp-int-09"></a>
-### CP-INT-09: Flujo real al VPS con TLS (puerto 8883)
+<a id="cp-int-08"></a>
+### CP-INT-08: Flujo real al VPS con TLS (puerto 8883)
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1832,28 +1810,28 @@ Se ejecuta con la lectura válida de [CP-API-15](#cp-api-15) (ver el comando en 
 
 **Resultado obtenido y evidencia:** 
 
-![IMG-46: MQTT Explorer: conexión «BrokerWD» a `mqtt.workdynamics.duckdns.org` por el puerto 1883, sin el puerto seguro 8883 (CP-INT-09).](imagenes/cp-int-09_test1.png)
-*IMG-46. MQTT Explorer: conexión «BrokerWD» a `mqtt.workdynamics.duckdns.org` por el puerto 1883, sin el puerto seguro 8883 (CP-INT-09).*
+![IMG-46: MQTT Explorer: conexión «BrokerWD» a `mqtt.workdynamics.duckdns.org` por el puerto 1883, sin el puerto seguro 8883 (CP-INT-08).](imagenes/cp-int-08_test1.png)
+*IMG-46. MQTT Explorer: conexión «BrokerWD» a `mqtt.workdynamics.duckdns.org` por el puerto 1883, sin el puerto seguro 8883 (CP-INT-08).*
 
-![IMG-47: MQTT Explorer: error «connect ETIMEDOUT 157.137.204.34:1883» al intentar conectar por el puerto 1883 (CP-INT-09).](imagenes/cp-int-09_test2.png)
-*IMG-47. MQTT Explorer: error «connect ETIMEDOUT 157.137.204.34:1883» al intentar conectar por el puerto 1883 (CP-INT-09).*
+![IMG-47: MQTT Explorer: error «connect ETIMEDOUT 157.137.204.34:1883» al intentar conectar por el puerto 1883 (CP-INT-08).](imagenes/cp-int-08_test2.png)
+*IMG-47. MQTT Explorer: error «connect ETIMEDOUT 157.137.204.34:1883» al intentar conectar por el puerto 1883 (CP-INT-08).*
 
-![IMG-48: MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS desactivado (CP-INT-09).](imagenes/cp-int-09_test3.png)
-*IMG-48. MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS desactivado (CP-INT-09).*
+![IMG-48: MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS desactivado (CP-INT-08).](imagenes/cp-int-08_test3.png)
+*IMG-48. MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS desactivado (CP-INT-08).*
 
-![IMG-49: MQTT Explorer: error «read ECONNRESET» al conectar por el puerto 8883 sin cifrado (CP-INT-09).](imagenes/cp-int-09_test4.png)
-*IMG-49. MQTT Explorer: error «read ECONNRESET» al conectar por el puerto 8883 sin cifrado (CP-INT-09).*
+![IMG-49: MQTT Explorer: error «read ECONNRESET» al conectar por el puerto 8883 sin cifrado (CP-INT-08).](imagenes/cp-int-08_test4.png)
+*IMG-49. MQTT Explorer: error «read ECONNRESET» al conectar por el puerto 8883 sin cifrado (CP-INT-08).*
 
-![IMG-50: MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS activado (CP-INT-09).](imagenes/cp-int-09_test5.png)
-*IMG-50. MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS activado (CP-INT-09).*
+![IMG-50: MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS activado (CP-INT-08).](imagenes/cp-int-08_test5.png)
+*IMG-50. MQTT Explorer: conexión por el puerto 8883 con el cifrado TLS activado (CP-INT-08).*
 
-![IMG-51: MQTT Explorer: conexión establecida, con «Connection health "online"» (CP-INT-09).](imagenes/cp-int-09_test6.png)
-*IMG-51. MQTT Explorer: conexión establecida, con «Connection health "online"» (CP-INT-09).*
+![IMG-51: MQTT Explorer: conexión establecida, con «Connection health "online"» (CP-INT-08).](imagenes/cp-int-08_test6.png)
+*IMG-51. MQTT Explorer: conexión establecida, con «Connection health "online"» (CP-INT-08).*
 
 ---
 
-<a id="cp-int-10"></a>
-### CP-INT-10: Entregas del webhook de GitHub al backend (caso nuevo)
+<a id="cp-int-09"></a>
+### CP-INT-09: Entregas del webhook de GitHub al backend (caso nuevo)
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1873,13 +1851,13 @@ En GitHub, abrir *Settings → Webhooks → Recent Deliveries* del repositorio y
 
 **Evidencia:**
 
-![IMG-02: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/cp-int-10_github-recent-deliveries.jpg)
+![IMG-02: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/cp-int-09_github-recent-deliveries.jpg)
 *IMG-02. GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).*
 
 ---
 
-<a id="cp-int-11"></a>
-### CP-INT-11: Ejecuciones de las reglas de automatización de Jira (caso nuevo)
+<a id="cp-int-10"></a>
+### CP-INT-10: Ejecuciones de las reglas de automatización de Jira (caso nuevo)
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1899,16 +1877,16 @@ En Jira, abrir el registro de auditoría de cada regla de automatización (`avis
 
 **Evidencia:**
 
-![IMG-52: Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.](imagenes/cp-int-11_jira-auditlog-cambio-estado.jpg)
+![IMG-52: Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.](imagenes/cp-int-10_jira-auditlog-cambio-estado.jpg)
 *IMG-52. Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.*
 
-![IMG-53: Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.](imagenes/cp-int-11_jira-auditlog-storypoints.jpg)
+![IMG-53: Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.](imagenes/cp-int-10_jira-auditlog-storypoints.jpg)
 *IMG-53. Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.*
 
 ---
 
-<a id="cp-int-12"></a>
-### CP-INT-12: Ejecuciones anteriores de la regla de Jira en octubre (caso nuevo)
+<a id="cp-int-11"></a>
+### CP-INT-11: Ejecuciones anteriores de la regla de Jira en octubre (caso nuevo)
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
@@ -1937,7 +1915,7 @@ En Jira, abrir el registro de auditoría de `avisarCambioEstado` y revisar las e
 
 **Evidencia:**
 
-![IMG-54: Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.](imagenes/cp-int-12_jira-auditlog-octubre.jpg)
+![IMG-54: Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.](imagenes/cp-int-11_jira-auditlog-octubre.jpg)
 *IMG-54. Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.*
 
 ![IMG-23: Consulta 4: últimos 10 eventos de Jira guardados.](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg)
@@ -1948,7 +1926,7 @@ En Jira, abrir el registro de auditoría de `avisarCambioEstado` y revisar las e
 <a id="consultas-bd"></a>
 ### Consultas a la base de datos de lo que el backend guardó de GitHub y Jira
 
-Cuatro consultas de solo lectura (no muestran claves) que se usan como evidencia de CP-API-16, CP-API-18, CP-INT-07 y CP-INT-10 a CP-INT-12. Ordenan por orden de llegada (`e.id`), así que el evento más reciente sale arriba. La hora que se ve no siempre es la de llegada al backend: en un commit es la hora del commit, en un PR su última actualización, en una revisión la hora de envío, en una tarea creada la hora de creación en Jira y en un cambio de estado la hora en que el aviso llegó al backend.
+Cuatro consultas de solo lectura (no muestran claves) que se usan como evidencia de CP-API-16, CP-API-18, CP-INT-06 y CP-INT-09 a CP-INT-11. Ordenan por orden de llegada (`e.id`), así que el evento más reciente sale arriba. La hora que se ve no siempre es la de llegada al backend: en un commit es la hora del commit, en un PR su última actualización, en una revisión la hora de envío, en una tarea creada la hora de creación en Jira y en un cambio de estado la hora en que el aviso llegó al backend.
 
 **Consulta 1: últimos 10 eventos de GitHub y Jira, mezclados** (con el JSON recortado a 70 caracteres; muestra que de Jira solo se guardan clave, tipo, estados y puntos, y de GitHub hash, acción y líneas, sin mensaje del commit ni título de la tarea). Evidencia: IMG-20.
 
@@ -2886,12 +2864,12 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 ## Observaciones y brechas detectadas
 
 - **Entregas de GitHub y reglas de Jira:** todas las entregas que el backend debe guardar y todas las ejecuciones con éxito de las reglas de Jira tienen su fila en la base de datos, con una diferencia de 1 a 4 s. La única entrega sin fila es `pull_request.edited`, que el backend no guarda a propósito.
-- **Brecha CP-INT-07 (duplicados):** al integrar un PR en `main`, el push trae otra vez los commits de la rama y el backend los guarda dos veces.
+- **Brecha CP-INT-06 (duplicados):** al integrar un PR en `main`, el push trae otra vez los commits de la rama y el backend los guarda dos veces.
 - **Brecha CP-API-23:** la ruta genérica `POST /api/ingesta` guarda título y descripción de una tarea. Las rutas de Jira y GitHub no.
 - **Brechas CP-CAP-03 y CP-COM-01:** el firmware descarta la lectura completa si falla el DHT o si no hay conexión MQTT; no hay búfer local ni se envía el estado de error al backend.
 - **Revisiones de GitHub:** `pr_comment_density` queda en `null` porque el aviso no trae el número de comentarios.
 - **Puntos de Jira:** solo se leen al crear la tarea y al cambiar de estado.
-- **Versiones de firmware:** IMG-01 muestra un mensaje con `lectura_id` y `ruido_raw`, mientras que IMG-45 e IMG-55 (nodo v1.1) muestran `ts`, `seq`, `ruido_leq`, `ruido_max` y estados por variable. Conviene confirmar cuál es el formato vigente antes de ejecutar CP-INT-04 y CP-INT-08.
+- **Versiones de firmware:** IMG-01 muestra un mensaje con `lectura_id` y `ruido_raw`, mientras que IMG-45 e IMG-55 (nodo v1.1) muestran `ts`, `seq`, `ruido_leq`, `ruido_max` y estados por variable. Conviene confirmar cuál es el formato vigente antes de ejecutar CP-INT-03 y CP-INT-07.
 
 ![IMG-01: Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).](imagenes/cp-cap-01_lectura-ambiental-publicada.png)
 *IMG-01. Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).*
@@ -2909,10 +2887,10 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 ### Cambios de numeración respecto a la presentación final
 
 - La presentación numeraba las pruebas por diapositiva (1, 2, 3, 5, 6, 7, 09, 09…) con saltos y repeticiones. En este documento solo se usan los IDs `CP-AMB-NN`.
-- **Casos nuevos** (no estaban en el informe de la Actividad 3): `CP-CAP-04` (lectura atípica), `CP-DSH-05` (eventos de Jira en el frontend), `CP-INT-10` (entregas del webhook de GitHub), `CP-INT-11` (reglas de Jira) y `CP-INT-12` (ejecuciones de octubre). Hay que agregarlos al informe de la Actividad 3 y a su matriz de validación.
+- **Casos nuevos** (no estaban en el informe de la Actividad 3): `CP-CAP-04` (lectura atípica), `CP-DSH-05` (eventos de Jira en el frontend), `CP-INT-09` (entregas del webhook de GitHub), `CP-INT-10` (reglas de Jira) y `CP-INT-11` (ejecuciones de octubre). Hay que agregarlos al informe de la Actividad 3 y a su matriz de validación.
 - La diapositiva «Lectura de sensores sin datos (desconexión)» mostraba la caída de WiFi, por lo que su captura se asoció a `CP-COM-01`; `CP-RUI-08` (SCK/WS desconectado) queda pendiente de captura. Con las capturas del PPT también se marcaron como ejecutadas `CP-CAP-01`, `CP-RUI-01`, `CP-RUI-02`, `CP-RUI-11`, `CP-RUI-13` y `CP-RUI-15`.
 - **Rendimiento:** se agregaron `CP-REN-01` a `CP-REN-14` a partir de las métricas M-01 a M-14 de la Actividad 5 (mismo número) y `CP-REN-15` a `CP-REN-19` para los cinco escenarios de carga.
-- Las diapositivas de GitHub y Jira, que no tenían ID, se asociaron a `CP-INT-10`, `CP-API-16`, `CP-INT-11`, `CP-API-18`, `CP-DSH-05` y `CP-INT-12`.
+- Las diapositivas de GitHub y Jira, que no tenían ID, se asociaron a `CP-INT-09`, `CP-API-16`, `CP-INT-10`, `CP-API-18`, `CP-DSH-05` y `CP-INT-11`.
 - Las diapositivas «Intervalo de envío constante» (dos veces) y «Ruido sostenido» (dos veces) estaban duplicadas; se consolidaron en `CP-RUI-13` y `CP-RUI-05`.
 - Se quitó CP-INT-05 (Equivalencia HTTP y MQTT), y CP-INT-06 a CP-INT-13 pasaron a ser CP-INT-05 a CP-INT-12.
 
@@ -2926,7 +2904,7 @@ Las imágenes están en [`imagenes/`](imagenes/) y se muestran dentro de cada ca
 | IMG | Vista | Archivo | Casos que la usan |
 | --- | --- | --- | --- |
 | IMG-01 | <img src="imagenes/cp-cap-01_lectura-ambiental-publicada.png" width="160" alt="IMG-01"> | `cp-cap-01_lectura-ambiental-publicada.png` | [CP-CAP-01](#cp-cap-01) |
-| IMG-02 | <img src="imagenes/cp-int-10_github-recent-deliveries.jpg" width="160" alt="IMG-02"> | `cp-int-10_github-recent-deliveries.jpg` | [CP-INT-10](#cp-int-10), [CP-CAP-02](#cp-cap-02) |
+| IMG-02 | <img src="imagenes/cp-int-09_github-recent-deliveries.jpg" width="160" alt="IMG-02"> | `cp-int-09_github-recent-deliveries.jpg` | [CP-INT-09](#cp-int-09), [CP-CAP-02](#cp-cap-02) |
 | IMG-03 | <img src="imagenes/cp-cap-02_front-pull-requests-elena-castro.png" width="160" alt="IMG-03"> | `cp-cap-02_front-pull-requests-elena-castro.png` | [CP-CAP-02](#cp-cap-02) |
 | IMG-04 | <img src="imagenes/cp-cap-03_dht-descartado.png" width="160" alt="IMG-04"> | `cp-cap-03_dht-descartado.png` | [CP-CAP-03](#cp-cap-03) |
 | IMG-05 | <img src="imagenes/cp-com-01_wifi-caido-lectura-descartada.png" width="160" alt="IMG-05"> | `cp-com-01_wifi-caido-lectura-descartada.png` | [CP-COM-01](#cp-com-01) |
@@ -2940,14 +2918,14 @@ Las imágenes están en [`imagenes/`](imagenes/) y se muestran dentro de cada ca
 | IMG-13 | <img src="imagenes/cp-api-07_roles.jpg" width="160" alt="IMG-13"> | `cp-api-07_roles.jpg` | [CP-API-07](#cp-api-07) |
 | IMG-14 | <img src="imagenes/cp-api-08_persona-de-otro-equipo.jpg" width="160" alt="IMG-14"> | `cp-api-08_persona-de-otro-equipo.jpg` | [CP-API-08](#cp-api-08) |
 | IMG-15 | <img src="imagenes/cp-api-09-10_ingesta-protegida.jpg" width="160" alt="IMG-15"> | `cp-api-09-10_ingesta-protegida.jpg` | [CP-API-09](#cp-api-09), [CP-API-10](#cp-api-10) |
-| IMG-16 | <img src="imagenes/cp-api-11-12-15-21_lecturas-esp32.jpg" width="160" alt="IMG-16"> | `cp-api-11-12-15-21_lecturas-esp32.jpg` | [CP-API-11](#cp-api-11), [CP-API-12](#cp-api-12), [CP-API-15](#cp-api-15), [CP-API-21](#cp-api-21), [CP-INT-04](#cp-int-04) |
+| IMG-16 | <img src="imagenes/cp-api-11-12-15-21_lecturas-esp32.jpg" width="160" alt="IMG-16"> | `cp-api-11-12-15-21_lecturas-esp32.jpg` | [CP-API-11](#cp-api-11), [CP-API-12](#cp-api-12), [CP-API-15](#cp-api-15), [CP-API-21](#cp-api-21), [CP-INT-03](#cp-int-03) |
 | IMG-17 | <img src="imagenes/cp-api-13_microencuesta-fuera-de-escala.jpg" width="160" alt="IMG-17"> | `cp-api-13_microencuesta-fuera-de-escala.jpg` | [CP-API-13](#cp-api-13) |
 | IMG-18 | <img src="imagenes/cp-api-14_umbrales-imposibles.jpg" width="160" alt="IMG-18"> | `cp-api-14_umbrales-imposibles.jpg` | [CP-API-14](#cp-api-14) |
-| IMG-19 | <img src="imagenes/cp-api-16_bd-consulta3_solo-github.jpg" width="160" alt="IMG-19"> | `cp-api-16_bd-consulta3_solo-github.jpg` | [CP-API-16](#cp-api-16), [CP-INT-07](#cp-int-07) |
+| IMG-19 | <img src="imagenes/cp-api-16_bd-consulta3_solo-github.jpg" width="160" alt="IMG-19"> | `cp-api-16_bd-consulta3_solo-github.jpg` | [CP-API-16](#cp-api-16), [CP-INT-06](#cp-int-06) |
 | IMG-20 | <img src="imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg" width="160" alt="IMG-20"> | `cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg` | [CP-API-16](#cp-api-16) |
 | IMG-21 | <img src="imagenes/cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg" width="160" alt="IMG-21"> | `cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg` | [CP-API-16](#cp-api-16) |
 | IMG-22 | <img src="imagenes/cp-api-17_github-sin-vincular.jpg" width="160" alt="IMG-22"> | `cp-api-17_github-sin-vincular.jpg` | [CP-API-17](#cp-api-17) |
-| IMG-23 | <img src="imagenes/cp-api-18_bd-consulta4_solo-jira.jpg" width="160" alt="IMG-23"> | `cp-api-18_bd-consulta4_solo-jira.jpg` | [CP-API-18](#cp-api-18), [CP-INT-12](#cp-int-12) |
+| IMG-23 | <img src="imagenes/cp-api-18_bd-consulta4_solo-jira.jpg" width="160" alt="IMG-23"> | `cp-api-18_bd-consulta4_solo-jira.jpg` | [CP-API-18](#cp-api-18), [CP-INT-11](#cp-int-11) |
 | IMG-24 | <img src="imagenes/cp-api-19_jornada-y-microencuesta.jpg" width="160" alt="IMG-24"> | `cp-api-19_jornada-y-microencuesta.jpg` | [CP-API-19](#cp-api-19) |
 | IMG-25 | <img src="imagenes/cp-api-19_front-jornada-inicio-fin.png" width="160" alt="IMG-25"> | `cp-api-19_front-jornada-inicio-fin.png` | [CP-API-19](#cp-api-19) |
 | IMG-26 | <img src="imagenes/cp-api-20_persistencia-reinicio.jpg" width="160" alt="IMG-26"> | `cp-api-20_persistencia-reinicio.jpg` | [CP-API-20](#cp-api-20) |
@@ -2963,22 +2941,22 @@ Las imágenes están en [`imagenes/`](imagenes/) y se muestran dentro de cada ca
 | IMG-36 | <img src="imagenes/cp-dsh-05_front-jira-creacion-issue.jpg" width="160" alt="IMG-36"> | `cp-dsh-05_front-jira-creacion-issue.jpg` | [CP-DSH-05](#cp-dsh-05) |
 | IMG-37 | <img src="imagenes/cp-dsh-05_front-jira-actualizacion-1.jpg" width="160" alt="IMG-37"> | `cp-dsh-05_front-jira-actualizacion-1.jpg` | [CP-DSH-05](#cp-dsh-05) |
 | IMG-38 | <img src="imagenes/cp-dsh-05_front-jira-actualizacion-2.jpg" width="160" alt="IMG-38"> | `cp-dsh-05_front-jira-actualizacion-2.jpg` | [CP-DSH-05](#cp-dsh-05) |
-| IMG-39 | <img src="imagenes/cp-int-05_verificacion_broker1.png" width="160" alt="IMG-39"> | `cp-int-05_verificacion_broker1.png` | [CP-INT-05](#cp-int-05) |
-| IMG-40 | <img src="imagenes/cp-int-05_verificacion_broker2.png" width="160" alt="IMG-40"> | `cp-int-05_verificacion_broker2.png` | [CP-INT-05](#cp-int-05) |
-| IMG-41 | <img src="imagenes/cp-int-06-test1.png" width="160" alt="IMG-41"> | `cp-int-06-test1.png` | [CP-INT-06](#cp-int-06) |
-| IMG-42 | <img src="imagenes/cp-int-06-test2.png" width="160" alt="IMG-42"> | `cp-int-06-test2.png` | [CP-INT-06](#cp-int-06) |
-| IMG-43 | <img src="imagenes/cp-int-06-test3.png" width="160" alt="IMG-43"> | `cp-int-06-test3.png` | [CP-INT-06](#cp-int-06) |
-| IMG-44 | <img src="imagenes/cp-int-06-test4.png" width="160" alt="IMG-44"> | `cp-int-06-test4.png` | [CP-INT-06](#cp-int-06) |
+| IMG-39 | <img src="imagenes/cp-int-04_verificacion_broker1.png" width="160" alt="IMG-39"> | `cp-int-04_verificacion_broker1.png` | [CP-INT-04](#cp-int-04) |
+| IMG-40 | <img src="imagenes/cp-int-04_verificacion_broker2.png" width="160" alt="IMG-40"> | `cp-int-04_verificacion_broker2.png` | [CP-INT-04](#cp-int-04) |
+| IMG-41 | <img src="imagenes/cp-int-05-test1.png" width="160" alt="IMG-41"> | `cp-int-05-test1.png` | [CP-INT-05](#cp-int-05) |
+| IMG-42 | <img src="imagenes/cp-int-05-test2.png" width="160" alt="IMG-42"> | `cp-int-05-test2.png` | [CP-INT-05](#cp-int-05) |
+| IMG-43 | <img src="imagenes/cp-int-05-test3.png" width="160" alt="IMG-43"> | `cp-int-05-test3.png` | [CP-INT-05](#cp-int-05) |
+| IMG-44 | <img src="imagenes/cp-int-05-test4.png" width="160" alt="IMG-44"> | `cp-int-05-test4.png` | [CP-INT-05](#cp-int-05) |
 | IMG-45 | <img src="imagenes/cp-rui-13_intervalo-envio-5000ms.png" width="160" alt="IMG-45"> | `cp-rui-13_intervalo-envio-5000ms.png` | [CP-RUI-13](#cp-rui-13) |
-| IMG-46 | <img src="imagenes/cp-int-09_test1.png" width="160" alt="IMG-46"> | `cp-int-09_test1.png` | [CP-INT-09](#cp-int-09) |
-| IMG-47 | <img src="imagenes/cp-int-09_test2.png" width="160" alt="IMG-47"> | `cp-int-09_test2.png` | [CP-INT-09](#cp-int-09) |
-| IMG-48 | <img src="imagenes/cp-int-09_test3.png" width="160" alt="IMG-48"> | `cp-int-09_test3.png` | [CP-INT-09](#cp-int-09) |
-| IMG-49 | <img src="imagenes/cp-int-09_test4.png" width="160" alt="IMG-49"> | `cp-int-09_test4.png` | [CP-INT-09](#cp-int-09) |
-| IMG-50 | <img src="imagenes/cp-int-09_test5.png" width="160" alt="IMG-50"> | `cp-int-09_test5.png` | [CP-INT-09](#cp-int-09) |
-| IMG-51 | <img src="imagenes/cp-int-09_test6.png" width="160" alt="IMG-51"> | `cp-int-09_test6.png` | [CP-INT-09](#cp-int-09) |
-| IMG-52 | <img src="imagenes/cp-int-11_jira-auditlog-cambio-estado.jpg" width="160" alt="IMG-52"> | `cp-int-11_jira-auditlog-cambio-estado.jpg` | [CP-INT-11](#cp-int-11) |
-| IMG-53 | <img src="imagenes/cp-int-11_jira-auditlog-storypoints.jpg" width="160" alt="IMG-53"> | `cp-int-11_jira-auditlog-storypoints.jpg` | [CP-INT-11](#cp-int-11) |
-| IMG-54 | <img src="imagenes/cp-int-12_jira-auditlog-octubre.jpg" width="160" alt="IMG-54"> | `cp-int-12_jira-auditlog-octubre.jpg` | [CP-INT-12](#cp-int-12) |
+| IMG-46 | <img src="imagenes/cp-int-08_test1.png" width="160" alt="IMG-46"> | `cp-int-08_test1.png` | [CP-INT-08](#cp-int-08) |
+| IMG-47 | <img src="imagenes/cp-int-08_test2.png" width="160" alt="IMG-47"> | `cp-int-08_test2.png` | [CP-INT-08](#cp-int-08) |
+| IMG-48 | <img src="imagenes/cp-int-08_test3.png" width="160" alt="IMG-48"> | `cp-int-08_test3.png` | [CP-INT-08](#cp-int-08) |
+| IMG-49 | <img src="imagenes/cp-int-08_test4.png" width="160" alt="IMG-49"> | `cp-int-08_test4.png` | [CP-INT-08](#cp-int-08) |
+| IMG-50 | <img src="imagenes/cp-int-08_test5.png" width="160" alt="IMG-50"> | `cp-int-08_test5.png` | [CP-INT-08](#cp-int-08) |
+| IMG-51 | <img src="imagenes/cp-int-08_test6.png" width="160" alt="IMG-51"> | `cp-int-08_test6.png` | [CP-INT-08](#cp-int-08) |
+| IMG-52 | <img src="imagenes/cp-int-10_jira-auditlog-cambio-estado.jpg" width="160" alt="IMG-52"> | `cp-int-10_jira-auditlog-cambio-estado.jpg` | [CP-INT-10](#cp-int-10) |
+| IMG-53 | <img src="imagenes/cp-int-10_jira-auditlog-storypoints.jpg" width="160" alt="IMG-53"> | `cp-int-10_jira-auditlog-storypoints.jpg` | [CP-INT-10](#cp-int-10) |
+| IMG-54 | <img src="imagenes/cp-int-11_jira-auditlog-octubre.jpg" width="160" alt="IMG-54"> | `cp-int-11_jira-auditlog-octubre.jpg` | [CP-INT-11](#cp-int-11) |
 | IMG-55 | <img src="imagenes/cp-rui-05_ruido-sostenido.png" width="160" alt="IMG-55"> | `cp-rui-05_ruido-sostenido.png` | [CP-RUI-05](#cp-rui-05) |
 | IMG-56 | <img src="imagenes/cp-dsh-02_fatiga-antes.png" width="160" alt="IMG-56"> | `cp-dsh-02_fatiga-antes.png` | [CP-DSH-02](#cp-dsh-02) |
 | IMG-57 | <img src="imagenes/cp-dsh-02_fatiga-despues.png" width="160" alt="IMG-57"> | `cp-dsh-02_fatiga-despues.png` | [CP-DSH-02](#cp-dsh-02) |
