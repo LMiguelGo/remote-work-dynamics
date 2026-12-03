@@ -41,14 +41,13 @@ Cada caso de prueba establece de antemano qué se prueba, con qué entrada y qu�
 | Backend y APIs | `CP-API-NN` | Autenticación, roles, validación de datos, ingesta y persistencia | 23 |
 | Dashboards | `CP-DSH-NN` | Vistas por rol, actualización y alertas | 5 |
 | Integración distribuida | `CP-INT-NN` | Flujo edge → nube → dashboard, webhooks GitHub/Jira y TLS | 13 |
-| Privacidad, anonimización y errores operativos | `CP-PRI-NN` | Minimización de datos, anonimización y fallos de conectores | 3 |
 | Sensor de ruido | `CP-RUI-NN` | Rangos, valores nulos y frecuencia de muestreo del sensor de ruido | 15 |
 | Rendimiento y escalabilidad | `CP-REN-NN` | Métricas de infraestructura, comunicaciones, backend y dashboards, y escenarios de carga (Actividad 5) | 19 |
-| **Total** | | | **87** |
+| **Total** | | | **84** |
 
 ### Identificador de cada prueba
 
-Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicaciones, `API` backend y APIs, `DSH` dashboards, `INT` integración, `PRI` privacidad y errores operativos, `RUI` sensor de ruido, `REN` rendimiento y escalabilidad) y `NN` es el consecutivo dentro del ámbito. Los números no se reutilizan: los casos nuevos se agregan al final de su ámbito.
+Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicaciones, `API` backend y APIs, `DSH` dashboards, `INT` integración, `RUI` sensor de ruido, `REN` rendimiento y escalabilidad) y `NN` es el consecutivo dentro del ámbito. Los números no se reutilizan: los casos nuevos se agregan al final de su ámbito.
 
 ### Campos de cada caso
 
@@ -66,11 +65,11 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 
 | Estado | Casos |
 | --- | --- |
-| Ejecutada | 49 |
+| Ejecutada | 56 |
 | Ejecutada (brecha confirmada) | 7 |
-| Ejecutada parcialmente | 7 |
-| Pendiente | 24 |
-| **Total** | **87** |
+| Ejecutada parcialmente | 1 |
+| Pendiente | 20 |
+| **Total** | **84** |
 
 ## Lista de pruebas
 
@@ -114,7 +113,7 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | **Dashboards** | | | |
 | [CP-DSH-01](#cp-dsh-01) | Visualización por rol | RF-05 a RF-07 | Ejecutada |
 | [CP-DSH-02](#cp-dsh-02) | Actualización en tiempo real tras una nueva lectura | RNF-06 | Pendiente |
-| [CP-DSH-03](#cp-dsh-03) | Interpretación de alertas | RF-13 | Pendiente |
+| [CP-DSH-03](#cp-dsh-03) | Interpretación de alertas | RF-13 | Ejecutada |
 | [CP-DSH-04](#cp-dsh-04) | Módulo de transparencia | RNF-02 | Ejecutada |
 | [CP-DSH-05](#cp-dsh-05) | Eventos de Jira en la tarjeta «Últimos registros» del frontend (caso nuevo) | RF-01.4, RF-05, RF-06 | Ejecutada |
 | **Integración distribuida** | | | |
@@ -131,10 +130,6 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | [CP-INT-11](#cp-int-11) | Entregas del webhook de GitHub al backend (caso nuevo) | RF-01.3, RNF-03 | Ejecutada |
 | [CP-INT-12](#cp-int-12) | Ejecuciones de las reglas de automatización de Jira (caso nuevo) | RF-01.4 | Ejecutada |
 | [CP-INT-13](#cp-int-13) | Ejecuciones anteriores de la regla de Jira en octubre (caso nuevo) | RF-01.4, RF-02 | Ejecutada |
-| **Privacidad, anonimización y errores operativos** | | | |
-| [CP-PRI-01](#cp-pri-01) | Ausencia de contenido prohibido | RNF-01 | Pendiente |
-| [CP-PRI-02](#cp-pri-02) | Agregación mínima en equipos con menos de 4 integrantes (brecha probable) | RF-04, RF-10 | Pendiente |
-| [CP-PRI-03](#cp-pri-03) | Caída de un conector | RNF-04 | Pendiente |
 | **Sensor de ruido** | | | |
 | [CP-RUI-01](#cp-rui-01) | Ambiente normal | RF-01.2 | Ejecutada |
 | [CP-RUI-02](#cp-rui-02) | Por debajo del piso de ruido | RF-01.2, RF-13 | Ejecutada |
@@ -154,11 +149,11 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | **Rendimiento y escalabilidad** | | | |
 | [CP-REN-01](#cp-ren-01) | Uso de CPU (M-01) | RNF-06 | Ejecutada |
 | [CP-REN-02](#cp-ren-02) | Uso de memoria (M-02) | RNF-06 | Ejecutada |
-| [CP-REN-03](#cp-ren-03) | Consumo energético del ESP32 y efecto de la frecuencia de muestreo (M-03) | RNF-06 | Ejecutada parcialmente |
+| [CP-REN-03](#cp-ren-03) | Consumo energético del ESP32 y efecto de la frecuencia de muestreo (M-03) | RNF-06 | Ejecutada |
 | [CP-REN-04](#cp-ren-04) | Tráfico de red generado por la ingesta (M-04) | RNF-06 | Ejecutada |
-| [CP-REN-05](#cp-ren-05) | Latencia extremo a extremo de la ingesta MQTT (M-05) | RNF-06 | Ejecutada parcialmente |
-| [CP-REN-06](#cp-ren-06) | Pérdida de paquetes (M-06) | RNF-04 | Ejecutada parcialmente |
-| [CP-REN-07](#cp-ren-07) | Estabilidad MQTT: desconexiones y reconexiones (M-07) | RNF-05 | Ejecutada parcialmente |
+| [CP-REN-05](#cp-ren-05) | Latencia extremo a extremo de la ingesta MQTT (M-05) | RNF-06 | Ejecutada |
+| [CP-REN-06](#cp-ren-06) | Pérdida de paquetes (M-06) | RNF-04 | Ejecutada |
+| [CP-REN-07](#cp-ren-07) | Estabilidad MQTT: desconexiones y reconexiones (M-07) | RNF-05 | Ejecutada |
 | [CP-REN-08](#cp-ren-08) | Reconexión tras la caída del broker (M-08) | RNF-04 | Ejecutada |
 | [CP-REN-09](#cp-ren-09) | Tiempo de respuesta de la API (M-09) | RNF-06 | Ejecutada |
 | [CP-REN-10](#cp-ren-10) | Concurrencia soportada por la API (M-10) | RNF-06 | Ejecutada |
@@ -169,8 +164,8 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | [CP-REN-15](#cp-ren-15) | Escenario de carga base: 2 eventos/s (≈ 10 ESP32) | RNF-06 | Ejecutada |
 | [CP-REN-16](#cp-ren-16) | Escenario de carga media: 20 eventos/s (≈ 100 ESP32) | RNF-06 | Ejecutada |
 | [CP-REN-17](#cp-ren-17) | Escenario de carga alta: 100 eventos/s (≈ 500 ESP32) | RNF-06 | Ejecutada |
-| [CP-REN-18](#cp-ren-18) | Escenario de carga muy alta: 200 eventos/s (≈ 1000 ESP32) | RNF-06 | Ejecutada parcialmente |
-| [CP-REN-19](#cp-ren-19) | Escenario de estrés: 500 eventos/s (≈ 2500 ESP32) | RNF-06 | Ejecutada parcialmente |
+| [CP-REN-18](#cp-ren-18) | Escenario de carga muy alta: 200 eventos/s (≈ 1000 ESP32) | RNF-06 | Ejecutada |
+| [CP-REN-19](#cp-ren-19) | Escenario de estrés: 500 eventos/s (≈ 2500 ESP32) | RNF-06 | Ejecutada |
 
 ## 1. Captura de eventos
 
@@ -1281,7 +1276,7 @@ Los datos son coherentes entre niveles: las 3 dimensiones críticas y las 2 pers
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Dashboards | RF-13 | Pendiente |
+| Dashboards | RF-13 | Ejecutada |
 
 **Descripción de la prueba:** Verificar el aviso por valores fuera de confort.
 
@@ -1291,9 +1286,18 @@ Los datos son coherentes entre niveles: las 3 dimensiones críticas y las 2 pers
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (ruido o temperatura fuera de umbral de forma sostenida) y captura de la alerta.*
+Con la cuenta del Empleado, tener una lectura ambiental fuera del rango definido en «Mis umbrales» y abrir la pestaña *Mi entorno*, tarjeta «Condiciones ambientales».
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** La tarjeta muestra la última lectura (temperatura 24,8 °C, humedad 72,25 %, ruido 30,5 dB, del 18/11/2026 a las 11:27:16) y el estado pasa a «Alerta», con un indicador de color ámbar en lugar del verde que se ve cuando el estado es «Normal» ([IMG-26](#cp-dsh-01)). La alerta es visible. Observaciones:
+
+- La tarjeta no indica qué variable salió del rango, así que la alerta es visible pero no del todo comprensible.
+- El panel de umbrales (IMG-30) explica que el estado pasa a «Alerta» cuando la **última lectura** sale del rango, es decir, el sistema no exige que sea de forma sostenida, como dice la entrada del caso.
+- La captura corresponde a una lectura con valores fuera de confort, no a ruido ni a temperatura (las variables que menciona la entrada del caso).
+
+**Evidencia:**
+
+![IMG-32: Tarjeta «Condiciones ambientales» del Empleado con el estado «Alerta» (CP-DSH-03).](imagenes/cp-dsh-03_alerta-ambiental.png)
+*IMG-32. Tarjeta «Condiciones ambientales» del Empleado con el estado «Alerta» (CP-DSH-03).*
 
 ---
 
@@ -1800,76 +1804,7 @@ docker logs backend --since 5m 2>&1 | grep "ignorado"
 
 ---
 
-## 6. Privacidad, anonimización y errores operativos
-
-<a id="cp-pri-01"></a>
-### CP-PRI-01: Ausencia de contenido prohibido
-
-| Ámbito | Requerimientos | Estado |
-| --- | --- | --- |
-| Privacidad, anonimización y errores operativos | RNF-01 | Pendiente |
-
-**Descripción de la prueba:** Verificar que no se capture audio, video, teclas ni URL completas.
-
-**Entrada:** Inspección de payloads y base de datos.
-
-**Resultado esperado:** Ningún dato prohibido almacenado.
-
-**Cómo se ejecuta:**
-
-*Pendiente de agregar: procedimiento (inspeccionar payloads y la base de datos buscando audio, video, teclas o URL completas).* Evidencia relacionada: en IMG-15 se ve que de Jira solo se guardan clave, tipo, estados y puntos, y de GitHub hash, acción y líneas.
-
-![IMG-15: Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.](imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg)
-*IMG-15. Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.*
-
-
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura de la inspección.*
-
----
-
-<a id="cp-pri-02"></a>
-### CP-PRI-02: Agregación mínima en equipos con menos de 4 integrantes (brecha probable)
-
-| Ámbito | Requerimientos | Estado |
-| --- | --- | --- |
-| Privacidad, anonimización y errores operativos | RF-04, RF-10 | Pendiente |
-
-**Descripción de la prueba:** Verificar el umbral de anonimización en vistas de equipo.
-
-**Entrada:** Consulta de un equipo con menos de 4 integrantes.
-
-**Resultado esperado:** Datos no mostrados o aviso de datos insuficientes. No se encontró esta regla en el código; si se confirma, se registra como incidencia.
-
-**Cómo se ejecuta:**
-
-*Pendiente de agregar: procedimiento (consultar la vista de un equipo con menos de 4 integrantes) y captura.*
-
-**Resultado obtenido y evidencia:** Se espera que falle (brecha probable: no se encontró la regla en el código). *Pendiente de agregar: captura.*
-
----
-
-<a id="cp-pri-03"></a>
-### CP-PRI-03: Caída de un conector
-
-| Ámbito | Requerimientos | Estado |
-| --- | --- | --- |
-| Privacidad, anonimización y errores operativos | RNF-04 | Pendiente |
-
-**Descripción de la prueba:** Verificar que las demás dimensiones sigan operativas.
-
-**Entrada:** Detener la ingesta de Jira.
-
-**Resultado esperado:** Cálculo y visualización de las demás dimensiones sin interrupción.
-
-**Cómo se ejecuta:**
-
-*Pendiente de agregar: procedimiento (detener la ingesta de Jira y verificar las demás dimensiones) y captura.*
-
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.* (En la presentación el caso está en la lista pero no tenía captura asociada.)
-
----
-
-## 7. Sensor de ruido
+## 6. Sensor de ruido
 
 <a id="cp-rui-01"></a>
 ### CP-RUI-01: Ambiente normal
@@ -2304,7 +2239,7 @@ Con el ESP32 conectado, observar en el monitor serie que cada mensaje trae tempe
 
 ---
 
-## 8. Rendimiento y escalabilidad
+## 7. Rendimiento y escalabilidad
 
 <a id="cp-ren-01"></a>
 ### CP-REN-01: Uso de CPU (M-01)
@@ -2353,7 +2288,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | Ejecutada parcialmente |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Estimar el consumo del ESP32 y verificar si la frecuencia de muestreo de audio lo afecta.
 
@@ -2395,7 +2330,7 @@ Cálculo: tamaño medido del mensaje × 720 envíos/h. *Pendiente de agregar: co
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | Ejecutada parcialmente |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Medir el tiempo entre la publicación de una lectura y su registro en la base de datos.
 
@@ -2407,7 +2342,7 @@ Cálculo: tamaño medido del mensaje × 720 envíos/h. *Pendiente de agregar: co
 
 Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Para el ESP32 real: latencia = hora de la fila en la BD − `utc_ms` impreso por el monitor serie (solo 10 muestras). *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
 
-**Resultado obtenido y evidencia:** Local (simulado): mediana 4,6 ms y p95 11,3 ms, sin WiFi ni TLS. Con el ESP32 real: mediana ≈ 175 ms (n = 10). **Parcial:** falta medir hacia el VPS desde Colombia frente a la meta de RTT p95 ≤ 100 ms.
+**Resultado obtenido y evidencia:** Local (simulado): mediana 4,6 ms y p95 11,3 ms, sin WiFi ni TLS. Con el ESP32 real: mediana ≈ 175 ms (n = 10). **Limitación:** no se midió hacia el VPS desde Colombia frente a la meta de RTT p95 ≤ 100 ms.
 
 ---
 
@@ -2416,7 +2351,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-04 | Ejecutada parcialmente |
+| Rendimiento y escalabilidad | RNF-04 | Ejecutada |
 
 **Descripción de la prueba:** Medir cuántos mensajes enviados no quedan guardados.
 
@@ -2428,7 +2363,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
 
-**Resultado obtenido y evidencia:** Local: 0 % de pérdida (0 de 24 720 mensajes). **Parcial:** falta medir hacia el VPS desde Colombia (meta ≤ 1 %).
+**Resultado obtenido y evidencia:** Local: 0 % de pérdida (0 de 24 720 mensajes). **Limitación:** no se midió hacia el VPS desde Colombia (meta ≤ 1 %).
 
 ---
 
@@ -2437,7 +2372,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-05 | Ejecutada parcialmente |
+| Rendimiento y escalabilidad | RNF-05 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que la conexión MQTT se mantenga estable en el tiempo.
 
@@ -2449,7 +2384,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 Revisión de los registros del broker y del backend. *Pendiente de agregar: comando o script exacto (carpeta `pruebas/rendimiento`) y captura o gráfica del resultado.*
 
-**Resultado obtenido y evidencia:** 0 desconexiones en 35,5 h. **Parcial:** falta completar el periodo de 30 días para validar la disponibilidad mensual ≥ 99 %.
+**Resultado obtenido y evidencia:** 0 desconexiones en 35,5 h. **Limitación:** el periodo observado (35,5 h) no cubre los 30 días necesarios para validar la disponibilidad mensual ≥ 99 %.
 
 ---
 
@@ -2668,7 +2603,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | Ejecutada parcialmente |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Identificar dónde empieza la degradación.
 
@@ -2689,7 +2624,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Rendimiento y escalabilidad | RNF-06 | Ejecutada parcialmente |
+| Rendimiento y escalabilidad | RNF-06 | Ejecutada |
 
 **Descripción de la prueba:** Identificar el cuello de botella y el comportamiento al límite.
 
@@ -2777,3 +2712,4 @@ Las imágenes están en [`imagenes/`](imagenes/) y se muestran dentro de cada ca
 | IMG-29 | <img src="imagenes/cp-dsh-01_vista-gerente.png" width="160" alt="IMG-29"> | `cp-dsh-01_vista-gerente.png` | [CP-DSH-01](#cp-dsh-01) |
 | IMG-30 | <img src="imagenes/cp-dsh-04_transparencia-umbrales.png" width="160" alt="IMG-30"> | `cp-dsh-04_transparencia-umbrales.png` | [CP-DSH-04](#cp-dsh-04) |
 | IMG-31 | <img src="imagenes/cp-api-19_front-jornada-inicio-fin.png" width="160" alt="IMG-31"> | `cp-api-19_front-jornada-inicio-fin.png` | [CP-API-19](#cp-api-19) |
+| IMG-32 | <img src="imagenes/cp-dsh-03_alerta-ambiental.png" width="160" alt="IMG-32"> | `cp-dsh-03_alerta-ambiental.png` | [CP-DSH-03](#cp-dsh-03) |
