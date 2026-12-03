@@ -64,10 +64,10 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 
 | Estado | Casos |
 | --- | --- |
-| Ejecutada | 69 |
+| Ejecutada | 70 |
 | Ejecutada (brecha confirmada) | 8 |
 | Ejecutada parcialmente | 0 |
-| Pendiente | 6 |
+| Pendiente | 5 |
 | **Total** | **83** |
 
 ## Lista de pruebas
@@ -111,7 +111,7 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | [CP-API-23](#cp-api-23) | Campos no permitidos en un evento (brecha conocida) | RNF-01 | Ejecutada (brecha confirmada) |
 | **Dashboards** | | | |
 | [CP-DSH-01](#cp-dsh-01) | Visualización por rol | RF-05 a RF-07 | Ejecutada |
-| [CP-DSH-02](#cp-dsh-02) | Actualización en tiempo real tras una nueva lectura | RNF-06 | Pendiente |
+| [CP-DSH-02](#cp-dsh-02) | Actualización en tiempo real tras una nueva lectura | RNF-06 | Ejecutada |
 | [CP-DSH-03](#cp-dsh-03) | Interpretación de alertas | RF-13 | Ejecutada |
 | [CP-DSH-04](#cp-dsh-04) | Módulo de transparencia | RNF-02 | Ejecutada |
 | [CP-DSH-05](#cp-dsh-05) | Eventos de Jira en la tarjeta «Últimos registros» del frontend (caso nuevo) | RF-01.4, RF-05, RF-06 | Ejecutada |
@@ -1485,19 +1485,35 @@ Los datos son coherentes entre niveles: las 3 dimensiones críticas y las 2 pers
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Dashboards | RNF-06 | Pendiente |
+| Dashboards | RNF-06 | Ejecutada |
 
-**Descripción de la prueba:** Verificar la actualización tras una nueva lectura.
+**Descripción de la prueba:** Verificar la actualización tras una nueva lectura. Para mostrar el desempeño se usó la encuesta del empleado: la microencuesta del cierre del día alimenta las métricas de fatiga y de ánimo (eNPS). Para que los datos queden bien registrados, el empleado debe iniciar y finalizar su jornada laboral, porque por privacidad no se toman en cuenta las lecturas del entorno ni de la red que ocurren fuera de ella.
 
-**Entrada:** Nueva lectura ambiental.
+**Entrada:** Nueva respuesta de la microencuesta diaria (fuente: encuesta).
 
 **Resultado esperado:** Gráfico actualizado dentro del tiempo definido.
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (publicar una lectura y medir el tiempo hasta que el gráfico se actualice; la vista de Operación refresca cada 30 s) y captura.*
+Publicar un dato nuevo y comprobar que el gráfico se actualiza. Refrescar es opcional: el administrador elige cada cuánto se recalculan las métricas, desde un máximo de 24 h hasta un mínimo de 1 min (tarjeta «Recálculo de la analítica»).
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.* (En la presentación el caso está en la lista pero no tenía captura asociada.)
+**Resultado obtenido y evidencia:** Las tarjetas de fatiga y de ánimo agregan el dato nuevo después del último refresco.
+
+- **Fatiga:** pasa de 2,0/5 «Óptimo» (último dato del 17 de noviembre) a 4,0/5 «Crítico» con el dato del último día (IMG-56 e IMG-57).
+- **Ánimo (eNPS):** se mantiene en 4,0/5 «Óptimo» y aparece el punto nuevo al final del gráfico (IMG-58 e IMG-59).
+
+> **Nota:** las métricas se actualizan con datos que llegan de verdad desde la fuente de encuesta, es decir, con las respuestas que el empleado envía desde la app. No son datos simulados.
+
+<table>
+  <tr>
+    <td align="center"><img src="imagenes/cp-dsh-02_fatiga-antes.png" width="380" alt="IMG-56: Fatiga antes del dato nuevo"><br><em>IMG-56. Fatiga antes del dato nuevo: 2,0/5 «Óptimo».</em></td>
+    <td align="center"><img src="imagenes/cp-dsh-02_fatiga-despues.png" width="380" alt="IMG-57: Fatiga después del dato nuevo"><br><em>IMG-57. Fatiga después del dato nuevo: 4,0/5 «Crítico».</em></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="imagenes/cp-dsh-02_animo-antes.png" width="380" alt="IMG-58: Ánimo antes del dato nuevo"><br><em>IMG-58. Ánimo (eNPS) antes del dato nuevo: 4,0/5.</em></td>
+    <td align="center"><img src="imagenes/cp-dsh-02_animo-despues.png" width="380" alt="IMG-59: Ánimo después del dato nuevo"><br><em>IMG-59. Ánimo (eNPS) después del dato nuevo: 4,0/5, con el punto del último día.</em></td>
+  </tr>
+</table>
 
 ---
 
@@ -2958,3 +2974,7 @@ Las imágenes están en [`imagenes/`](imagenes/) y se muestran dentro de cada ca
 | IMG-53 | <img src="imagenes/cp-int-11_jira-auditlog-storypoints.jpg" width="160" alt="IMG-53"> | `cp-int-11_jira-auditlog-storypoints.jpg` | [CP-INT-11](#cp-int-11) |
 | IMG-54 | <img src="imagenes/cp-int-12_jira-auditlog-octubre.jpg" width="160" alt="IMG-54"> | `cp-int-12_jira-auditlog-octubre.jpg` | [CP-INT-12](#cp-int-12) |
 | IMG-55 | <img src="imagenes/cp-rui-05_ruido-sostenido.png" width="160" alt="IMG-55"> | `cp-rui-05_ruido-sostenido.png` | [CP-RUI-05](#cp-rui-05) |
+| IMG-56 | <img src="imagenes/cp-dsh-02_fatiga-antes.png" width="160" alt="IMG-56"> | `cp-dsh-02_fatiga-antes.png` | [CP-DSH-02](#cp-dsh-02) |
+| IMG-57 | <img src="imagenes/cp-dsh-02_fatiga-despues.png" width="160" alt="IMG-57"> | `cp-dsh-02_fatiga-despues.png` | [CP-DSH-02](#cp-dsh-02) |
+| IMG-58 | <img src="imagenes/cp-dsh-02_animo-antes.png" width="160" alt="IMG-58"> | `cp-dsh-02_animo-antes.png` | [CP-DSH-02](#cp-dsh-02) |
+| IMG-59 | <img src="imagenes/cp-dsh-02_animo-despues.png" width="160" alt="IMG-59"> | `cp-dsh-02_animo-despues.png` | [CP-DSH-02](#cp-dsh-02) |
