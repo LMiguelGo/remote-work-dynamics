@@ -65,9 +65,9 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | Estado | Casos |
 | --- | --- |
 | Ejecutada | 70 |
-| Ejecutada (brecha confirmada) | 8 |
+| Ejecutada (brecha confirmada) | 9 |
 | Ejecutada parcialmente | 0 |
-| Pendiente | 4 |
+| Pendiente | 3 |
 | No aplica | 1 |
 | **Total** | **83** |
 
@@ -120,7 +120,7 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | [CP-INT-01](#cp-int-01) | Flujo edge → nube → dashboard | RF-01 a RF-03 | Pendiente |
 | [CP-INT-02](#cp-int-02) | Interoperabilidad con APIs externas | RF-01.3, RF-01.4 | No aplica |
 | [CP-INT-03](#cp-int-03) | Alineación temporal de fuentes | RF-02, RF-14 | Pendiente |
-| [CP-INT-04](#cp-int-04) | Contrato del ruido edge → nube (brecha conocida) | RF-01.2, RF-02 | Pendiente |
+| [CP-INT-04](#cp-int-04) | Contrato del ruido edge → nube (brecha conocida) | RF-01.2, RF-02 | Ejecutada (brecha confirmada) |
 | [CP-INT-05](#cp-int-05) | Autenticación y permisos del broker por tópico | RNF-03 | Ejecutada |
 | [CP-INT-06](#cp-int-06) | Caída del broker y reconexión del backend | RNF-04 | Ejecutada |
 | [CP-INT-07](#cp-int-07) | Mensaje repetido (brecha conocida) | RF-01.8, RNF-04 | Ejecutada (brecha confirmada) |
@@ -1687,7 +1687,7 @@ No se ejecuta, porque el sistema no hace solicitudes a esas API.
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-01.2, RF-02 | Pendiente |
+| Integración distribuida | RF-01.2, RF-02 | Ejecutada (brecha confirmada) |
 
 **Descripción de la prueba:** Verificar que el ruido llegue a la base con el mismo valor que mide el firmware.
 
@@ -1697,9 +1697,14 @@ No se ejecuta, porque el sistema no hace solicitudes a esas API.
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comando (mensaje con `ruido_raw` = 85,0, temperatura 25 y humedad 50) y consulta SQL del `noise_level` guardado.*
+Se ejecuta con la lectura válida de [CP-API-15](#cp-api-15) (ver el comando en [CP-API-11](#cp-api-11)). La lectura se envía por HTTP a `/api/ingesta/esp32`. Las lecturas que llegan por MQTT pasan por la misma función, `lecturaAEvento` de `server/backend/src/services/ingest.service.js`, así que el valor que se guarda es el mismo por las dos rutas.
 
-**Resultado obtenido y evidencia:** Se espera que falle (se guardaría 31,2 dB en lugar de 85 dB). *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** **FALLA esperada (brecha confirmada).** Se envió `ruido_raw` = 85,0 con temperatura 25 y humedad 50, y el backend guardó el evento 9093 con `noise_level` = 31,2 en lugar de 85. El backend convierte el ruido como si fuera el valor crudo del potenciómetro, de 0 a 4095, a una escala de 30 a 90 dB (30 + 85 / 4095 × 60 = 31,2), y no como un valor que ya está en decibeles. Queda pendiente de corregir.
+
+**Evidencia:**
+
+![IMG-16: Lecturas del ESP32 por HTTP, con la FALLA esperada en CP-API-11 (CP-API-11, CP-API-12, CP-API-15, CP-API-21).](imagenes/cp-api-11-12-15-21_lecturas-esp32.jpg)
+*IMG-16. Lecturas del ESP32 por HTTP, con la FALLA esperada en CP-API-11 (CP-API-11, CP-API-12, CP-API-15, CP-API-21).*
 
 ---
 
@@ -2935,7 +2940,7 @@ Las imágenes están en [`imagenes/`](imagenes/) y se muestran dentro de cada ca
 | IMG-13 | <img src="imagenes/cp-api-07_roles.jpg" width="160" alt="IMG-13"> | `cp-api-07_roles.jpg` | [CP-API-07](#cp-api-07) |
 | IMG-14 | <img src="imagenes/cp-api-08_persona-de-otro-equipo.jpg" width="160" alt="IMG-14"> | `cp-api-08_persona-de-otro-equipo.jpg` | [CP-API-08](#cp-api-08) |
 | IMG-15 | <img src="imagenes/cp-api-09-10_ingesta-protegida.jpg" width="160" alt="IMG-15"> | `cp-api-09-10_ingesta-protegida.jpg` | [CP-API-09](#cp-api-09), [CP-API-10](#cp-api-10) |
-| IMG-16 | <img src="imagenes/cp-api-11-12-15-21_lecturas-esp32.jpg" width="160" alt="IMG-16"> | `cp-api-11-12-15-21_lecturas-esp32.jpg` | [CP-API-11](#cp-api-11), [CP-API-12](#cp-api-12), [CP-API-15](#cp-api-15), [CP-API-21](#cp-api-21) |
+| IMG-16 | <img src="imagenes/cp-api-11-12-15-21_lecturas-esp32.jpg" width="160" alt="IMG-16"> | `cp-api-11-12-15-21_lecturas-esp32.jpg` | [CP-API-11](#cp-api-11), [CP-API-12](#cp-api-12), [CP-API-15](#cp-api-15), [CP-API-21](#cp-api-21), [CP-INT-04](#cp-int-04) |
 | IMG-17 | <img src="imagenes/cp-api-13_microencuesta-fuera-de-escala.jpg" width="160" alt="IMG-17"> | `cp-api-13_microencuesta-fuera-de-escala.jpg` | [CP-API-13](#cp-api-13) |
 | IMG-18 | <img src="imagenes/cp-api-14_umbrales-imposibles.jpg" width="160" alt="IMG-18"> | `cp-api-14_umbrales-imposibles.jpg` | [CP-API-14](#cp-api-14) |
 | IMG-19 | <img src="imagenes/cp-api-16_bd-consulta3_solo-github.jpg" width="160" alt="IMG-19"> | `cp-api-16_bd-consulta3_solo-github.jpg` | [CP-API-16](#cp-api-16), [CP-INT-07](#cp-int-07) |
