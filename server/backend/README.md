@@ -93,8 +93,8 @@ El backend es el único componente que procesa los datos que llegan desde fuera 
 
 ### Contratos con los demás módulos
 
-- [`docs/data_guide.md`](../../docs/data_guide.md) define el tipo y los campos de cada evento que guarda el backend.
-- [`docs/interoperabilidad.md`](../../docs/interoperabilidad.md) indica qué módulo escribe y qué módulo lee cada tabla, y qué se debe revisar cuando una de ellas cambia.
+- [`docs/guia-despliegue/data_guide.md`](../../docs/guia-despliegue/data_guide.md) define el tipo y los campos de cada evento que guarda el backend.
+- [`docs/guia-despliegue/interoperabilidad.md`](../../docs/guia-despliegue/interoperabilidad.md) indica qué módulo escribe y qué módulo lee cada tabla, y qué se debe revisar cuando una de ellas cambia.
 - [`server/analytics/docs/contrato_backend.md`](../analytics/docs/contrato_backend.md) define las rutas que el backend consulta en la analítica y el formato de sus respuestas.
 - [`integrations/jira/README.md`](../../integrations/jira/README.md) contiene la configuración de las dos reglas de Jira Automation, con su URL, sus encabezados y su cuerpo.
 
@@ -250,7 +250,7 @@ Los valores reales solo se guardan en `server/.env`, que está incluido en `.git
 
 ## Ejecución
 
-La [guía de despliegue](../../docs/deploy-guide.md) explica cómo se configuran Nginx Proxy Manager y el modo de producción. Esta sección contiene los comandos propios del backend.
+La [guía de despliegue](../../docs/guia-despliegue/deploy-guide.md) explica cómo se configuran Nginx Proxy Manager y el modo de producción. Esta sección contiene los comandos propios del backend.
 
 Desde la carpeta `server`, con el archivo `server/.env` ya creado a partir de `server/.env.example`, se construyen las imágenes y se inician todos los contenedores:
 
@@ -409,7 +409,7 @@ npm install
 npm test
 ```
 
-Las pruebas están en 20 archivos y usan `node:test`, el ejecutor de pruebas incluido en Node.js. Las pruebas de la API sobre el servidor desplegado, con sus comandos y sus capturas, están en [`pruebas/PRUEBAS.md`](../../pruebas/PRUEBAS.md), en la sección Backend y APIs.
+Las pruebas están en 20 archivos y usan `node:test`, el ejecutor de pruebas incluido en Node.js. Las pruebas de la API sobre el servidor desplegado, con sus comandos y sus capturas, están en [`docs/pruebas/PRUEBAS.md`](../../docs/pruebas/PRUEBAS.md), en la sección Backend y APIs.
 
 ---
 
