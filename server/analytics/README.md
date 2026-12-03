@@ -2,7 +2,7 @@
 
 Calcula, para cada persona monitoreada, las 28 métricas del marco SPACE a partir de los eventos que guarda el sistema, les asigna un puntaje de 0 a 10 y un nivel de criticidad (óptimo, precaución, crítico), las agrupa en las 5 dimensiones (S, P, A, C, E), guarda los resultados en la base de datos y calcula correlaciones que sirve por HTTP al backend.
 
-Este documento describe cómo se comporta el contenedor. El acuerdo entre la base de datos, la analítica, el backend y el frontend (quién escribe y quién lee cada cosa, convenciones comunes y qué revisar cuando algo cambia) está en [`docs/interoperabilidad.md`](../../docs/interoperabilidad.md). El contrato HTTP con el backend está en [`docs/contrato_backend.md`](docs/contrato_backend.md).
+Este documento describe cómo se comporta el contenedor. El acuerdo entre la base de datos, la analítica, el backend y el frontend (quién escribe y quién lee cada cosa, convenciones comunes y qué revisar cuando algo cambia) está en [`docs/guia-despliegue/interoperabilidad.md`](../../docs/guia-despliegue/interoperabilidad.md). El contrato HTTP con el backend está en [`docs/contrato_backend.md`](docs/contrato_backend.md).
 
 ## Resumen
 
@@ -82,7 +82,7 @@ Enums: `criticality` = `optimo`, `precaucion`, `critico`; `space_dimension` = `S
 
 ### Qué eventos y campos interpreta
 
-Los eventos que entran los define [`docs/data_guide.md`](../../docs/data_guide.md). Analítica solo usa estos; cualquier otro campo del `payload` se ignora (por ejemplo `concentration_perception`, `pr_comment_density`, `lines_added`, `files_changed` y `reliability_rating` no alimentan ninguna métrica):
+Los eventos que entran los define [`docs/guia-despliegue/data_guide.md`](../../docs/guia-despliegue/data_guide.md). Analítica solo usa estos; cualquier otro campo del `payload` se ignora (por ejemplo `concentration_perception`, `pr_comment_density`, `lines_added`, `files_changed` y `reliability_rating` no alimentan ninguna métrica):
 
 | Fuente (`source_type`) | `event_type` | Campos del `payload` que usa |
 |---|---|---|

@@ -33,7 +33,7 @@ Las horas de los resultados están en UTC (la prueba fue la noche del 9 de novie
 1. Crear una fuente temporal para el dispositivo simulado y anotar su `id`:
    `INSERT INTO data_sources (user_id, source_type, identifier, description) VALUES (<id de empleado1>, 'esp32', 'esp32_prueba_rendimiento', 'Temporal: pruebas de rendimiento') RETURNING id;`
 2. Muestreo de recursos en segundo plano: `./scripts/stats.sh resultados/stats.csv parar &` (para detenerlo: `touch parar`).
-3. Ingesta MQTT (desde `pruebas/rendimiento`):
+3. Ingesta MQTT (desde `docs/pruebas/rendimiento`):
    `docker exec -i -e FASE=latencia -e RUN=1 -e SOURCE_ID=<id> backend node - < scripts/mqtt_rendimiento.js`
    `docker exec -i -e FASE=tasa -e TASA=100 -e RUN=20 -e SOURCE_ID=<id> backend node - < scripts/mqtt_rendimiento.js`
 4. Reconexión: correr `docker exec -i -e DUR=70 backend node - < scripts/reconexion.js`, y a los 20 s `docker stop broker-mqtt`; 10 s después, `docker start broker-mqtt`.
