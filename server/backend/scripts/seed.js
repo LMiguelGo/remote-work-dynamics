@@ -1,9 +1,10 @@
-// Seed de provision inicial del sistema: catalogos (roles y team_roles), la
-// estructura de equipos y las cuentas iniciales de la organizacion. NO siembra
-// telemetria ni analitica: en produccion esos datos llegan de las fuentes reales
-// y, para las pruebas con datos sinteticos, los produce load_data.py de analitica.
-// Idempotente: trunca y vuelve a insertar en una transaccion.
-// Se ejecuta DENTRO del contenedor backend, que alcanza la base como database:5432.
+// Seed de la provision inicial: roles, team_roles, la estructura de equipos y las
+// cuentas iniciales de la organizacion. No siembra telemetria ni analitica: en
+// produccion esos datos llegan de las fuentes reales y, para las pruebas con datos
+// sinteticos, los genera load_data.py de analitica.
+// Es idempotente: trunca las tablas y vuelve a insertar dentro de una transaccion.
+// Se ejecuta en el contenedor del backend, que se conecta a la base de datos en
+// database:5432:
 //   npm run seed   (o)   node scripts/seed.js
 
 const bcrypt = require('bcrypt');
@@ -15,7 +16,7 @@ const { generarClaveTemporal } = require('../src/utils/password');
 // Cuentas iniciales de la organizacion: un administrador del sistema, un gerente,
 // un lider y dos empleados (la estructura minima para operar). Cada una se crea con
 // una clave temporal aleatoria y cambio obligatorio en el primer ingreso
-// (must_change_password en true), la postura de produccion. Las claves NO se
+// (must_change_password en true), la postura de produccion. Las claves no se
 // imprimen ni van al repo: se escriben en un archivo local ignorado por git
 // (.seed-credenciales.txt) para que el operador las entregue una sola vez por un
 // canal privado; cada persona la cambia al ingresar.
@@ -190,7 +191,7 @@ async function sembrar() {
       ],
     );
 
-    // 8b. fuente 'network' por empleado (la alimenta la sonda de red via ingesta).
+    // 9. fuente 'network' por empleado (la alimenta la sonda de red via ingesta).
     await query(
       `INSERT INTO data_sources (user_id, source_type, identifier, description, is_active) VALUES
          ($1, 'network', $2, 'Sonda de red del puesto (QoS e interrupciones).', true),
@@ -201,18 +202,17 @@ async function sembrar() {
       ],
     );
 
-    // 8d. fuente 'jira' a nivel de proyecto para la ingesta del conector de Karol.
-    // identifier = 'SCRUM' (la clave del proyecto en Jira). Los eventos de Jira son
-    // del proyecto, no de una persona, pero data_sources exige user_id; se ancla
-    // PROVISIONAL al gerente (no se mide por SPACE) mientras Martin y Karol deciden
-    // como mapear el responsable de cada incidencia a un user_id.
+    // 10. Fuente 'jira' del proyecto (identifier = 'SCRUM', la clave del proyecto en
+    //     Jira) para el conector de Jira. data_sources exige user_id, pero estos eventos
+    //     son del proyecto y no de una persona, asi que la fuente se asigna al gerente,
+    //     que no se mide con SPACE.
     await query(
       `INSERT INTO data_sources (user_id, source_type, identifier, description, is_active) VALUES
          ($1, 'jira', $2, 'Proyecto Jira SCRUM (incidencias e historias). Fuente a nivel de proyecto.', true);`,
       [userId.gerente1, 'SCRUM'],
     );
 
-    // 8e. fuentes por persona de empleado1: github (identifier = login) y jira
+    // 11. fuentes por persona de empleado1: github (identifier = login) y jira
     // (identifier = accountId completo). Las usan /api/ingesta/github y /ingesta/jira.
     await query(
       `INSERT INTO data_sources (user_id, source_type, identifier, description, is_active) VALUES
@@ -220,11 +220,6 @@ async function sembrar() {
          ($1, 'jira',   $3, 'Cuenta Jira.', true);`,
       [userId.empleado1, 'BriyithNarvaez04', '712020:8437f9f2-9c48-4ebc-83ff-eb44cb5a597a']
     );
-
-    // La analitica (dimension_analyses y metric_analyses) y los eventos de
-    // telemetria NO se siembran a mano: en produccion llegan de las fuentes reales
-    // y, para las pruebas con datos sinteticos, los produce load_data.py de
-    // analitica, que carga los eventos y corre el reprocesado del etl.
 
     await query('COMMIT');
 
@@ -242,9 +237,7 @@ async function sembrar() {
          (SELECT count(*) FROM metric_analyses)    AS metric_analyses;`,
     );
 
-    // Claves temporales a un archivo local ignorado por git. Nunca a consola ni al
-    // repo. El operador las entrega una sola vez por un canal privado; cada persona
-    // la cambia en el primer ingreso (must_change_password en true).
+    // Claves temporales al archivo local ignorado por git (ver USUARIOS_INICIALES).
     const lineas = [
       '# Claves temporales de la provision inicial. Generadas por el seed. NO subir al repositorio.',
       '# Cada clave es distinta por usuario y se debe cambiar en el primer ingreso. Regeneradas en cada corrida del seed.',

@@ -1,8 +1,8 @@
 // Pruebas del dia de referencia del detalle de analitica. No usan base de datos.
 //   node --test tests/analitica.service.test.js
-// Caso real (2026-11-17, produccion): el panel tomaba el ultimo dia con al menos dos dimensiones y ocultaba lo posterior.
-// Cuando solo llegaba "dias sin commits" (A), los cierres se guardaban cada noche pero el detalle seguia en el 16 de
-// octubre, como si la analitica no se actualizara.
+// Caso real (2026-11-17, produccion): el detalle tomaba el ultimo dia con al menos dos dimensiones y ocultaba lo
+// posterior. Cuando solo llegaba "dias sin commits" (A), los cierres se guardaban cada noche pero el detalle seguia
+// en el 16 de octubre, como si la analitica no se actualizara.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
@@ -52,7 +52,7 @@ test('una dimension sin dato el ultimo dia conserva su ultimo valor con su fecha
   assert.equal(r.referencia, '2026-11-16');
   const S = r.dimensiones.find((d) => d.dimension === 'S');
   const A = r.dimensiones.find((d) => d.dimension === 'A');
-  // S no tuvo dato el 16: su ultimo punto es el del 10, que el panel muestra como "Sin datos desde el 10".
+  // S no tuvo dato el 16: su ultimo punto es el del 10, que el frontend muestra como "Sin datos desde el 10".
   assert.equal(S.diaria.ultimo.start_date, '2026-11-10');
   assert.equal(S.diaria.ultimo.normalized_score, 5.6);
   // A si avanza hasta el 16, y su metrica tambien.
@@ -63,9 +63,9 @@ test('una dimension sin dato el ultimo dia conserva su ultimo valor con su fecha
 });
 
 test('una serie sin datos desde hace un mes conserva sus ultimas muestras', () => {
-  // Como Elena en produccion: S tiene datos hasta el 16 de octubre y A sigue hasta el 16 de noviembre. Antes la ventana
-  // eran los ultimos 30 dias de calendario y S quedaba vacia; ahora entrega sus ultimas muestras y la grafica comprime el
-  // mes sin datos.
+  // Como en el caso real de produccion: S tiene datos hasta el 16 de octubre y A sigue hasta el 16 de noviembre.
+  // Antes la ventana eran los ultimos 30 dias de calendario y S quedaba vacia; ahora entrega sus ultimas muestras y
+  // la grafica comprime el mes sin datos.
   const r = construirAnalitica({
     usuario: { id: 4 },
     catalogo: CATALOGO,

@@ -1,4 +1,4 @@
-// Servicio PURO que arma la forma JSON de /mi-panel.
+// Funciones puras que preparan la respuesta de GET /mi-panel.
 // No calcula metricas de productividad: eso es trabajo de la analitica, no del backend.
 // Recibe datos ya consultados y devuelve el objeto de respuesta.
 

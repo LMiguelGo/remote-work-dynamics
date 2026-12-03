@@ -1,7 +1,6 @@
-// Middleware de autenticacion de la ingesta de sensores. Un token compartido
-// protege el endpoint de ingesta (no hay sesion de usuario: lo invoca el gateway
-// del dispositivo). El token llega en el header 'X-Ingest-Token' o como
-// 'Authorization: Bearer <token>'.
+// Autentica las rutas de ingesta con un token compartido, porque no hay sesion de
+// usuario. Lo usan las lecturas del ESP32, el contrato generico y los avisos de Jira.
+// El token llega en el header 'X-Ingest-Token' o como 'Authorization: Bearer <token>'.
 
 const crypto = require('crypto');
 const config = require('../config/index');
@@ -22,9 +21,9 @@ function tokensCoinciden(recibido, esperado) {
 }
 
 // Lee el token del header dedicado o del Authorization: Bearer. Se aceptan dos
-// nombres de header: 'x-ingest-token' (ESP32) y 'x-ingesta-token' (el que supuso
-// el conector de Jira de Karol), para no forzar coordinacion extra. Los headers
-// HTTP no distinguen mayusculas, asi que llegan siempre en minuscula.
+// nombres de header: 'x-ingest-token' (ESP32) y 'x-ingesta-token' (el nombre que
+// usa el conector de Jira). Los headers HTTP no distinguen mayusculas, asi que
+// llegan siempre en minuscula.
 function extraerToken(req) {
   const headers = req.headers || {};
   const directo = headers['x-ingest-token'] || headers['x-ingesta-token'];

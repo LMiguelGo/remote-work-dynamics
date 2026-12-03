@@ -88,8 +88,8 @@ router.post('/usuarios', [...soloAdmin, exigeJson], async (req, res, next) => {
   }
 });
 
-// Lista de cuentas para que el admin encuentre el id de una (p. ej. para
-// restablecerle la clave). Solo admin, nunca devuelve el hash de la clave.
+// Lista de cuentas para que el admin encuentre el id de una, por ejemplo para
+// restablecerle la clave (solo admin).
 router.get('/usuarios', soloAdmin, async (req, res, next) => {
   try {
     await authController.listarUsuarios(req, res);
@@ -106,7 +106,8 @@ router.post('/usuarios/:id/restablecer-clave', soloAdmin, async (req, res, next)
   }
 });
 
-// Cada cuanto recalcula la analitica las metricas, sus graficas y las relaciones: de 1 minuto a 24 horas (por defecto 24 h).
+// Cada cuanto recalcula la analitica las metricas, sus graficas y las relaciones: de 1 minuto
+// a 24 horas (por defecto 24 h).
 router.get('/admin/analitica/recalculo', soloAdmin, async (req, res, next) => {
   try {
     await analiticaController.verRecalculo(req, res);
@@ -123,7 +124,7 @@ router.put('/admin/analitica/recalculo', [...soloAdmin, exigeJson], async (req, 
   }
 });
 
-// --- Rutas del panel de empleado ---
+// --- Rutas del empleado ---
 
 router.get('/mi-panel', soloEmpleado, async (req, res, next) => {
   try {

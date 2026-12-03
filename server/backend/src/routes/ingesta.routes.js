@@ -1,7 +1,6 @@
-// Router de la ingesta de sensores. Se monta aparte del router de la API de
-// usuarios porque no usa sesion JWT: lo autentica un token compartido.
-// Cadena: exigeTokenIngesta -> exigeJson -> validarCon(validarLecturaIngesta) -> controlador.
-// Ruta efectiva (montada en /api/ingesta): POST /api/ingesta/esp32
+// Rutas de ingesta, montadas en /api/ingesta. No usan sesion JWT: /esp32, / y /jira
+// se autentican con el token compartido y /github con la firma HMAC del webhook.
+// Todas pasan por el mismo limite de peticiones por IP.
 
 const { exigeFirmaGithub } = require('../middlewares/githubFirma.middleware');
 const express = require('express');
@@ -22,6 +21,8 @@ const limitadorIngesta = crearLimitador({
   mensaje: 'Demasiadas lecturas en poco tiempo. Reduzca la frecuencia de envio.',
 });
 
+// Lecturas del ESP32: limite, token, JSON y validacion de la lectura antes del
+// controlador.
 router.post(
   '/esp32',
   [limitadorIngesta, exigeTokenIngesta, exigeJson, validarCon(validarLecturaIngesta)],
@@ -60,7 +61,7 @@ router.post('/github', [limitadorIngesta, exigeFirmaGithub], async (req, res, ne
 });
 
 // Avisos de Jira Automation: el backend los traduce al contrato. Se distingue de
-// POST /api/ingesta, que recibe eventos que el conector ya trae en el contrato.
+// POST /api/ingesta, que recibe eventos que el conector ya envia en el contrato.
 router.post('/jira', [limitadorIngesta, exigeTokenIngesta, exigeJson], async (req, res, next) => {
   try {
     await ingestController.ingestarJira(req, res);

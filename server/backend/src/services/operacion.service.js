@@ -1,6 +1,6 @@
-// Servicio PURO de la capa de operacion del gerente.
-// No consulta la base: recibe filas ya leidas y devuelve una forma JSON limpia
-// derivada del modelo nuevo. Nunca lanza.
+// Funciones puras de la vista de operacion del gerente.
+// No consultan la base de datos: reciben filas ya leidas y devuelven una forma JSON
+// limpia. Nunca lanzan.
 
 // Umbral por defecto (segundos) para considerar una fuente "en vivo".
 const UMBRAL_EN_VIVO_SEGUNDOS = 120;

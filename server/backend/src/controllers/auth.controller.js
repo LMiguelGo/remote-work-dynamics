@@ -11,7 +11,7 @@ const { validarPoliticaClave, generarClaveTemporal } = require('../utils/passwor
 const COSTO_BCRYPT = 10;
 
 // Horario y umbrales por defecto del perfil de un empleado nuevo, con la misma
-// forma que usa el seed. El empleado los puede ajustar despues desde su panel.
+// forma que usa el seed. El empleado los puede ajustar despues desde el frontend.
 const JORNADA_POR_DEFECTO = {
   zona_horaria: 'America/Bogota',
   hora_inicio: '08:00',
@@ -88,7 +88,7 @@ async function cambiarClave(req, res) {
 
 // Provision de cuentas por el administrador del sistema. Crea el usuario con el
 // rol indicado y una clave temporal que el usuario debe cambiar en el primer
-// ingreso. Si no se envia clave_temporal, se genera una. La clave se devuelve UNA
+// ingreso. Si no se envia clave_temporal, se genera una. La clave se devuelve una
 // sola vez para que el administrador la entregue por un canal privado.
 async function crearUsuario(req, res) {
   const { username, full_name, rol, team_id, team_role, clave_temporal } = req.body || {};

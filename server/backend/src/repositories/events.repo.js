@@ -1,4 +1,4 @@
-// Acceso a events (hypertable). SQL siempre parametrizado.
+// Acceso a events (hypertable).
 // El payload jsonb se envia como texto y se castea a ::jsonb, igual que el seed.
 
 async function insertar(pool, { sourceId, eventType, payload, time }) {
@@ -161,7 +161,7 @@ async function ultimaRedPorFuenteDeUsuarios(pool, userIds) {
 // Ultimos eventos de un tipo para un usuario, en orden de llegada (mas recientes
 // primero). El orden va por id y no por time: el id es consecutivo y refleja
 // cuando se guardo el evento, mientras que time puede ser la hora en que ocurrio
-// en la fuente (un commit de ayer que se sube hoy trae la hora de ayer).
+// en la fuente (un commit de ayer que se sube hoy tiene la hora de ayer).
 async function recientesDeUsuario(pool, userId, eventType, limit) {
   const r = await pool.query(
     `SELECT e.id, e.time, e.payload

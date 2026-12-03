@@ -1,16 +1,14 @@
-// Acceso de LECTURA a las analiticas ya calculadas. SQL siempre parametrizado.
-// El backend no calcula puntajes SPACE: eso corre en el contenedor de analitica.
+// Acceso de lectura a las analiticas ya calculadas. El backend no calcula puntajes
+// SPACE: eso corre en el contenedor de analitica.
 
-// Une dimension_analyses (filtrando por frequency) con sus metric_analyses,
-// para la lista de userIds dada. Solo trae el periodo mas reciente de cada
-// dimension: analitica guarda una fila por semana, y sin este filtro las metricas
-// de todas las semanas se juntaban en una sola lista.
-// Resultado de la semana de cada dimension: el de sus metricas semanales y por sprint
-// (frecuencia $2) si lo tiene; si no, el promedio de la semana de sus metricas diarias
-// (fila 'day' con rango lunes-domingo). Asi S y P, que solo tienen metricas diarias,
-// tambien aparecen en el resumen del equipo. Las dos filas no se mezclan: gana la primera. Devuelve una fila por metrica, con los datos
-// de la dimension repetidos; una dimension sin metricas vuelve con las
-// columnas de metrica en null (LEFT JOIN).
+// Ultimo resultado de cada dimension para los userIds dados, con sus metricas.
+// Analitica guarda una fila por periodo, asi que solo se toma el periodo mas reciente
+// de cada dimension. El resultado semanal sale de sus metricas semanales y por sprint
+// (frecuencia $2, por defecto 'week') si la dimension las tiene; si no, del promedio
+// semanal de sus metricas diarias (fila 'day' con rango de lunes a domingo), como en
+// S y P. Si existen las dos filas, la de frecuencia $2 va primero y es la que se usa.
+// Devuelve una fila por metrica con los datos de la dimension repetidos; una
+// dimension sin metricas vuelve con las columnas de metrica en null (LEFT JOIN).
 async function deUsuarios(pool, userIds, frequency = 'week') {
   if (!userIds || userIds.length === 0) return [];
 
@@ -47,9 +45,10 @@ async function deUsuarios(pool, userIds, frequency = 'week') {
 // ultimas `dias` / `semanas` muestras de cada serie, aunque entre ellas haya periodos largos sin datos.
 const HISTORIAL_MAX_DIAS = 365;
 
-// Historial de una persona para las graficas: filas de dimension (frecuencias 'day' y 'week') y de metrica del ultimo ano
-// contado hacia atras desde su ultimo dia calculado. El servicio afina despues el dia de referencia y recorta cada serie;
-// aqui solo se acota la lectura. Sin ningun dato devuelve listas vacias.
+// Historial de una persona para las graficas: filas de dimension (frecuencias 'day' y 'week')
+// y de metrica del ultimo ano contado hacia atras desde su ultimo dia calculado. El servicio
+// afina despues el dia de referencia y recorta cada serie; aqui solo se acota la lectura.
+// Sin ningun dato devuelve listas vacias.
 async function historialDePersona(pool, userId, dias, semanas) {
   const tope = await pool.query(
     `SELECT max(start_date)::text AS ultima

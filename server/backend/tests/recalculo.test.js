@@ -1,4 +1,4 @@
-// Pruebas de la configuracion del recalculo de la analitica desde el panel del administrador. No usan base de datos:
+// Pruebas de la configuracion del recalculo de la analitica desde la vista del administrador. No usan base de datos:
 // el cliente de analitica se reemplaza por dobles.
 //   node --test tests/recalculo.test.js
 process.env.JWT_SECRET = 'secreto_de_prueba_recalculo';

@@ -1,4 +1,4 @@
-// Acceso a datos de usuarios. SQL siempre parametrizado ($1, $2), nunca concatenado.
+// Acceso a datos de usuarios.
 
 async function buscarPorUsername(pool, username) {
   const r = await pool.query(

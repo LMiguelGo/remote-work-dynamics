@@ -1,5 +1,5 @@
 // Suscriptor MQTT: escucha el topico del ESP32 y por cada mensaje parsea el JSON
-// y lo entrega a procesarLectura. No debe tumbar el proceso si el broker no esta
+// y lo entrega a procesarLectura. No debe detener el proceso si el broker no esta
 // disponible: la libreria mqtt reconecta sola y cada error de mensaje se captura
 // por separado.
 
@@ -11,7 +11,7 @@ const { procesarLectura } = require('../services/ingest.service');
 // Devuelve el cliente mqtt por si el servidor quiere cerrarlo al apagar.
 function iniciarSuscriptor(deps) {
   const opciones = { reconnectPeriod: 5000 };
-  // Credenciales solo si estan definidas (en la demo el broker es anonimo).
+  // Credenciales solo si estan definidas.
   if (config.MQTT_USERNAME) {
     opciones.username = config.MQTT_USERNAME;
   }

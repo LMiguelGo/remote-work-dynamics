@@ -1,7 +1,8 @@
-// Servicio PURO que arma el detalle de analitica de una persona, listo para que el frontend lo dibuje sin calcular nada:
-// por dimension, el puntaje diario y semanal con su historial, y por metrica su valor, nivel, puntos, historial y las
-// franjas del catalogo. El backend SOLO LEE y da forma: los puntajes y las criticidades vienen de analitica.
-// Nunca lanza por falta de datos: una dimension o metrica sin filas queda con null o con historial vacio.
+// Funciones puras que preparan el detalle de analitica de una persona, listo para que el frontend lo dibuje
+// sin calcular nada: por dimension, el puntaje diario y semanal con su historial, y por metrica su valor, nivel,
+// puntos, historial y las franjas del catalogo. El backend solo lee y da forma: los puntajes y las
+// criticidades vienen de analitica. Nunca lanza por falta de datos: una dimension o metrica sin filas queda
+// con null o con historial vacio.
 
 const DIMENSIONES_SPACE = ['S', 'P', 'A', 'C', 'E'];
 
@@ -25,9 +26,9 @@ function redondear1(n) {
 // Dia de referencia: el ultimo dia que la analitica calculo para la persona, aunque ese dia solo tenga una dimension.
 // Las graficas terminan en ese dia, asi que los dias sin datos se ven como un hueco hasta hoy, y cada dimension dice
 // desde cuando no tiene dato.
-// Caso real (2026-11-17, produccion): antes se tomaba el ultimo dia con al menos dos dimensiones y se ocultaba todo lo
-// posterior. Cuando solo llegaba "dias sin commits" (dimension A), los cierres de cada noche se guardaban pero el panel
-// seguia en el 16 de octubre, como si la analitica no se hubiera actualizado.
+// Antes se tomaba el ultimo dia con al menos dos dimensiones, y cuando solo llegaba la dimension A las graficas
+// se quedaban en un dia viejo aunque la analitica siguiera calculando (17/11/2026). Lo cubre
+// tests/analitica.service.test.js.
 function diaDeReferencia(filasDia) {
   let ultimo = null;
   for (const f of filasDia) {
@@ -51,8 +52,9 @@ const puntoMetrica = (r) => ({
   criticality: r.criticality ?? null,
 });
 
-// Bloque { ultimo, anterior, variacion, historial } de una serie ordenada de puntajes de dimension. `medidas(fecha)` dice
-// cuantas metricas aportaron ese periodo y `total` cuantas tiene la dimension en esa frecuencia.
+// Bloque { ultimo, anterior, variacion, historial } de una serie ordenada de puntajes de dimension.
+// `medidas(fecha)` dice cuantas metricas aportaron ese periodo y `total` cuantas tiene la dimension en esa
+// frecuencia.
 function bloque(historial, medidas, total) {
   if (historial.length === 0) return null;
   const ultimo = historial[historial.length - 1];
@@ -131,8 +133,8 @@ function construirAnalitica({ usuario, catalogo, dimensiones, metricas, correlac
       filasDimension.filter((r) => r.dimension === dim && r.frequency === 'week'),
       semanas,
     ).map(puntoDimension);
-    // Resultado semanal de las metricas diarias: es el promedio de la semana de los puntos diarios (frecuencia 'day' con
-    // rango lunes-domingo). No se mezcla con el historial diario ni con el semanal.
+    // Resultado semanal de las metricas diarias: es el promedio de la semana de los puntos diarios
+    // (frecuencia 'day' con rango lunes-domingo). No se mezcla con el historial diario ni con el semanal.
     const promediosSemanales = ultimas(
       filasDimension.filter((r) => r.dimension === dim && r.frequency === 'day' && r.start_date !== r.end_date),
       semanas,

@@ -28,8 +28,9 @@ async function pedir(ruta, { method = 'GET', cuerpo } = {}) {
   }
 }
 
-// Cada cuanto recalcula la analitica el dia en curso y las relaciones (1440 = solo el cierre de las 00:00). Lo configura el
-// administrador. Estas dos funciones lanzan si analitica no responde: quien llama decide que mostrar.
+// Cada cuanto recalcula la analitica el dia en curso y las relaciones (1440 = solo el cierre
+// de las 00:00). Lo configura el administrador. Estas dos funciones lanzan si analitica no
+// responde: quien llama decide que mostrar.
 async function verRecalculo() {
   return pedir('/config/recalculo');
 }
@@ -38,9 +39,10 @@ async function cambiarRecalculo(intervaloMinutos) {
   return pedir('/config/recalculo', { method: 'PUT', cuerpo: { intervalo_minutos: intervaloMinutos } });
 }
 
-// Catalogo de las 28 metricas (nombre, unidad, direccion, escala y franjas). Cambia solo al desplegar analitica, asi que se
-// guarda en memoria y se vuelve a pedir al vencer el plazo. Si analitica no responde se sigue usando el ultimo que se tuvo,
-// aunque haya vencido; sin ninguno devuelve null.
+// Catalogo de las 28 metricas (nombre, unidad, direccion, escala y franjas). Cambia solo al
+// desplegar analitica, asi que se guarda en memoria y se vuelve a pedir al vencer el plazo.
+// Si analitica no responde se sigue usando el ultimo que se tuvo, aunque haya vencido; sin
+// ninguno devuelve null.
 let cacheCatalogo = null; // { datos, vence }
 async function catalogo() {
   if (cacheCatalogo && Date.now() < cacheCatalogo.vence) return cacheCatalogo.datos;
@@ -54,8 +56,8 @@ async function catalogo() {
   }
 }
 
-// Correlaciones de una persona, entre metricas y entre dimensiones. Son un complemento: si analitica no responde devuelve
-// null y el resto del detalle se entrega igual.
+// Correlaciones de una persona, entre metricas y entre dimensiones. Son un complemento: si
+// analitica no responde devuelve null y el resto del detalle se entrega igual.
 async function correlaciones(usuarioId) {
   const q = `?usuario_id=${encodeURIComponent(usuarioId)}`;
   try {

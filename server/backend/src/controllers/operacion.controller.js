@@ -7,20 +7,20 @@ const {
   UMBRAL_EN_VIVO_SEGUNDOS,
 } = require('../services/operacion.service');
 
-// Configuracion de operacion del gerente. El diagrama fijo del modelo NO tiene
-// tabla para esto, asi que se sirve desde valores por defecto EN MEMORIA y su
-// persistencia queda diferida: un PUT la cambia solo mientras el proceso vive y
-// se reinicia al reiniciar el contenedor. No se agregan tablas al esquema.
+// Configuracion de operacion del gerente. El esquema no tiene una tabla para ella,
+// asi que se guarda en memoria: un PUT la cambia mientras el proceso esta en
+// ejecucion, y vuelve a estos valores por defecto cuando se reinicia el contenedor.
 const configPorDefecto = {
   umbral_en_vivo_segundos: UMBRAL_EN_VIVO_SEGUNDOS, // ventana para marcar "en vivo"
-  ventana_retencion_dias: 30, // retencion visible de eventos en el panel
+  ventana_retencion_dias: 30, // retencion visible de eventos en la vista de operacion
 };
 let configActual = { ...configPorDefecto };
 
 // Claves aceptadas por PUT y su validacion (enteros positivos).
 const CLAVES_CONFIG = ['umbral_en_vivo_segundos', 'ventana_retencion_dias'];
 
-// GET /operacion/dispositivos -> estado de todas las fuentes y su dueno.
+// GET /operacion/dispositivos -> estado de todas las fuentes y la persona a la que
+// pertenece cada una.
 async function dispositivos(req, res) {
   const fuentes = await dataSources.estadoDeFuentes(pool);
   const respuesta = construirEstadoDispositivos(

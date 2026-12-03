@@ -1,4 +1,4 @@
-// Acceso a data_sources. SQL siempre parametrizado, nunca concatenado.
+// Acceso a data_sources.
 
 async function obtenerPorUsuarioYTipo(pool, userId, sourceType) {
   const r = await pool.query(
@@ -12,12 +12,11 @@ async function obtenerPorUsuarioYTipo(pool, userId, sourceType) {
   return r.rows[0] || null;
 }
 
-// Estado de TODAS las fuentes para el panel del gerente: fuente, su dueno
-// (username/full_name) y la ultima actividad (MAX(events.time)) de esa fuente.
-// LEFT JOIN a events para que una fuente sin eventos salga con ultima_actividad
-// en null. SQL parametrizado (aqui sin parametros, solo lectura agregada).
-// Orden: la fuente con la actividad mas reciente primero; las que nunca han
-// enviado datos van al final.
+// Estado de todas las fuentes para la vista de operacion del gerente: la fuente, la
+// persona a la que pertenece (username/full_name) y su ultima actividad
+// (MAX(events.time)). El LEFT JOIN deja en null la ultima actividad de una fuente sin
+// eventos. Las fuentes con la actividad mas reciente van primero y las que nunca han
+// enviado datos, al final.
 async function estadoDeFuentes(pool) {
   const r = await pool.query(
     `SELECT ds.id,

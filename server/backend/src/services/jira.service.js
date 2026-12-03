@@ -1,3 +1,5 @@
+// Traduce los avisos de Jira Automation (creacion y cambio de estado de una
+// incidencia) a eventos del contrato.
 const config = require('../config/index');
 
 // Convierte una fecha de Jira a formato ISO, o null si no es valida.

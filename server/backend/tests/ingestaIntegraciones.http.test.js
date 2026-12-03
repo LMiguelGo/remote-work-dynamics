@@ -1,11 +1,11 @@
 // Prueba de extremo a extremo (HTTP real) de las rutas de GitHub y Jira.
 //   node --test tests/ingestaIntegraciones.http.test.js
-// No usa base de datos: levanta la app real en un puerto efimero y reemplaza los
+// No usa base de datos: inicia la app real en un puerto efimero y reemplaza los
 // repositorios (data_sources y events) por dobles. Verifica toda la cadena:
 // autenticacion -> traduccion -> busqueda de la fuente -> guardado del evento.
-// Tambien comprueba que las rutas de main (/esp32 y la generica) siguen en pie.
+// Tambien comprueba que las rutas /esp32 y la generica siguen funcionando.
 
-// Entorno ANTES de requerir la app: config/index.js lee process.env una sola vez.
+// Entorno antes de requerir la app: config/index.js lee process.env una sola vez.
 process.env.GITHUB_WEBHOOK_SECRET = 'secreto_de_prueba_github';
 process.env.INGEST_TOKEN = 'token_de_prueba_123';
 process.env.JIRA_STORY_POINTS_FIELD = 'customfield_10016';
@@ -236,7 +236,7 @@ test('Jira: un aviso sin issue responde 200 sin guardar', async () => {
   assert.equal(insertados.length, 0);
 });
 
-// --- Las rutas de main siguen funcionando junto a las nuevas ---
+// --- Rutas /esp32 y generica ---
 
 test('main: POST /api/ingesta (contrato generico) sigue guardando eventos', async () => {
   const r = await pedir({

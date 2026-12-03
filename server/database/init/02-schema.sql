@@ -1,6 +1,5 @@
--- server/database/init/02-schema.sql
 -- Esquema Remote Work Dynamics. Corre solo en el primer arranque del contenedor (volumen vacio).
--- source_type sigue Miguel/data_guide.md (contrato que manda), no el enum viejo del diagrama.
+-- Los valores de source_type siguen docs/guia-despliegue/data_guide.md.
 
 -- Enums
 CREATE TYPE team_type AS ENUM ('empleados','lideres');
@@ -83,7 +82,7 @@ SELECT create_hypertable('events','time');
 CREATE INDEX idx_events_source_time ON events (source_id, time DESC);
 CREATE INDEX idx_events_type_time   ON events (event_type, time DESC);
 
--- Retencion de datos (Actividad 5). Ventana amplia para no afectar la demo; ajustable.
+-- Los eventos se conservan 365 dias; despues TimescaleDB borra los mas antiguos.
 SELECT add_retention_policy('events', INTERVAL '365 days');
 
 -- Salidas derivadas
@@ -103,7 +102,7 @@ CREATE TABLE dimension_analyses (
   dimension          space_dimension NOT NULL,
   start_date         DATE NOT NULL,
   end_date           DATE NOT NULL,
-  frequency          VARCHAR NOT NULL, -- day, week, month (db_diagram_v3)
+  frequency          VARCHAR NOT NULL, -- day, week o month
   normalized_score   NUMERIC NOT NULL,
   criticality_status criticality NOT NULL,
   calculated_at      TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -116,7 +115,7 @@ CREATE TABLE metric_analyses (
   metric_name           VARCHAR NOT NULL,
   raw_value             NUMERIC,
   normalized_value      NUMERIC,
-  start_date            DATE NOT NULL, -- db_diagram_v3
-  end_date              DATE NOT NULL, -- db_diagram_v3
+  start_date            DATE NOT NULL,
+  end_date              DATE NOT NULL,
   criticality           criticality NOT NULL
 );

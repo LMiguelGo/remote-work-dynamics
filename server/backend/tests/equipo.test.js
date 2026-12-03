@@ -16,7 +16,7 @@ const INTEGRANTES = [
 ];
 
 // Filas tal como las entrega analyses.repo.deUsuarios: una fila por metrica,
-// con los datos de la dimension repetidos. La dimension S de empleado1 trae
+// con los datos de la dimension repetidos. La dimension S de empleado1 tiene
 // dos metricas; el resto de dimensiones no tiene filas.
 const ANALITICAS_S = [
   {
@@ -104,7 +104,7 @@ test('construirEquipo con analiticas de ejemplo: dimension con datos trae score 
   assert.ok(emp2.dimensiones.every((d) => d.normalized_score === null));
   assert.ok(emp2.dimensiones.every((d) => d.metricas.length === 0));
 
-  // El agregado del equipo existe y trae la dimension S promediada.
+  // El agregado del equipo existe e incluye la dimension S promediada.
   assert.ok(Array.isArray(r.equipo.agregado));
   const aggS = r.equipo.agregado.find((a) => a.dimension === 'S');
   assert.equal(aggS.normalized_score, 0.72);
