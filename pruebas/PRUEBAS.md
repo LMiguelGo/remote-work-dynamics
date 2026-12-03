@@ -65,10 +65,10 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 
 | Estado | Casos |
 | --- | --- |
-| Ejecutada | 56 |
-| Ejecutada (brecha confirmada) | 7 |
-| Ejecutada parcialmente | 1 |
-| Pendiente | 20 |
+| Ejecutada | 65 |
+| Ejecutada (brecha confirmada) | 8 |
+| Ejecutada parcialmente | 0 |
+| Pendiente | 11 |
 | **Total** | **84** |
 
 ## Lista de pruebas
@@ -89,26 +89,26 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | **Backend y APIs** | | | |
 | [CP-API-01](#cp-api-01) | Inicio de sesión correcto | RF-09 | Ejecutada |
 | [CP-API-02](#cp-api-02) | Credenciales incorrectas | RF-09, RNF-03 | Ejecutada |
-| [CP-API-03](#cp-api-03) | Límite de intentos de inicio de sesión | RNF-03 | Pendiente |
+| [CP-API-03](#cp-api-03) | Límite de intentos de inicio de sesión | RNF-03 | Ejecutada |
 | [CP-API-04](#cp-api-04) | Acceso sin sesión, con token alterado o vencido | RF-08, RF-09 | Ejecutada |
 | [CP-API-05](#cp-api-05) | Clave temporal sin cambiar | RF-09 | Ejecutada |
 | [CP-API-06](#cp-api-06) | Clave nueva débil (política de claves) | RF-09, RNF-03 | Ejecutada |
 | [CP-API-07](#cp-api-07) | Rol no autorizado | RF-08, RF-12 | Ejecutada |
-| [CP-API-08](#cp-api-08) | Persona de otro equipo | RF-12 | Pendiente |
+| [CP-API-08](#cp-api-08) | Persona de otro equipo | RF-12 | Ejecutada |
 | [CP-API-09](#cp-api-09) | Credenciales inválidas de conectores | RF-01.3, RNF-03 | Ejecutada |
 | [CP-API-10](#cp-api-10) | Lectura mal formada | RF-01.2, RF-02 | Ejecutada |
-| [CP-API-11](#cp-api-11) | Lectura fuera de rango físico (defecto probable) | RF-01.2, RF-02 | Pendiente |
-| [CP-API-12](#cp-api-12) | Dispositivo no registrado | RF-01.2 | Pendiente |
-| [CP-API-13](#cp-api-13) | Microencuesta fuera de escala | RF-01.7 | Pendiente |
-| [CP-API-14](#cp-api-14) | Umbrales imposibles | RF-13 | Pendiente |
-| [CP-API-15](#cp-api-15) | Lectura válida guardada | RF-01.2, RF-02 | Pendiente |
+| [CP-API-11](#cp-api-11) | Lectura fuera de rango físico (defecto probable) | RF-01.2, RF-02 | Ejecutada (brecha confirmada) |
+| [CP-API-12](#cp-api-12) | Dispositivo no registrado | RF-01.2 | Ejecutada |
+| [CP-API-13](#cp-api-13) | Microencuesta fuera de escala | RF-01.7 | Ejecutada |
+| [CP-API-14](#cp-api-14) | Umbrales imposibles | RF-13 | Ejecutada |
+| [CP-API-15](#cp-api-15) | Lectura válida guardada | RF-01.2, RF-02 | Ejecutada |
 | [CP-API-16](#cp-api-16) | Aviso de GitHub guardado y asignado a la persona correcta | RF-01.3, RF-02 | Ejecutada |
-| [CP-API-17](#cp-api-17) | Cuenta de GitHub sin vincular | RF-01.3 | Pendiente |
+| [CP-API-17](#cp-api-17) | Cuenta de GitHub sin vincular | RF-01.3 | Ejecutada |
 | [CP-API-18](#cp-api-18) | Evento de Jira guardado (cambio de estado y puntos, sin texto de la tarea) | RF-01.4, RF-02 | Ejecutada |
-| [CP-API-19](#cp-api-19) | Jornada y microencuesta guardadas | RF-01.1, RF-01.7 | Ejecutada parcialmente |
+| [CP-API-19](#cp-api-19) | Jornada y microencuesta guardadas | RF-01.1, RF-01.7 | Ejecutada |
 | [CP-API-20](#cp-api-20) | Datos conservados tras reiniciar backend y base de datos | RF-02, RNF-04 | Ejecutada |
-| [CP-API-21](#cp-api-21) | Tipo de contenido no permitido | RNF-03 | Pendiente |
-| [CP-API-22](#cp-api-22) | Límite de ingesta | RNF-03 | Pendiente |
+| [CP-API-21](#cp-api-21) | Tipo de contenido no permitido | RNF-03 | Ejecutada |
+| [CP-API-22](#cp-api-22) | Límite de ingesta | RNF-03 | Ejecutada |
 | [CP-API-23](#cp-api-23) | Campos no permitidos en un evento (brecha conocida) | RNF-01 | Ejecutada (brecha confirmada) |
 | **Dashboards** | | | |
 | [CP-DSH-01](#cp-dsh-01) | Visualización por rol | RF-05 a RF-07 | Ejecutada |
@@ -441,7 +441,7 @@ En ambos casos la lectura no se conserva ni se reenvía en la ventana siguiente.
 ### Preparación del entorno de las pruebas de backend
 <a id="preparacion-entorno"></a>
 
-Las 7 pruebas de backend y API (CP-API-01 a CP-API-07, CP-API-09, CP-API-10, CP-API-20 y CP-API-23) se ejecutaron en orden y en la **misma terminal SSH del VPS** el 17 de noviembre de 2026, porque cada una usa los tokens que dejó la anterior. Cada comprobación imprime una línea con el resultado esperado, el obtenido y la palabra `OK` o `FALLA`. En total hubo 34 comprobaciones `OK` y una sola `FALLA` (CP-API-23, la brecha conocida que se quería mostrar).
+Las pruebas de backend y API cubren 21 de los 23 casos de esta sección. CP-API-16 y CP-API-18 se verifican con los avisos reales de GitHub y Jira, como se explica en cada caso. Los comandos se ejecutan en la **terminal SSH del VPS**, en el orden en que aparecen en este documento, porque cada caso usa los tokens y las variables que dejan los anteriores. Antes de CP-API-03 está la [preparación de los datos de prueba](#preparacion-datos-de-prueba), y después de CP-API-23 está la [limpieza](#limpieza-backend). Cada comprobación imprime una línea con el resultado esperado, el obtenido y la palabra `OK` o `FALLA`. En total hubo 57 comprobaciones `OK` y dos `FALLA`, en CP-API-11 y CP-API-23, que confirman brechas que ya se esperaban.
 
 **Comando 1: preparación.** Define la dirección del sistema y las funciones que usan las pruebas (`ver`, `pedir`, `iniciar`, `token_de`, `sql`, `pedir_claves`).
 
@@ -471,38 +471,29 @@ pedir_claves
 
 Evidencia:
 
-![IMG-06: Preparación: terminal con las funciones cargadas y el estado del sistema.](imagenes/cp-api_preparacion-terminal.jpg)
-*IMG-06. Preparación: terminal con las funciones cargadas y el estado del sistema.*
+![IMG-04: Preparación: terminal con las funciones cargadas y el estado del sistema.](imagenes/cp-api_preparacion-terminal.jpg)
+*IMG-04. Preparación: terminal con las funciones cargadas y el estado del sistema.*
 
-**Limpieza al terminar.** Se borran la cuenta `prueba-cp05` y el evento `prueba_cp_api_23`, el archivo temporal y las variables con claves y tokens. Los dos conteos quedan en 0, así que en el servidor no queda nada de las pruebas. Evidencia: 
-
-
-```bash
-sql <<'SQL'
-DELETE FROM events WHERE event_type = 'prueba_cp_api_23';
-DELETE FROM users WHERE username = 'prueba-cp05';
-SELECT count(*) AS eventos_de_prueba FROM events WHERE event_type = 'prueba_cp_api_23';
-SELECT count(*) AS cuentas_de_prueba FROM users WHERE username = 'prueba-cp05';
-SQL
-rm -f "$R"; unset GC LC EC AC GT LT ET AT NT TMP ING VEN ALT
-```
-
-Evidencia:
-
-![IMG-14: Limpieza: los dos conteos de datos de prueba quedan en 0.](imagenes/cp-api_limpieza-datos-de-prueba.jpg)
-*IMG-14. Limpieza: los dos conteos de datos de prueba quedan en 0.*
-
-| Prueba | Casos | Resultado | Captura |
-| --- | --- | --- | --- |
-| Paso 0 | Preparación | Listo | IMG-06 |
-| 1 | CP-API-01, CP-API-02 | 6 de 6 OK | IMG-07 |
-| 2 | CP-API-04 | 4 de 4 OK | IMG-08 |
-| 3 | CP-API-07 | 5 de 5 OK | IMG-09 |
-| 4 | CP-API-05, CP-API-06 | 9 de 9 OK | IMG-10 |
-| 5 | CP-API-09, CP-API-10 | 8 de 8 OK | IMG-11 |
-| 6 | CP-API-23 | FALLA esperada (brecha conocida) | IMG-12 |
-| 7 | CP-API-20 | 2 de 2 OK | IMG-13 |
-| Limpieza | — | 0 y 0 | IMG-14 |
+| Paso | Resultado | Captura |
+| --- | --- | --- |
+| Preparación del entorno | Listo | IMG-04 |
+| CP-API-01, CP-API-02 | 6 de 6 OK | IMG-05 |
+| Preparación de los datos de prueba | 2 de 2 OK | IMG-06, IMG-07 |
+| CP-API-03 | 2 de 2 OK | IMG-08 |
+| CP-API-04 | 4 de 4 OK | IMG-09 |
+| CP-API-05, CP-API-06 | 9 de 9 OK | IMG-10 |
+| CP-API-07 | 5 de 5 OK | IMG-11 |
+| CP-API-08 | 2 de 2 OK | IMG-12 |
+| CP-API-09, CP-API-10 | 8 de 8 OK | IMG-13 |
+| CP-API-11, CP-API-12, CP-API-15, CP-API-21 | 3 OK y una FALLA esperada en CP-API-11 | IMG-14 |
+| CP-API-13 | 3 de 3 OK | IMG-15 |
+| CP-API-14 | 3 de 3 OK | IMG-16 |
+| CP-API-17 | 2 de 2 OK | IMG-20 |
+| CP-API-19 | 3 de 3 OK | IMG-22 |
+| CP-API-20 | 2 de 2 OK | IMG-24 |
+| CP-API-22 | 3 de 3 OK | IMG-25 |
+| CP-API-23 | FALLA esperada (brecha conocida) | IMG-26 |
+| Limpieza | 0 y 0 | IMG-27 |
 
 ---
 
@@ -522,7 +513,7 @@ Evidencia:
 
 **Cómo se ejecuta:**
 
-Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno). Se ejecuta en la **Prueba 1** (cubre CP-API-01 y CP-API-02).
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno). El comando cubre CP-API-01 y CP-API-02.
 
 ```bash
 c=$(iniciar "$GU" "$GC"); GT=$(token_de)
@@ -542,8 +533,8 @@ echo "Mensaje que recibe el usuario: $m1"
 
 **Evidencia:**
 
-![IMG-07: Prueba 1: inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).](imagenes/cp-api-01-02_inicio-de-sesion.jpg)
-*IMG-07. Prueba 1: inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).*
+![IMG-05: Inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).](imagenes/cp-api-01-02_inicio-de-sesion.jpg)
+*IMG-05. Inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).*
 
 ---
 
@@ -562,14 +553,74 @@ echo "Mensaje que recibe el usuario: $m1"
 
 **Cómo se ejecuta:**
 
-Se ejecuta junto con CP-API-01 en la **Prueba 1** (ver el comando en [CP-API-01](#cp-api-01)).
+Se ejecuta junto con CP-API-01 (ver el comando en [CP-API-01](#cp-api-01)).
 
-**Resultado obtenido y evidencia:** **3 de 3 comprobaciones OK**: con clave incorrecta y con un usuario que no existe responde 401 con el mismo mensaje («Credenciales inválidas»), por lo que no se puede averiguar qué usuarios existen. (Prueba 1 completa: 6 de 6 OK.)
+**Resultado obtenido y evidencia:** **3 de 3 comprobaciones OK**: con clave incorrecta y con un usuario que no existe responde 401 con el mismo mensaje («Credenciales inválidas»), por lo que no se puede averiguar qué usuarios existen. (Entre CP-API-01 y CP-API-02 hay 6 de 6 OK.)
 
 **Evidencia:**
 
-![IMG-07: Prueba 1: inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).](imagenes/cp-api-01-02_inicio-de-sesion.jpg)
-*IMG-07. Prueba 1: inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).*
+![IMG-05: Inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).](imagenes/cp-api-01-02_inicio-de-sesion.jpg)
+*IMG-05. Inicio de sesión correcto y los dos intentos fallidos (CP-API-01, CP-API-02).*
+
+---
+
+### Preparación de los datos de prueba
+<a id="preparacion-datos-de-prueba"></a>
+
+Varios casos usan una cuenta de empleado de prueba, `prueba-api`, que no pertenece a ningún equipo, y un dispositivo de prueba, `esp32_prueba_api`, para que las lecturas, la jornada y las encuestas de los casos no queden a nombre de las cuentas reales. Esta preparación se ejecuta antes de CP-API-03, que es el primer caso que la necesita, porque usa la hora del último inicio de sesión de esta preparación.
+
+**Comando 3: funciones y claves.** Define las mismas funciones del comando 1 y agrega `lectura`, que envía una lectura del ESP32 con el token de ingesta. También vuelve a pedir el usuario y la clave del líder (`lider1`) y del administrador (`admin1`), que son las dos cuentas que usan los casos siguientes. Las claves no aparecen en la pantalla mientras se escriben.
+
+```bash
+BASE=https://workdynamics.duckdns.org
+R=/tmp/respuesta_prueba.json
+ver() { if [ "$2" = "$3" ]; then r=OK; else r=FALLA; fi; printf '%-10s %-52s esperado %-6s obtenido %-6s %s\n' "$1" "$4" "$2" "$3" "$r"; }
+pedir() { curl -s -o "$R" -w '%{http_code}' "$@"; }
+iniciar() { pedir -X POST "$BASE/api/login" -H 'Content-Type: application/json' -d "{\"username\":\"$1\",\"clave\":\"$2\"}"; }
+token_de() { sed -n 's/.*"token":"\([^"]*\)".*/\1/p' "$R"; }
+sql() { docker exec -i database sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -X -q -P pager=off "$@"' sh "$@"; }
+lectura() { pedir -X POST "$BASE/api/ingesta/esp32" -H "X-Ingest-Token: $ING" -H 'Content-Type: application/json' -d "$1"; }
+pedir_claves() {
+  read -p "Usuario lider: " LU; read -s -p "Clave de $LU: " LC; echo
+  read -p "Usuario administrador: " AU; read -s -p "Clave de $AU: " AC; echo
+}
+curl -s "$BASE/api/estado"; echo
+pedir_claves
+```
+
+Evidencia:
+
+![IMG-06: Preparación de los datos de prueba: terminal con las funciones cargadas, el estado del sistema y las preguntas de usuario y clave.](imagenes/cp-api_preparacion-datos-de-prueba.jpg)
+*IMG-06. Preparación de los datos de prueba: terminal con las funciones cargadas, el estado del sistema y las preguntas de usuario y clave.*
+
+**Comando 4: datos de prueba.** El administrador crea la cuenta de empleado `prueba-api`, y el backend crea junto con la cuenta su fuente `web_app_prueba-api`. Después la cuenta inicia sesión con su clave temporal y la cambia por una clave nueva, y se registra el dispositivo `esp32_prueba_api` a nombre de esa cuenta. El comando guarda en `T_LOGIN` la hora del último inicio de sesión, que CP-API-03 usa para calcular su espera, y guarda el token de ingesta en una variable sin mostrarlo en la pantalla.
+
+```bash
+echo "=== Prueba 8: datos de prueba ==="
+iniciar "$AU" "$AC" >/dev/null; AT=$(token_de)
+iniciar "$LU" "$LC" >/dev/null; LT=$(token_de)
+c=$(pedir -X POST "$BASE/api/usuarios" -H "Authorization: Bearer $AT" -H 'Content-Type: application/json' -d '{"username":"prueba-api","full_name":"Cuenta de prueba de la API","rol":"empleado"}')
+ver DATOS 201 "$c" "El administrador crea el empleado de prueba"
+TMP=$(sed -n 's/.*"clave_temporal":"\([^"]*\)".*/\1/p' "$R")
+iniciar prueba-api "$TMP" >/dev/null; PT=$(token_de); T_LOGIN=$(date +%s)
+CLAVE_PRUEBA="Prueba-api-$(date +%s)-segura"
+c=$(pedir -X POST "$BASE/api/cambiar-clave" -H "Authorization: Bearer $PT" -H 'Content-Type: application/json' -d "{\"clave_actual\":\"$TMP\",\"clave_nueva\":\"$CLAVE_PRUEBA\"}"); PT=$(token_de)
+ver DATOS 200 "$c" "El empleado de prueba cambia su clave temporal"
+ING=$(docker exec backend printenv INGEST_TOKEN)
+sql <<'SQL'
+INSERT INTO data_sources (user_id, source_type, identifier, description)
+SELECT id, 'esp32', 'esp32_prueba_api', 'Dispositivo de prueba de la API' FROM users WHERE username = 'prueba-api';
+SELECT u.id, u.username, u.team_id AS equipo, ds.source_type AS fuente, ds.identifier AS identificador
+FROM users u JOIN data_sources ds ON ds.user_id = u.id WHERE u.username = 'prueba-api' ORDER BY ds.id;
+SQL
+```
+
+Las dos comprobaciones salen `OK`, porque el administrador crea la cuenta (201) y la cuenta cambia su clave temporal (200). La tabla muestra la cuenta `prueba-api` con el id 8, sin equipo, y sus dos fuentes, `web_app_prueba-api` y `esp32_prueba_api`.
+
+Evidencia:
+
+![IMG-07: Datos de prueba: cuenta prueba-api y dispositivo esp32_prueba_api creados.](imagenes/cp-api_datos-de-prueba.jpg)
+*IMG-07. Datos de prueba: cuenta `prueba-api` y dispositivo `esp32_prueba_api` creados.*
 
 ---
 
@@ -578,7 +629,7 @@ Se ejecuta junto con CP-API-01 en la **Prueba 1** (ver el comando en [CP-API-01]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RNF-03 | Pendiente |
+| Backend y APIs | RNF-03 | Ejecutada |
 
 **Descripción de la prueba:** Verificar la protección contra intentos repetidos de adivinar la clave.
 
@@ -588,9 +639,24 @@ Se ejecuta junto con CP-API-01 en la **Prueba 1** (ver el comando en [CP-API-01]
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comando (bucle de 11 intentos fallidos desde la misma IP en menos de 15 min, por ejemplo con `curl`) y captura.*
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con los datos de prueba preparados como se indica en [Preparación de los datos de prueba](#preparacion-datos-de-prueba). El límite de 10 inicios de sesión cada 15 minutos por IP ya contó los inicios de sesión de esa preparación, así que el bloque calcula cuántos segundos faltan para que pasen 15 minutos desde el último de ellos, que quedó guardado en `T_LOGIN`, y espera ese tiempo. Después hace 11 intentos con un usuario que no existe. Mientras se ejecuta la prueba, nadie debe iniciar sesión desde la misma IP, porque esos inicios de sesión también se cuentan en el límite.
 
-**Resultado obtenido y evidencia:** Se espera: 10 respuestas 401 y la undécima 429. *Pendiente de agregar: captura.*
+```bash
+echo "=== Prueba 16: CP-API-03 ==="
+ESPERA=$(( T_LOGIN + 905 - $(date +%s) )); if [ "$ESPERA" -gt 0 ]; then echo "Esperando $ESPERA s para que pasen 15 minutos desde el ultimo inicio de sesion..."; sleep "$ESPERA"; fi
+CODIGOS=""; for i in $(seq 1 11); do CODIGOS="$CODIGOS $(iniciar "usuario-cp-api-03" "clave-incorrecta-$i")"; done
+echo "Codigos de los 11 intentos:$CODIGOS"
+ver CP-API-03 10 "$(echo $CODIGOS | tr ' ' '\n' | head -10 | grep -c '^401$')" "Intentos 1 a 10 responden 401"
+ver CP-API-03 429 "$(echo $CODIGOS | awk '{print $NF}')" "Intento 11"
+echo "  $(cat "$R")"
+```
+
+**Resultado obtenido y evidencia:** **2 de 2 OK**. El bloque esperó 453 s y después hizo los 11 intentos. Los intentos 1 a 10 recibieron 401 y el intento 11 recibió 429 con el mensaje «Demasiados intentos de inicio de sesion. Espere unos minutos e intente de nuevo.».
+
+**Evidencia:**
+
+![IMG-08: El intento 11 de inicio de sesión recibe 429 (CP-API-03).](imagenes/cp-api-03_limite-de-inicio-de-sesion.jpg)
+*IMG-08. El intento 11 de inicio de sesión recibe 429 (CP-API-03).*
 
 ---
 
@@ -609,7 +675,7 @@ Se ejecuta junto con CP-API-01 en la **Prueba 1** (ver el comando en [CP-API-01]
 
 **Cómo se ejecuta:**
 
-Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno). **Prueba 2**.
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno).
 
 ```bash
 c=$(pedir "$BASE/api/organizacion"); ver CP-API-04 401 "$c" "Sin token"; echo "  $(cat "$R")"
@@ -626,8 +692,8 @@ c=$(pedir "$BASE/api/organizacion" -H "Authorization: Bearer $GT"); ver CP-API-0
 
 **Evidencia:**
 
-![IMG-08: Prueba 2: sin token, token alterado y token vencido responden 401 (CP-API-04).](imagenes/cp-api-04_acceso-sin-sesion.jpg)
-*IMG-08. Prueba 2: sin token, token alterado y token vencido responden 401 (CP-API-04).*
+![IMG-09: Sin token, token alterado y token vencido responden 401 (CP-API-04).](imagenes/cp-api-04_acceso-sin-sesion.jpg)
+*IMG-09. Sin token, token alterado y token vencido responden 401 (CP-API-04).*
 
 ---
 
@@ -646,7 +712,7 @@ c=$(pedir "$BASE/api/organizacion" -H "Authorization: Bearer $GT"); ver CP-API-0
 
 **Cómo se ejecuta:**
 
-Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno). **Prueba 4** (cubre CP-API-05 y CP-API-06). Crea la cuenta `prueba-cp05`, que se borra en la limpieza.
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno). El comando cubre CP-API-05 y CP-API-06. Crea la cuenta `prueba-cp05`, que se borra en la limpieza.
 
 ```bash
 iniciar "$AU" "$AC" >/dev/null; AT=$(token_de)
@@ -670,8 +736,8 @@ c=$(pedir "$BASE/api/equipo" -H "Authorization: Bearer $NT"); ver CP-API-06 200 
 
 **Evidencia:**
 
-![IMG-10: Prueba 4: clave temporal y política de claves (CP-API-05, CP-API-06).](imagenes/cp-api-05-06_clave-temporal.jpg)
-*IMG-10. Prueba 4: clave temporal y política de claves (CP-API-05, CP-API-06).*
+![IMG-10: Clave temporal y política de claves (CP-API-05, CP-API-06).](imagenes/cp-api-05-06_clave-temporal.jpg)
+*IMG-10. Clave temporal y política de claves (CP-API-05, CP-API-06).*
 
 ---
 
@@ -690,14 +756,14 @@ c=$(pedir "$BASE/api/equipo" -H "Authorization: Bearer $NT"); ver CP-API-06 200 
 
 **Cómo se ejecuta:**
 
-Se ejecuta junto con CP-API-05 en la **Prueba 4** (ver el comando en [CP-API-05](#cp-api-05)).
+Se ejecuta junto con CP-API-05 (ver el comando en [CP-API-05](#cp-api-05)).
 
-**Resultado obtenido y evidencia:** **5 de 5 comprobaciones OK**: la clave nueva se rechaza con 400 cuando tiene menos de 12 caracteres, cuando contiene «password» y cuando repite un solo carácter; con una clave que cumple la política responde 200 y la cuenta ya puede usar el sistema. (Prueba 4 completa: 9 de 9 OK.)
+**Resultado obtenido y evidencia:** **5 de 5 comprobaciones OK**: la clave nueva se rechaza con 400 cuando tiene menos de 12 caracteres, cuando contiene «password» y cuando repite un solo carácter; con una clave que cumple la política responde 200 y la cuenta ya puede usar el sistema. (Entre CP-API-05 y CP-API-06 hay 9 de 9 OK.)
 
 **Evidencia:**
 
-![IMG-10: Prueba 4: clave temporal y política de claves (CP-API-05, CP-API-06).](imagenes/cp-api-05-06_clave-temporal.jpg)
-*IMG-10. Prueba 4: clave temporal y política de claves (CP-API-05, CP-API-06).*
+![IMG-10: Clave temporal y política de claves (CP-API-05, CP-API-06).](imagenes/cp-api-05-06_clave-temporal.jpg)
+*IMG-10. Clave temporal y política de claves (CP-API-05, CP-API-06).*
 
 ---
 
@@ -716,7 +782,7 @@ Se ejecuta junto con CP-API-05 en la **Prueba 4** (ver el comando en [CP-API-05]
 
 **Cómo se ejecuta:**
 
-Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno). **Prueba 3**.
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno).
 
 ```bash
 iniciar "$EU" "$EC" >/dev/null; ET=$(token_de)
@@ -732,8 +798,8 @@ c=$(pedir "$BASE/api/equipo" -H "Authorization: Bearer $LT"); ver CP-API-07 200 
 
 **Evidencia:**
 
-![IMG-09: Prueba 3: cada rol solo entra a sus rutas (CP-API-07).](imagenes/cp-api-07_roles.jpg)
-*IMG-09. Prueba 3: cada rol solo entra a sus rutas (CP-API-07).*
+![IMG-11: Cada rol solo entra a sus rutas (CP-API-07).](imagenes/cp-api-07_roles.jpg)
+*IMG-11. Cada rol solo entra a sus rutas (CP-API-07).*
 
 ---
 
@@ -742,7 +808,7 @@ c=$(pedir "$BASE/api/equipo" -H "Authorization: Bearer $LT"); ver CP-API-07 200 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-12 | Pendiente |
+| Backend y APIs | RF-12 | Ejecutada |
 
 **Descripción de la prueba:** Verificar la visibilidad por jerarquía del líder.
 
@@ -752,9 +818,22 @@ c=$(pedir "$BASE/api/equipo" -H "Authorization: Bearer $LT"); ver CP-API-07 200 
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comando (`GET /api/equipo/integrantes/:id/analitica` con token de líder y el id de una persona de otro equipo) y captura.*
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con los datos de prueba preparados como se indica en [Preparación de los datos de prueba](#preparacion-datos-de-prueba). El líder pide el detalle de analítica de `prueba-api`, que no pertenece a su equipo. Como control, el líder pide el detalle del primer integrante de su propio equipo.
 
-**Resultado obtenido y evidencia:** Se espera 404 sin datos. *Pendiente de agregar: captura.*
+```bash
+echo "=== Prueba 9: CP-API-08 ==="
+PID=$(echo "SELECT id FROM users WHERE username = 'prueba-api';" | sql -t -A)
+MID=$(echo "SELECT u.id FROM users u JOIN teams t ON t.id = u.team_id JOIN users l ON l.id = t.leader_id WHERE l.username = '$LU' ORDER BY u.id LIMIT 1;" | sql -t -A)
+c=$(pedir "$BASE/api/equipo/integrantes/$PID/analitica" -H "Authorization: Bearer $LT"); ver CP-API-08 404 "$c" "Lider pide a una persona que no es de su equipo"; echo "  $(cat "$R")"
+c=$(pedir "$BASE/api/equipo/integrantes/$MID/analitica" -H "Authorization: Bearer $LT"); ver CP-API-08 200 "$c" "Control: lider pide a un integrante de su equipo"
+```
+
+**Resultado obtenido y evidencia:** **2 de 2 OK**. Cuando el líder pide el detalle de `prueba-api`, el backend responde 404 con el mensaje «La persona no pertenece a su equipo» y no entrega ningún dato de esa persona. El control, con un integrante del equipo del líder, responde 200, así que el 404 se debe a la verificación del equipo y no a un error de la ruta.
+
+**Evidencia:**
+
+![IMG-12: El líder recibe 404 cuando pide a una persona de otro equipo (CP-API-08).](imagenes/cp-api-08_persona-de-otro-equipo.jpg)
+*IMG-12. El líder recibe 404 cuando pide a una persona de otro equipo (CP-API-08).*
 
 ---
 
@@ -773,7 +852,7 @@ c=$(pedir "$BASE/api/equipo" -H "Authorization: Bearer $LT"); ver CP-API-07 200 
 
 **Cómo se ejecuta:**
 
-Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno). **Prueba 5** (cubre CP-API-09 y CP-API-10). Usa el token de ingesta leído del contenedor sin mostrarlo.
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno). El comando cubre CP-API-09 y CP-API-10. Usa el token de ingesta leído del contenedor sin mostrarlo.
 
 ```bash
 L='{"dispositivo":"esp32_prueba","temperatura":24.5,"humedad":50,"ruido_raw":40}'
@@ -793,8 +872,8 @@ c=$(mal 'esto no es JSON'); ver CP-API-10 400 "$c" "Cuerpo que no es JSON"
 
 **Evidencia:**
 
-![IMG-11: Prueba 5: ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).](imagenes/cp-api-09-10_ingesta-protegida.jpg)
-*IMG-11. Prueba 5: ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).*
+![IMG-13: Ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).](imagenes/cp-api-09-10_ingesta-protegida.jpg)
+*IMG-13. Ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).*
 
 ---
 
@@ -813,14 +892,14 @@ c=$(mal 'esto no es JSON'); ver CP-API-10 400 "$c" "Cuerpo que no es JSON"
 
 **Cómo se ejecuta:**
 
-Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09](#cp-api-09)).
+Se ejecuta junto con CP-API-09 (ver el comando en [CP-API-09](#cp-api-09)).
 
-**Resultado obtenido y evidencia:** **4 de 4 OK**: la ruta del ESP32 responde 400 cuando falta la temperatura, cuando la temperatura viene como texto, cuando falta el identificador del dispositivo y cuando el cuerpo no es JSON. (Prueba 5 completa: 8 de 8 OK.)
+**Resultado obtenido y evidencia:** **4 de 4 OK**: la ruta del ESP32 responde 400 cuando falta la temperatura, cuando la temperatura viene como texto, cuando falta el identificador del dispositivo y cuando el cuerpo no es JSON. (Entre CP-API-09 y CP-API-10 hay 8 de 8 OK.)
 
 **Evidencia:**
 
-![IMG-11: Prueba 5: ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).](imagenes/cp-api-09-10_ingesta-protegida.jpg)
-*IMG-11. Prueba 5: ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).*
+![IMG-13: Ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).](imagenes/cp-api-09-10_ingesta-protegida.jpg)
+*IMG-13. Ingesta protegida (401) y validada (400) (CP-API-09, CP-API-10).*
 
 ---
 
@@ -829,7 +908,7 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.2, RF-02 | Pendiente |
+| Backend y APIs | RF-01.2, RF-02 | Ejecutada (brecha confirmada) |
 
 **Descripción de la prueba:** Verificar que no se guarden valores imposibles.
 
@@ -839,9 +918,29 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comando (`POST /api/ingesta/esp32` con temperatura 150 y humedad 120) y captura.*
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con los datos de prueba preparados como se indica en [Preparación de los datos de prueba](#preparacion-datos-de-prueba). El comando cubre CP-API-11, CP-API-12, CP-API-15 y CP-API-21. Se envían por HTTP cuatro lecturas con el token de ingesta. La primera es una lectura válida del dispositivo de prueba, la segunda tiene una temperatura de 150 °C y una humedad de 120 %, la tercera viene de un dispositivo que no está registrado y la cuarta se envía con el tipo de contenido `text/plain`. La consulta del final muestra las lecturas que quedaron guardadas y comprueba que no existe una fuente para el dispositivo no registrado.
 
-**Resultado obtenido y evidencia:** Se espera que falle (defecto probable: el validador solo exige valores numéricos). *Pendiente de agregar: captura.*
+```bash
+echo "=== Prueba 13: CP-API-15, CP-API-11, CP-API-12 y CP-API-21 ==="
+c=$(lectura '{"dispositivo":"esp32_prueba_api","lectura_id":1,"temperatura":25,"humedad":50,"ruido_raw":85.0}'); ver CP-API-15 200 "$c" "Lectura valida de un dispositivo registrado"; echo "  $(cat "$R")"
+c=$(lectura '{"dispositivo":"esp32_prueba_api","lectura_id":2,"temperatura":150,"humedad":120,"ruido_raw":40}'); ver CP-API-11 400 "$c" "Temperatura 150 y humedad 120 (defecto probable)"; echo "  $(cat "$R")"
+c=$(lectura '{"dispositivo":"esp32_no_registrado","lectura_id":3,"temperatura":25,"humedad":50,"ruido_raw":40}'); ver CP-API-12 404 "$c" "Lectura de un dispositivo sin fuente registrada"; echo "  $(cat "$R")"
+c=$(pedir -X POST "$BASE/api/ingesta/esp32" -H "X-Ingest-Token: $ING" -H 'Content-Type: text/plain' -d '{"dispositivo":"esp32_prueba_api","lectura_id":4,"temperatura":25,"humedad":50,"ruido_raw":40}'); ver CP-API-21 415 "$c" "Lectura enviada como text/plain"; echo "  $(cat "$R")"
+sql <<'SQL'
+SELECT to_char(e.time AT TIME ZONE 'UTC', 'YYYY-MM-DD HH24:MI:SS') AS hora_utc, u.username AS persona,
+ds.identifier AS dispositivo, e.event_type AS tipo, e.payload::text AS contenido
+FROM events e JOIN data_sources ds ON ds.id = e.source_id JOIN users u ON u.id = ds.user_id
+WHERE ds.identifier = 'esp32_prueba_api' ORDER BY e.id;
+SELECT count(*) AS fuentes_de_esp32_no_registrado FROM data_sources WHERE identifier = 'esp32_no_registrado';
+SQL
+```
+
+**Resultado obtenido y evidencia:** **FALLA esperada (brecha confirmada).** Se esperaba 400 y el backend respondió 200. La lectura con 150 °C y 120 % quedó guardada como el evento 9094, y la consulta del final la muestra en la base de datos. La validación de la ruta del ESP32 solo comprueba que la temperatura, la humedad y el ruido sean números, y no comprueba que estén dentro de un rango físico posible. Queda pendiente de corregir. Las otras tres comprobaciones del mismo comando salen `OK` (ver [CP-API-12](#cp-api-12), [CP-API-15](#cp-api-15) y [CP-API-21](#cp-api-21)).
+
+**Evidencia:**
+
+![IMG-14: Lecturas del ESP32 por HTTP, con la FALLA esperada en CP-API-11 (CP-API-11, CP-API-12, CP-API-15, CP-API-21).](imagenes/cp-api-11-12-15-21_lecturas-esp32.jpg)
+*IMG-14. Lecturas del ESP32 por HTTP, con la FALLA esperada en CP-API-11 (CP-API-11, CP-API-12, CP-API-15, CP-API-21).*
 
 ---
 
@@ -850,7 +949,7 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.2 | Pendiente |
+| Backend y APIs | RF-01.2 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que no se guarden lecturas que no se pueden asignar a una persona.
 
@@ -860,9 +959,14 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comando (lectura válida con un `dispositivo` sin fuente registrada) y captura.* (El caso está en la lista de la presentación pero no había captura asociada.)
+Se ejecuta junto con CP-API-11 (ver el comando en [CP-API-11](#cp-api-11)). La lectura usa el dispositivo `esp32_no_registrado`.
 
-**Resultado obtenido y evidencia:** Se espera 404 y ningún evento guardado. *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** **OK**. El backend responde 404 con el mensaje «Dispositivo 'esp32_no_registrado' sin fuente registrada». La consulta del final muestra que no existe ninguna fuente con el identificador `esp32_no_registrado`, así que ningún evento pudo quedar guardado a nombre de ese dispositivo.
+
+**Evidencia:**
+
+![IMG-14: Lecturas del ESP32 por HTTP, con la FALLA esperada en CP-API-11 (CP-API-11, CP-API-12, CP-API-15, CP-API-21).](imagenes/cp-api-11-12-15-21_lecturas-esp32.jpg)
+*IMG-14. Lecturas del ESP32 por HTTP, con la FALLA esperada en CP-API-11 (CP-API-11, CP-API-12, CP-API-15, CP-API-21).*
 
 ---
 
@@ -871,7 +975,7 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.7 | Pendiente |
+| Backend y APIs | RF-01.7 | Ejecutada |
 
 **Descripción de la prueba:** Verificar la escala de 1 a 5.
 
@@ -881,9 +985,24 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comando (`POST /api/encuesta-diaria` con valores 7 y 2.5) y captura.*
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con los datos de prueba preparados como se indica en [Preparación de los datos de prueba](#preparacion-datos-de-prueba). `prueba-api` envía una encuesta con satisfacción 7 y otra con fatiga 2.5, y se cuentan las encuestas guardadas antes y después.
 
-**Resultado obtenido y evidencia:** Se espera 400 indicando el campo con error. *Pendiente de agregar: captura.*
+```bash
+echo "=== Prueba 10: CP-API-13 ==="
+WEB=$(echo "SELECT id FROM data_sources WHERE identifier = 'web_app_prueba-api';" | sql -t -A)
+ANTES=$(echo "SELECT count(*) FROM events WHERE source_id = $WEB AND event_type = 'daily_survey';" | sql -t -A)
+c=$(pedir -X POST "$BASE/api/encuesta-diaria" -H "Authorization: Bearer $PT" -H 'Content-Type: application/json' -d '{"satisfaction_level":7,"tools_perception":4,"fatigue_level":2,"concentration_perception":4}'); ver CP-API-13 400 "$c" "Satisfaccion con valor 7, fuera de la escala"; echo "  $(cat "$R")"
+c=$(pedir -X POST "$BASE/api/encuesta-diaria" -H "Authorization: Bearer $PT" -H 'Content-Type: application/json' -d '{"satisfaction_level":4,"tools_perception":4,"fatigue_level":2.5,"concentration_perception":4}'); ver CP-API-13 400 "$c" "Fatiga con valor 2.5, no es un numero entero"; echo "  $(cat "$R")"
+DESPUES=$(echo "SELECT count(*) FROM events WHERE source_id = $WEB AND event_type = 'daily_survey';" | sql -t -A)
+ver CP-API-13 igual "$([ "$ANTES" = "$DESPUES" ] && echo igual || echo distinto)" "Encuestas guardadas antes ($ANTES) y despues ($DESPUES)"
+```
+
+**Resultado obtenido y evidencia:** **3 de 3 OK**. La encuesta con satisfacción 7 recibe 400 con el mensaje «El campo "satisfaction_level" debe ser un entero entre 1 y 5.», y la encuesta con fatiga 2.5 recibe 400 con el mensaje «El campo "fatigue_level" debe ser un entero entre 1 y 5.». Cada respuesta indica el campo con error, y `prueba-api` tiene 0 encuestas guardadas antes y 0 después de los dos intentos.
+
+**Evidencia:**
+
+![IMG-15: Las encuestas con valores fuera de la escala reciben 400 (CP-API-13).](imagenes/cp-api-13_microencuesta-fuera-de-escala.jpg)
+*IMG-15. Las encuestas con valores fuera de la escala reciben 400 (CP-API-13).*
 
 ---
 
@@ -892,7 +1011,7 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-13 | Pendiente |
+| Backend y APIs | RF-13 | Ejecutada |
 
 **Descripción de la prueba:** Verificar la validación de los umbrales del empleado.
 
@@ -902,9 +1021,23 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comando (`PUT /api/umbrales` con mínimo mayor que máximo y humedad máxima 150) y captura.*
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con los datos de prueba preparados como se indica en [Preparación de los datos de prueba](#preparacion-datos-de-prueba). `prueba-api` intenta guardar una temperatura mínima mayor que la máxima y una humedad máxima de 150 %, y se comparan los umbrales que devuelve `GET /api/umbrales` antes y después de los dos intentos.
 
-**Resultado obtenido y evidencia:** Se espera 400 con los umbrales anteriores sin cambios. *Pendiente de agregar: captura.*
+```bash
+echo "=== Prueba 11: CP-API-14 ==="
+pedir "$BASE/api/umbrales" -H "Authorization: Bearer $PT" >/dev/null; U1=$(cat "$R"); echo "Umbrales antes:   $U1"
+c=$(pedir -X PUT "$BASE/api/umbrales" -H "Authorization: Bearer $PT" -H 'Content-Type: application/json' -d '{"temperatura_c":{"min":26,"max":20},"humedad_pct":{"min":30,"max":60},"ruido_db":{"min":0,"max":55}}'); ver CP-API-14 400 "$c" "Temperatura con minimo mayor que el maximo"; echo "  $(cat "$R")"
+c=$(pedir -X PUT "$BASE/api/umbrales" -H "Authorization: Bearer $PT" -H 'Content-Type: application/json' -d '{"temperatura_c":{"min":20,"max":26},"humedad_pct":{"min":30,"max":150},"ruido_db":{"min":0,"max":55}}'); ver CP-API-14 400 "$c" "Humedad maxima de 150 %"; echo "  $(cat "$R")"
+pedir "$BASE/api/umbrales" -H "Authorization: Bearer $PT" >/dev/null; U2=$(cat "$R"); echo "Umbrales despues: $U2"
+ver CP-API-14 igual "$([ "$U1" = "$U2" ] && echo igual || echo distinto)" "Umbrales antes y despues de los dos intentos"
+```
+
+**Resultado obtenido y evidencia:** **3 de 3 OK**. El intento con la temperatura mínima mayor que la máxima recibe 400 con el mensaje «En "temperatura_c" el minimo no puede superar al maximo.», y el intento con la humedad máxima de 150 % recibe 400 con el mensaje «"humedad_pct.max" debe ser un numero entre 0 y 100.». Los umbrales son iguales antes y después de los dos intentos, con la temperatura entre 20 y 26 °C, la humedad entre 30 y 60 % y el ruido entre 0 y 55 dB.
+
+**Evidencia:**
+
+![IMG-16: Los umbrales imposibles reciben 400 y los umbrales anteriores no cambian (CP-API-14).](imagenes/cp-api-14_umbrales-imposibles.jpg)
+*IMG-16. Los umbrales imposibles reciben 400 y los umbrales anteriores no cambian (CP-API-14).*
 
 ---
 
@@ -913,7 +1046,7 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.2, RF-02 | Pendiente |
+| Backend y APIs | RF-01.2, RF-02 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que una lectura correcta quede almacenada.
 
@@ -923,9 +1056,14 @@ Se ejecuta junto con CP-API-09 en la **Prueba 5** (ver el comando en [CP-API-09]
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comando (`POST /api/ingesta/esp32` con dispositivo registrado, temperatura, humedad y ruido) y consulta SQL del evento guardado.*
+Se ejecuta junto con CP-API-11 (ver el comando en [CP-API-11](#cp-api-11)). Es la primera lectura del bloque, del dispositivo `esp32_prueba_api`, con temperatura 25, humedad 50 y `ruido_raw` 85.0.
 
-**Resultado obtenido y evidencia:** Se espera 200 y un evento asignado a la persona. *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** **OK**. El backend responde 200 y guarda el evento 9093, de tipo `ambiental_reading`, a nombre de `prueba-api`, con la hora `2026-12-02T23:56:21.697Z` en UTC y con la temperatura y la humedad que se enviaron. El ruido quedó guardado como 31.2 aunque se envió 85.0, y ese valor confirma la brecha [CP-INT-04](#cp-int-04), porque el backend convierte el ruido como si fuera un valor crudo de 0 a 4095 y no un valor que ya está en decibeles.
+
+**Evidencia:**
+
+![IMG-14: Lecturas del ESP32 por HTTP, con la FALLA esperada en CP-API-11 (CP-API-11, CP-API-12, CP-API-15, CP-API-21).](imagenes/cp-api-11-12-15-21_lecturas-esp32.jpg)
+*IMG-14. Lecturas del ESP32 por HTTP, con la FALLA esperada en CP-API-11 (CP-API-11, CP-API-12, CP-API-15, CP-API-21).*
 
 ---
 
@@ -985,11 +1123,11 @@ No se guarda el mensaje del commit, el título del PR ni el código: solo hash c
 ![IMG-17: Consulta 3: últimos 15 eventos de GitHub guardados.](imagenes/cp-api-16_bd-consulta3_solo-github.jpg)
 *IMG-17. Consulta 3: últimos 15 eventos de GitHub guardados.*
 
-![IMG-15: Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.](imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg)
-*IMG-15. Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.*
+![IMG-18: Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.](imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg)
+*IMG-18. Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.*
 
-![IMG-16: Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.](imagenes/cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg)
-*IMG-16. Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.*
+![IMG-19: Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.](imagenes/cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg)
+*IMG-19. Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.*
 
 ---
 
@@ -998,7 +1136,7 @@ No se guarda el mensaje del commit, el título del PR ni el código: solo hash c
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.3 | Pendiente |
+| Backend y APIs | RF-01.3 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que no se asigne actividad a una persona equivocada.
 
@@ -1008,9 +1146,24 @@ No se guarda el mensaje del commit, el título del PR ni el código: solo hash c
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comando (aviso firmado de una cuenta de GitHub no vinculada). El comando de apoyo `docker logs backend --since 5m 2>&1 | grep "ignorado"` sirve para confirmar el descarte.*
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con los datos de prueba preparados como se indica en [Preparación de los datos de prueba](#preparacion-datos-de-prueba). Se envía al backend un aviso de un pull request integrado por la cuenta `cuenta-sin-vincular-cp17`, que no está registrada en `data_sources`. El aviso se firma con la misma clave que usa el webhook de GitHub, y la firma se calcula dentro del contenedor del backend, así que la clave del webhook no pasa por la terminal. Después se busca en el registro del backend la línea que indica que el aviso se ignoró.
 
-**Resultado obtenido y evidencia:** Se espera 200 con cero eventos guardados. *Pendiente de agregar: captura.*
+```bash
+echo "=== Prueba 14: CP-API-17 ==="
+CUERPO='{"action":"closed","pull_request":{"number":901,"merged":true,"user":{"login":"cuenta-sin-vincular-cp17"},"additions":5,"deletions":1,"changed_files":1,"updated_at":"2026-12-02T15:00:00Z"},"sender":{"login":"cuenta-sin-vincular-cp17"}}'
+FIRMA=$(docker exec -e CUERPO="$CUERPO" backend node -e 'process.stdout.write("sha256="+require("crypto").createHmac("sha256",process.env.GITHUB_WEBHOOK_SECRET).update(process.env.CUERPO).digest("hex"))')
+c=$(pedir -X POST "$BASE/api/ingesta/github" -H 'X-GitHub-Event: pull_request' -H "X-Hub-Signature-256: $FIRMA" -H 'Content-Type: application/json' --data-binary "$CUERPO"); ver CP-API-17 200 "$c" "Aviso firmado de una cuenta de GitHub sin vincular"; echo "  $(cat "$R")"
+ver CP-API-17 0 "$(sed -n 's/.*"guardados":\([0-9]*\).*/\1/p' "$R")" "Eventos guardados"
+docker logs backend --since 2m 2>&1 | grep "cuenta-sin-vincular-cp17"
+echo "SELECT count(*) AS fuentes_de_la_cuenta FROM data_sources WHERE identifier = 'cuenta-sin-vincular-cp17';" | sql
+```
+
+**Resultado obtenido y evidencia:** **2 de 2 OK**. El backend responde 200 con `{"ok":true,"guardados":0}`, así que acepta el aviso porque la firma es válida, pero no guarda ningún evento. El registro del backend muestra la línea «Aviso de github ignorado: 'cuenta-sin-vincular-cp17' sin data_source.», y la consulta muestra que no existe ninguna fuente con esa cuenta.
+
+**Evidencia:**
+
+![IMG-20: El aviso de una cuenta de GitHub sin vincular se ignora (CP-API-17).](imagenes/cp-api-17_github-sin-vincular.jpg)
+*IMG-20. El aviso de una cuenta de GitHub sin vincular se ignora (CP-API-17).*
 
 ---
 
@@ -1059,8 +1212,8 @@ Limitación conocida: SCRUM-9 se creó sin puntos y los 15 puntos aparecen en el
 
 **Evidencia:**
 
-![IMG-18: Consulta 4: últimos 10 eventos de Jira guardados.](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg)
-*IMG-18. Consulta 4: últimos 10 eventos de Jira guardados.*
+![IMG-21: Consulta 4: últimos 10 eventos de Jira guardados.](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg)
+*IMG-21. Consulta 4: últimos 10 eventos de Jira guardados.*
 
 ---
 
@@ -1069,7 +1222,7 @@ Limitación conocida: SCRUM-9 se creó sin puntos y los 15 puntos aparecen en el
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.1, RF-01.7 | Ejecutada parcialmente |
+| Backend y APIs | RF-01.1, RF-01.7 | Ejecutada |
 
 **Descripción de la prueba:** Verificar el registro de lo que reporta el empleado.
 
@@ -1079,16 +1232,37 @@ Limitación conocida: SCRUM-9 se creó sin puntos y los 15 puntos aparecen en el
 
 **Cómo se ejecuta:**
 
-Con la cuenta del Empleado, iniciar y cerrar la jornada y responder la microencuesta desde la vista «Mi entorno». Luego, con la cuenta del Líder, abrir la tarjeta «Últimos registros», elegir a la persona y el tipo de dato «Horas de inicio y finalización» y comprobar que cada jornada aparece con su inicio y su finalización. *Pendiente de agregar: comandos `curl` con los códigos de respuesta y la consulta de la microencuesta.*
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con los datos de prueba preparados como se indica en [Preparación de los datos de prueba](#preparacion-datos-de-prueba). `prueba-api` inicia la jornada, responde la encuesta del día con valores válidos y, 5 segundos después, finaliza la jornada. La consulta del final muestra los eventos que quedaron guardados en la base de datos.
 
-**Resultado obtenido y evidencia:** Las jornadas de Elena Castro quedaron guardadas a su nombre, cada una con su hora de inicio y de finalización; por ejemplo, la del 18/11/2026 empezó a las 10:20:55 y terminó a las 11:02:13. Esto evidencia el registro del inicio y del fin de la jornada. **Falta** evidenciar la microencuesta guardada y los códigos de respuesta 200.
+```bash
+echo "=== Prueba 12: CP-API-19 ==="
+c=$(pedir -X POST "$BASE/api/jornada/iniciar" -H "Authorization: Bearer $PT"); ver CP-API-19 200 "$c" "Inicio de la jornada"; echo "  $(cat "$R")"
+c=$(pedir -X POST "$BASE/api/encuesta-diaria" -H "Authorization: Bearer $PT" -H 'Content-Type: application/json' -d '{"satisfaction_level":4,"tools_perception":4,"fatigue_level":2,"concentration_perception":4}'); ver CP-API-19 200 "$c" "Microencuesta diaria con valores validos"
+sleep 5
+c=$(pedir -X POST "$BASE/api/jornada/finalizar" -H "Authorization: Bearer $PT" -H 'Content-Type: application/json' -d "{\"end_time\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}"); ver CP-API-19 200 "$c" "Fin de la jornada"; echo "  $(cat "$R")"
+sql <<'SQL'
+SELECT to_char(e.time AT TIME ZONE 'America/Bogota', 'YYYY-MM-DD HH24:MI:SS') AS fecha_hora, u.username AS persona,
+e.event_type AS tipo, e.payload::text AS contenido
+FROM events e JOIN data_sources ds ON ds.id = e.source_id JOIN users u ON u.id = ds.user_id
+WHERE u.username = 'prueba-api' ORDER BY e.id;
+SQL
+```
+
+Las jornadas también se verifican en el frontend. Con la cuenta del Empleado, iniciar y cerrar la jornada y responder la microencuesta desde la vista «Mi entorno». Luego, con la cuenta del Líder, abrir la tarjeta «Últimos registros», elegir a la persona y el tipo de dato «Horas de inicio y finalización» y comprobar que cada jornada aparece con su inicio y su finalización.
+
+**Resultado obtenido y evidencia:** **3 de 3 OK**. El inicio de la jornada responde 200 con el estado «En curso» y la hora de inicio `2026-12-02T23:54:59.467Z`, la microencuesta responde 200 y el fin de la jornada responde 200 con el estado «Finalizada» y la hora de fin `2026-12-02T23:55:04Z`. La consulta muestra dos filas a nombre de `prueba-api`, con la fecha 2026-12-02 18:54:59 en hora de Colombia. La primera es la jornada (`working_session`), con la hora de inicio y la hora de fin, y la segunda es la encuesta (`daily_survey`), con satisfacción 4, percepción de las herramientas 4, fatiga 2 y concentración 4.
+
+En el frontend, las jornadas de Elena Castro quedaron guardadas a su nombre, cada una con su hora de inicio y de finalización; por ejemplo, la del 18/11/2026 empezó a las 10:20:55 y terminó a las 11:02:13. Esto evidencia el registro del inicio y del fin de la jornada.
 
 Observación a revisar: una jornada iniciada el 27/10/2026 a las 21:47:22 aparece finalizada el 8/11/2026 a las 22:51:48, es decir, casi 12 días después. Si es un dato de prueba no hay problema; si no, indica que el sistema no limita la duración de una jornada ni la cierra sola.
 
 **Evidencia:**
 
-![IMG-31: Tarjeta «Últimos registros»: horas de inicio y finalización de la jornada de Elena Castro (CP-API-19).](imagenes/cp-api-19_front-jornada-inicio-fin.png)
-*IMG-31. Tarjeta «Últimos registros»: horas de inicio y finalización de la jornada de Elena Castro (CP-API-19).*
+![IMG-22: Jornada y microencuesta guardadas a nombre de prueba-api (CP-API-19).](imagenes/cp-api-19_jornada-y-microencuesta.jpg)
+*IMG-22. Jornada y microencuesta guardadas a nombre de `prueba-api` (CP-API-19).*
+
+![IMG-23: Tarjeta «Últimos registros»: horas de inicio y finalización de la jornada de Elena Castro (CP-API-19).](imagenes/cp-api-19_front-jornada-inicio-fin.png)
+*IMG-23. Tarjeta «Últimos registros»: horas de inicio y finalización de la jornada de Elena Castro (CP-API-19).*
 
 ---
 
@@ -1107,7 +1281,7 @@ Observación a revisar: una jornada iniciada el 27/10/2026 a las 21:47:22 aparec
 
 **Cómo se ejecuta:**
 
-Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno). **Prueba 7**.
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno).
 
 ```bash
 MARCA=$(date -u +%Y-%m-%dT%H:%M:%SZ)
@@ -1125,8 +1299,8 @@ c=$(iniciar "$GU" "$GC"); ver CP-API-20 200 "$c" "El gerente sigue entrando con 
 
 **Evidencia:**
 
-![IMG-13: Prueba 7: conteos iguales antes y después del reinicio (CP-API-20).](imagenes/cp-api-20_persistencia-reinicio.jpg)
-*IMG-13. Prueba 7: conteos iguales antes y después del reinicio (CP-API-20).*
+![IMG-24: Conteos iguales antes y después del reinicio (CP-API-20).](imagenes/cp-api-20_persistencia-reinicio.jpg)
+*IMG-24. Conteos iguales antes y después del reinicio (CP-API-20).*
 
 ---
 
@@ -1135,7 +1309,7 @@ c=$(iniciar "$GU" "$GC"); ver CP-API-20 200 "$c" "El gerente sigue entrando con 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RNF-03 | Pendiente |
+| Backend y APIs | RNF-03 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que la ingesta solo acepte JSON.
 
@@ -1145,9 +1319,14 @@ c=$(iniciar "$GU" "$GC"); ver CP-API-20 200 "$c" "El gerente sigue entrando con 
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comando (`curl -X POST /api/ingesta/esp32 -H 'Content-Type: text/plain'`) y captura.*
+Se ejecuta junto con CP-API-11 (ver el comando en [CP-API-11](#cp-api-11)). Es la cuarta lectura del bloque, que tiene un cuerpo JSON válido del dispositivo `esp32_prueba_api` pero se envía con `Content-Type: text/plain`.
 
-**Resultado obtenido y evidencia:** Se espera 415. *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** **OK**. El backend responde 415 con el mensaje «Content-Type debe ser application/json». La consulta del final solo muestra las dos lecturas de CP-API-15 y CP-API-11, así que la lectura enviada como `text/plain` no quedó guardada.
+
+**Evidencia:**
+
+![IMG-14: Lecturas del ESP32 por HTTP, con la FALLA esperada en CP-API-11 (CP-API-11, CP-API-12, CP-API-15, CP-API-21).](imagenes/cp-api-11-12-15-21_lecturas-esp32.jpg)
+*IMG-14. Lecturas del ESP32 por HTTP, con la FALLA esperada en CP-API-11 (CP-API-11, CP-API-12, CP-API-15, CP-API-21).*
 
 ---
 
@@ -1156,7 +1335,7 @@ c=$(iniciar "$GU" "$GC"); ver CP-API-20 200 "$c" "El gerente sigue entrando con 
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RNF-03 | Pendiente |
+| Backend y APIs | RNF-03 | Ejecutada |
 
 **Descripción de la prueba:** Verificar la protección contra el envío masivo de lecturas.
 
@@ -1166,9 +1345,27 @@ c=$(iniciar "$GU" "$GC"); ver CP-API-20 200 "$c" "El gerente sigue entrando con 
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comando (bucle de 61 lecturas válidas en menos de 1 minuto) y captura.*
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con los datos de prueba preparados como se indica en [Preparación de los datos de prueba](#preparacion-datos-de-prueba). El bloque espera 65 segundos para que el conteo del límite de ingesta empiece en cero, porque los casos anteriores ya enviaron peticiones a la ingesta desde la misma IP, y el límite cuenta las peticiones de todas las rutas de la ingesta. Después envía 61 lecturas válidas seguidas del dispositivo `esp32_prueba_api` y cuenta los eventos nuevos en la base de datos.
 
-**Resultado obtenido y evidencia:** Se espera: 60 respuestas 200 y la 61 responde 429. *Pendiente de agregar: captura.*
+```bash
+echo "=== Prueba 15: CP-API-22 ==="
+echo "Esperando 65 s para que el limite de lecturas empiece en cero..."; sleep 65
+ANTES=$(echo "SELECT count(*) FROM events e JOIN data_sources ds ON ds.id = e.source_id WHERE ds.identifier = 'esp32_prueba_api';" | sql -t -A)
+CODIGOS=""; for i in $(seq 1 61); do CODIGOS="$CODIGOS $(lectura "{\"dispositivo\":\"esp32_prueba_api\",\"lectura_id\":$((100+i)),\"temperatura\":24,\"humedad\":50,\"ruido_raw\":40}")"; done
+echo "Codigos de las 61 lecturas:$CODIGOS"
+DESPUES=$(echo "SELECT count(*) FROM events e JOIN data_sources ds ON ds.id = e.source_id WHERE ds.identifier = 'esp32_prueba_api';" | sql -t -A)
+ver CP-API-22 60 "$(echo $CODIGOS | tr ' ' '\n' | head -60 | grep -c '^200$')" "Lecturas 1 a 60 aceptadas con 200"
+ver CP-API-22 429 "$(echo $CODIGOS | awk '{print $NF}')" "Lectura 61"
+echo "  $(cat "$R")"
+ver CP-API-22 60 "$((DESPUES - ANTES))" "Eventos nuevos en la base de datos"
+```
+
+**Resultado obtenido y evidencia:** **3 de 3 OK**. Las lecturas 1 a 60 recibieron 200 y la lectura 61 recibió 429 con el mensaje «Demasiadas lecturas en poco tiempo. Reduzca la frecuencia de envio.». En la base de datos quedaron exactamente 60 eventos nuevos, así que la lectura rechazada no se guardó.
+
+**Evidencia:**
+
+![IMG-25: La lectura 61 recibe 429 y se guardan 60 eventos (CP-API-22).](imagenes/cp-api-22_limite-de-ingesta.jpg)
+*IMG-25. La lectura 61 recibe 429 y se guardan 60 eventos (CP-API-22).*
 
 ---
 
@@ -1187,7 +1384,7 @@ c=$(iniciar "$GU" "$GC"); ver CP-API-20 200 "$c" "El gerente sigue entrando con 
 
 **Cómo se ejecuta:**
 
-Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno). **Prueba 6**. El evento se guarda con el tipo `prueba_cp_api_23` para que la analítica no lo use, y la limpieza lo borra.
+Terminal SSH del VPS (`workdynamics.duckdns.org`), con el entorno preparado como se indica en [Preparación del entorno](#preparacion-entorno). El evento se guarda con el tipo `prueba_cp_api_23` para que la analítica no lo use, y la limpieza lo borra.
 
 ```bash
 ID=$(echo "SELECT identifier FROM data_sources WHERE source_type='web_app' ORDER BY id LIMIT 1;" | sql -t -A)
@@ -1200,8 +1397,30 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 **Evidencia:**
 
-![IMG-12: Prueba 6: FALLA esperada, el evento con título y descripción quedó guardado (CP-API-23).](imagenes/cp-api-23_campos-no-permitidos.jpg)
-*IMG-12. Prueba 6: FALLA esperada, el evento con título y descripción quedó guardado (CP-API-23).*
+![IMG-26: FALLA esperada, el evento con título y descripción quedó guardado (CP-API-23).](imagenes/cp-api-23_campos-no-permitidos.jpg)
+*IMG-26. FALLA esperada, el evento con título y descripción quedó guardado (CP-API-23).*
+
+---
+
+### Limpieza al terminar las pruebas de backend
+<a id="limpieza-backend"></a>
+
+Después de CP-API-23 se borran la cuenta `prueba-cp05`, que crea CP-API-05, y el evento `prueba_cp_api_23`, que guarda CP-API-23. También se borran el archivo temporal y las variables con claves y tokens. Los dos conteos quedan en 0.
+
+```bash
+sql <<'SQL'
+DELETE FROM events WHERE event_type = 'prueba_cp_api_23';
+DELETE FROM users WHERE username = 'prueba-cp05';
+SELECT count(*) AS eventos_de_prueba FROM events WHERE event_type = 'prueba_cp_api_23';
+SELECT count(*) AS cuentas_de_prueba FROM users WHERE username = 'prueba-cp05';
+SQL
+rm -f "$R"; unset GC LC EC AC GT LT ET AT NT TMP ING VEN ALT
+```
+
+Evidencia:
+
+![IMG-27: Limpieza: los dos conteos de datos de prueba quedan en 0.](imagenes/cp-api_limpieza-datos-de-prueba.jpg)
+*IMG-27. Limpieza: los dos conteos de datos de prueba quedan en 0.*
 
 ---
 
@@ -1236,17 +1455,17 @@ Los datos son coherentes entre niveles: las 3 dimensiones críticas y las 2 pers
 
 **Evidencia:**
 
-![IMG-26: Vista del Empleado (Esteban Ruiz): «Mi entorno laboral» con la jornada y las condiciones ambientales (CP-DSH-01).](imagenes/cp-dsh-01_vista-empleado.png)
-*IMG-26. Vista del Empleado (Esteban Ruiz): «Mi entorno laboral» con la jornada y las condiciones ambientales (CP-DSH-01).*
+![IMG-28: Vista del Empleado (Esteban Ruiz): «Mi entorno laboral» con la jornada y las condiciones ambientales (CP-DSH-01).](imagenes/cp-dsh-01_vista-empleado.png)
+*IMG-28. Vista del Empleado (Esteban Ruiz): «Mi entorno laboral» con la jornada y las condiciones ambientales (CP-DSH-01).*
 
-![IMG-27: Vista del Líder (Luis Ibarra): «Mi equipo» con el resumen y el perfil SPACE del equipo (CP-DSH-01).](imagenes/cp-dsh-01_vista-lider.png)
-*IMG-27. Vista del Líder (Luis Ibarra): «Mi equipo» con el resumen y el perfil SPACE del equipo (CP-DSH-01).*
+![IMG-29: Vista del Líder (Luis Ibarra): «Mi equipo» con el resumen y el perfil SPACE del equipo (CP-DSH-01).](imagenes/cp-dsh-01_vista-lider.png)
+*IMG-29. Vista del Líder (Luis Ibarra): «Mi equipo» con el resumen y el perfil SPACE del equipo (CP-DSH-01).*
 
-![IMG-28: Vista del Líder: detalle de un integrante, «Qué dicen los datos» (CP-DSH-01).](imagenes/cp-dsh-01_vista-lider-que-dicen-los-datos.png)
-*IMG-28. Vista del Líder: detalle de un integrante, «Qué dicen los datos» (CP-DSH-01).*
+![IMG-30: Vista del Líder: detalle de un integrante, «Qué dicen los datos» (CP-DSH-01).](imagenes/cp-dsh-01_vista-lider-que-dicen-los-datos.png)
+*IMG-30. Vista del Líder: detalle de un integrante, «Qué dicen los datos» (CP-DSH-01).*
 
-![IMG-29: Vista del Gerente (Gabriela Mejía): «Organización» con los equipos en cascada (CP-DSH-01).](imagenes/cp-dsh-01_vista-gerente.png)
-*IMG-29. Vista del Gerente (Gabriela Mejía): «Organización» con los equipos en cascada (CP-DSH-01).*
+![IMG-31: Vista del Gerente (Gabriela Mejía): «Organización» con los equipos en cascada (CP-DSH-01).](imagenes/cp-dsh-01_vista-gerente.png)
+*IMG-31. Vista del Gerente (Gabriela Mejía): «Organización» con los equipos en cascada (CP-DSH-01).*
 
 ---
 
@@ -1288,10 +1507,10 @@ Los datos son coherentes entre niveles: las 3 dimensiones críticas y las 2 pers
 
 Con la cuenta del Empleado, tener una lectura ambiental fuera del rango definido en «Mis umbrales» y abrir la pestaña *Mi entorno*, tarjeta «Condiciones ambientales».
 
-**Resultado obtenido y evidencia:** La tarjeta muestra la última lectura (temperatura 24,8 °C, humedad 72,25 %, ruido 30,5 dB, del 18/11/2026 a las 11:27:16) y el estado pasa a «Alerta», con un indicador de color ámbar en lugar del verde que se ve cuando el estado es «Normal» ([IMG-26](#cp-dsh-01)). La alerta es visible. Observaciones:
+**Resultado obtenido y evidencia:** La tarjeta muestra la última lectura (temperatura 24,8 °C, humedad 72,25 %, ruido 30,5 dB, del 18/11/2026 a las 11:27:16) y el estado pasa a «Alerta», con un indicador de color ámbar en lugar del verde que se ve cuando el estado es «Normal» ([IMG-28](#cp-dsh-01)). La alerta es visible. Observaciones:
 
 - La tarjeta no indica qué variable salió del rango, así que la alerta es visible pero no del todo comprensible.
-- El panel de umbrales (IMG-30) explica que el estado pasa a «Alerta» cuando la **última lectura** sale del rango, es decir, el sistema no exige que sea de forma sostenida, como dice la entrada del caso.
+- El panel de umbrales (IMG-33) explica que el estado pasa a «Alerta» cuando la **última lectura** sale del rango, es decir, el sistema no exige que sea de forma sostenida, como dice la entrada del caso.
 - La captura corresponde a una lectura con valores fuera de confort, no a ruido ni a temperatura (las variables que menciona la entrada del caso).
 
 **Evidencia:**
@@ -1328,8 +1547,8 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 **Evidencia:**
 
-![IMG-30: Pestañas «Mis umbrales» y «Transparencia de datos» del Empleado, con las listas «Se recoge» y «No se recoge» (CP-DSH-04).](imagenes/cp-dsh-04_transparencia-umbrales.png)
-*IMG-30. Pestañas «Mis umbrales» y «Transparencia de datos» del Empleado, con las listas «Se recoge» y «No se recoge» (CP-DSH-04).*
+![IMG-33: Pestañas «Mis umbrales» y «Transparencia de datos» del Empleado, con las listas «Se recoge» y «No se recoge» (CP-DSH-04).](imagenes/cp-dsh-04_transparencia-umbrales.png)
+*IMG-33. Pestañas «Mis umbrales» y «Transparencia de datos» del Empleado, con las listas «Se recoge» y «No se recoge» (CP-DSH-04).*
 
 ---
 
@@ -1355,14 +1574,14 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 **Evidencia:**
 
-![IMG-23: Frontend: creación de SCRUM-9 a las 23:53:49.](imagenes/cp-dsh-05_front-jira-creacion-issue.jpg)
-*IMG-23. Frontend: creación de SCRUM-9 a las 23:53:49.*
+![IMG-34: Frontend: creación de SCRUM-9 a las 23:53:49.](imagenes/cp-dsh-05_front-jira-creacion-issue.jpg)
+*IMG-34. Frontend: creación de SCRUM-9 a las 23:53:49.*
 
-![IMG-24: Frontend: SCRUM-1 a Finalizado a las 23:52:22.](imagenes/cp-dsh-05_front-jira-actualizacion-1.jpg)
-*IMG-24. Frontend: SCRUM-1 a Finalizado a las 23:52:22.*
+![IMG-35: Frontend: SCRUM-1 a Finalizado a las 23:52:22.](imagenes/cp-dsh-05_front-jira-actualizacion-1.jpg)
+*IMG-35. Frontend: SCRUM-1 a Finalizado a las 23:52:22.*
 
-![IMG-25: Frontend: SCRUM-9 a En revisión a las 23:55:07.](imagenes/cp-dsh-05_front-jira-actualizacion-2.jpg)
-*IMG-25. Frontend: SCRUM-9 a En revisión a las 23:55:07.*
+![IMG-36: Frontend: SCRUM-9 a En revisión a las 23:55:07.](imagenes/cp-dsh-05_front-jira-actualizacion-2.jpg)
+*IMG-36. Frontend: SCRUM-9 a En revisión a las 23:55:07.*
 
 ---
 
@@ -1494,9 +1713,9 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 **Resultado obtenido y evidencia:** 
 
-![IMG-23: cp-int-06-1](imagenes/cp-int-06_verificacion_broker1.png)
+![IMG-37: cp-int-06-1](imagenes/cp-int-06_verificacion_broker1.png)
 
-![IMG-23: cp-int-06-2](imagenes/cp-int-06_verificacion_broker2.png)
+![IMG-38: cp-int-06-2](imagenes/cp-int-06_verificacion_broker2.png)
 
 ---
 
@@ -1517,13 +1736,13 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 **Resultado obtenido y evidencia:** 
 
-![IMG-23: cp-int-07-1](imagenes/cp-int-07-test1.png)\
+![IMG-39: cp-int-07-1](imagenes/cp-int-07-test1.png)\
 
-![IMG-23: cp-int-07-2](imagenes/cp-int-07-test2.png)\
+![IMG-40: cp-int-07-2](imagenes/cp-int-07-test2.png)\
 
-![IMG-23: cp-int-07-3](imagenes/cp-int-07-test3.png)\
+![IMG-41: cp-int-07-3](imagenes/cp-int-07-test3.png)\
 
-![IMG-23: cp-int-07-4](imagenes/cp-int-07-test4.png)\
+![IMG-42: cp-int-07-4](imagenes/cp-int-07-test4.png)\
 
 ---
 
@@ -1568,10 +1787,10 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (publicar una lectura con dos minutos de retraso) y consulta SQL.* Nota: el firmware v1.1 que aparece en IMG-04 ya imprime un campo `ts` y `seq` en cada mensaje; verificar si el backend lo usa como hora del evento.
+*Pendiente de agregar: procedimiento (publicar una lectura con dos minutos de retraso) y consulta SQL.* Nota: el firmware v1.1 que aparece en IMG-43 ya imprime un campo `ts` y `seq` en cada mensaje; verificar si el backend lo usa como hora del evento.
 
-![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
-*IMG-04. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
+![IMG-43: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
+*IMG-43. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
 
 
 **Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
@@ -1595,17 +1814,17 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 **Resultado obtenido y evidencia:** 
 
-![IMG-23: cp-int-10-1](imagenes/cp-int-10_test1.png)
+![IMG-44: cp-int-10-1](imagenes/cp-int-10_test1.png)
 
-![IMG-23: cp-int-10-2](imagenes/cp-int-10_test2.png)
+![IMG-45: cp-int-10-2](imagenes/cp-int-10_test2.png)
 
-![IMG-23: cp-int-10-3](imagenes/cp-int-10_test3.png)
+![IMG-46: cp-int-10-3](imagenes/cp-int-10_test3.png)
 
-![IMG-23: cp-int-10-4](imagenes/cp-int-10_test4.png)
+![IMG-47: cp-int-10-4](imagenes/cp-int-10_test4.png)
 
-![IMG-23: cp-int-10-5](imagenes/cp-int-10_test5.png)
+![IMG-48: cp-int-10-5](imagenes/cp-int-10_test5.png)
 
-![IMG-23: cp-int-10-6](imagenes/cp-int-10_test6.png)
+![IMG-49: cp-int-10-6](imagenes/cp-int-10_test6.png)
 
 ---
 
@@ -1630,8 +1849,8 @@ En GitHub, abrir *Settings → Webhooks → Recent Deliveries* del repositorio y
 
 **Evidencia:**
 
-![IMG-19: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/cp-int-11_github-recent-deliveries.jpg)
-*IMG-19. GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).*
+![IMG-50: GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).](imagenes/cp-int-11_github-recent-deliveries.jpg)
+*IMG-50. GitHub: Recent Deliveries del webhook el 17 de noviembre (12 entregas con marca verde).*
 
 ---
 
@@ -1656,11 +1875,11 @@ En Jira, abrir el registro de auditoría de cada regla de automatización (`avis
 
 **Evidencia:**
 
-![IMG-20: Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.](imagenes/cp-int-12_jira-auditlog-cambio-estado.jpg)
-*IMG-20. Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.*
+![IMG-51: Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.](imagenes/cp-int-12_jira-auditlog-cambio-estado.jpg)
+*IMG-51. Jira: registro de auditoría de `avisarCambioEstado`, cambios de estado del 17 de noviembre.*
 
-![IMG-21: Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.](imagenes/cp-int-12_jira-auditlog-storypoints.jpg)
-*IMG-21. Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.*
+![IMG-52: Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.](imagenes/cp-int-12_jira-auditlog-storypoints.jpg)
+*IMG-52. Jira: registro de auditoría de `storypoints`, creación de SCRUM-9.*
 
 ---
 
@@ -1694,11 +1913,11 @@ En Jira, abrir el registro de auditoría de `avisarCambioEstado` y revisar las e
 
 **Evidencia:**
 
-![IMG-22: Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.](imagenes/cp-int-13_jira-auditlog-octubre.jpg)
-*IMG-22. Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.*
+![IMG-53: Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.](imagenes/cp-int-13_jira-auditlog-octubre.jpg)
+*IMG-53. Jira: registro de auditoría de `avisarCambioEstado` del 27 y 28 de octubre.*
 
-![IMG-18: Consulta 4: últimos 10 eventos de Jira guardados.](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg)
-*IMG-18. Consulta 4: últimos 10 eventos de Jira guardados.*
+![IMG-21: Consulta 4: últimos 10 eventos de Jira guardados.](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg)
+*IMG-21. Consulta 4: últimos 10 eventos de Jira guardados.*
 
 ---
 
@@ -1707,10 +1926,10 @@ En Jira, abrir el registro de auditoría de `avisarCambioEstado` y revisar las e
 
 Cuatro consultas de solo lectura (no muestran claves) que se usan como evidencia de CP-API-16, CP-API-18, CP-INT-08 y CP-INT-11 a CP-INT-13. Ordenan por orden de llegada (`e.id`), así que el evento más reciente sale arriba. La hora que se ve no siempre es la de llegada al backend: en un commit es la hora del commit, en un PR su última actualización, en una revisión la hora de envío, en una tarea creada la hora de creación en Jira y en un cambio de estado la hora en que el aviso llegó al backend.
 
-**Consulta 1: últimos 10 eventos de GitHub y Jira, mezclados** (con el JSON recortado a 70 caracteres; muestra que de Jira solo se guardan clave, tipo, estados y puntos, y de GitHub hash, acción y líneas, sin mensaje del commit ni título de la tarea). Evidencia: IMG-15.
+**Consulta 1: últimos 10 eventos de GitHub y Jira, mezclados** (con el JSON recortado a 70 caracteres; muestra que de Jira solo se guardan clave, tipo, estados y puntos, y de GitHub hash, acción y líneas, sin mensaje del commit ni título de la tarea). Evidencia: IMG-18.
 
-![IMG-15: Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.](imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg)
-*IMG-15. Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.*
+![IMG-18: Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.](imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg)
+*IMG-18. Consulta 1: últimos 10 eventos de GitHub y Jira mezclados, con el JSON guardado.*
 
 
 ```bash
@@ -1723,10 +1942,10 @@ ORDER BY e.id DESC LIMIT 10;
 SQL
 ```
 
-**Consulta 2: los 10 últimos de cada fuente, juntos** (la columna `detalle` traduce cada evento a una frase; es la mejor captura para ver las dos integraciones a la vez). Evidencia: IMG-16.
+**Consulta 2: los 10 últimos de cada fuente, juntos** (la columna `detalle` traduce cada evento a una frase; es la mejor captura para ver las dos integraciones a la vez). Evidencia: IMG-19.
 
-![IMG-16: Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.](imagenes/cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg)
-*IMG-16. Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.*
+![IMG-19: Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.](imagenes/cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg)
+*IMG-19. Consulta 2: últimos 10 eventos de GitHub y últimos 10 de Jira.*
 
 
 ```bash
@@ -1775,10 +1994,10 @@ ORDER BY e.id DESC LIMIT 15;
 SQL
 ```
 
-**Consulta 4: solo Jira** (10 últimos eventos; las dos últimas filas, U1-32 y U2-32, son datos del sembrado). Evidencia: IMG-18.
+**Consulta 4: solo Jira** (10 últimos eventos; las dos últimas filas, U1-32 y U2-32, son datos del sembrado). Evidencia: IMG-21.
 
-![IMG-18: Consulta 4: últimos 10 eventos de Jira guardados.](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg)
-*IMG-18. Consulta 4: últimos 10 eventos de Jira guardados.*
+![IMG-21: Consulta 4: últimos 10 eventos de Jira guardados.](imagenes/cp-api-18_bd-consulta4_solo-jira.jpg)
+*IMG-21. Consulta 4: últimos 10 eventos de Jira guardados.*
 
 
 ```bash
@@ -1825,8 +2044,8 @@ Con el ESP32 conectado, observar el monitor serie en silencio y luego con conver
 
 **Resultado obtenido y evidencia:** Las ventanas muestran `ruido_leq_estado` = `valido` con `ruido_leq` de 79,9, 82,3 y 81,1 dB SPL estimado, y `ruido_max` entre 87,6 y 91,0 dB. En silencio, el nivel baja al piso del micrófono (~33 dB) con el aviso de valor poco fiable (ver [CP-RUI-02](#cp-rui-02)).
 
-![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
-*IMG-04. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
+![IMG-43: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
+*IMG-43. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
 
 ---
 
@@ -1937,8 +2156,8 @@ Con el ESP32 conectado, reproducir música o generar ruido constante cerca del m
 
 **Evidencia:**
 
-![IMG-05: Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).](imagenes/cp-rui-05_ruido-sostenido.png)
-*IMG-05. Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).*
+![IMG-54: Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).](imagenes/cp-rui-05_ruido-sostenido.png)
+*IMG-54. Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).*
 
 ---
 
@@ -2128,8 +2347,8 @@ Con el ESP32 conectado, leer el campo `muestras_audio` de cada mensaje del monit
 
 **Resultado obtenido y evidencia:** `muestras_audio` vale 80 128, 79 872 y 80 128 por ventana de 5 s (≈ 16 000 muestras/s), coherente con 16 kHz.
 
-![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
-*IMG-04. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
+![IMG-43: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
+*IMG-43. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
 
 ---
 
@@ -2181,8 +2400,8 @@ Con el ESP32 conectado, observar el monitor serie y comparar las marcas de tiemp
 
 **Resultado obtenido y evidencia:** Tres mensajes consecutivos con `interval_ms` = 5000: `ts` 00:36:11, 00:36:16 y 00:36:21 (5 s de separación) y `uptime_ms` 9174, 14173 y 19172 (≈ 4999 ms entre mensajes). Cumple ±200 ms en todas las muestras observadas.
 
-![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
-*IMG-04. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
+![IMG-43: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
+*IMG-43. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
 
 ---
 
@@ -2234,8 +2453,8 @@ Con el ESP32 conectado, observar en el monitor serie que cada mensaje trae tempe
 
 **Resultado obtenido y evidencia:** Cada mensaje trae `temperatura`, `humedad` y `ruido_leq` juntos y con un único `ts` (por ejemplo 2026-11-14T00:36:11Z), por lo que las series se pueden cruzar.
 
-![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
-*IMG-04. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
+![IMG-43: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
+*IMG-43. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
 
 ---
 
@@ -2648,18 +2867,18 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 - **Brechas CP-CAP-03 y CP-COM-01:** el firmware descarta la lectura completa si falla el DHT o si no hay conexión MQTT; no hay búfer local ni se envía el estado de error al backend.
 - **Revisiones de GitHub:** `pr_comment_density` queda en `null` porque el aviso no trae el número de comentarios.
 - **Puntos de Jira:** solo se leen al crear la tarea y al cambiar de estado.
-- **Versiones de firmware:** IMG-01 muestra un mensaje con `lectura_id` y `ruido_raw`, mientras que IMG-04 e IMG-05 (nodo v1.1) muestran `ts`, `seq`, `ruido_leq`, `ruido_max` y estados por variable. Conviene confirmar cuál es el formato vigente antes de ejecutar CP-INT-04 y CP-INT-09.
+- **Versiones de firmware:** IMG-01 muestra un mensaje con `lectura_id` y `ruido_raw`, mientras que IMG-43 e IMG-54 (nodo v1.1) muestran `ts`, `seq`, `ruido_leq`, `ruido_max` y estados por variable. Conviene confirmar cuál es el formato vigente antes de ejecutar CP-INT-04 y CP-INT-09.
 
 ![IMG-01: Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).](imagenes/cp-cap-01_lectura-ambiental-publicada.png)
 *IMG-01. Monitor serie: lectura ambiental publicada por el ESP32 (CP-CAP-01).*
 
 
-![IMG-04: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
-*IMG-04. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
+![IMG-43: Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).](imagenes/cp-rui-13_intervalo-envio-5000ms.png)
+*IMG-43. Monitor serie del nodo v1.1: tres mensajes con `interval_ms` = 5000 (CP-RUI-13).*
 
 
-![IMG-05: Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).](imagenes/cp-rui-05_ruido-sostenido.png)
-*IMG-05. Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).*
+![IMG-54: Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).](imagenes/cp-rui-05_ruido-sostenido.png)
+*IMG-54. Monitor serie: ruido sostenido alto en ventanas consecutivas (CP-RUI-05).*
 
 - **Rendimiento:** el sistema cumple las metas medidas en el uso esperado (≈ 1,4 lecturas/s). La degradación aparece entre 100 y 200 mensajes/s y se vuelve crítica a 500; el cuello de botella es la base de datos junto con el hilo único del backend. Quedan pendientes las mediciones hacia el VPS desde Colombia y el periodo de 30 días de disponibilidad (CP-REN-05 a CP-REN-07).
 
@@ -2684,32 +2903,54 @@ Las imágenes están en [`imagenes/`](imagenes/) y se muestran dentro de cada ca
 | IMG-01 | <img src="imagenes/cp-cap-01_lectura-ambiental-publicada.png" width="160" alt="IMG-01"> | `cp-cap-01_lectura-ambiental-publicada.png` | [CP-CAP-01](#cp-cap-01) |
 | IMG-02 | <img src="imagenes/cp-cap-03_dht-descartado.png" width="160" alt="IMG-02"> | `cp-cap-03_dht-descartado.png` | [CP-CAP-03](#cp-cap-03) |
 | IMG-03 | <img src="imagenes/cp-com-01_wifi-caido-lectura-descartada.png" width="160" alt="IMG-03"> | `cp-com-01_wifi-caido-lectura-descartada.png` | [CP-COM-01](#cp-com-01) |
-| IMG-04 | <img src="imagenes/cp-rui-13_intervalo-envio-5000ms.png" width="160" alt="IMG-04"> | `cp-rui-13_intervalo-envio-5000ms.png` | [CP-RUI-13](#cp-rui-13) |
-| IMG-05 | <img src="imagenes/cp-rui-05_ruido-sostenido.png" width="160" alt="IMG-05"> | `cp-rui-05_ruido-sostenido.png` | [CP-RUI-05](#cp-rui-05) |
-| IMG-06 | <img src="imagenes/cp-api_preparacion-terminal.jpg" width="160" alt="IMG-06"> | `cp-api_preparacion-terminal.jpg` | Preparación del entorno |
-| IMG-07 | <img src="imagenes/cp-api-01-02_inicio-de-sesion.jpg" width="160" alt="IMG-07"> | `cp-api-01-02_inicio-de-sesion.jpg` | [CP-API-01](#cp-api-01), [CP-API-02](#cp-api-02) |
-| IMG-08 | <img src="imagenes/cp-api-04_acceso-sin-sesion.jpg" width="160" alt="IMG-08"> | `cp-api-04_acceso-sin-sesion.jpg` | [CP-API-04](#cp-api-04) |
-| IMG-09 | <img src="imagenes/cp-api-07_roles.jpg" width="160" alt="IMG-09"> | `cp-api-07_roles.jpg` | [CP-API-07](#cp-api-07) |
+| IMG-04 | <img src="imagenes/cp-api_preparacion-terminal.jpg" width="160" alt="IMG-04"> | `cp-api_preparacion-terminal.jpg` | Preparación del entorno |
+| IMG-05 | <img src="imagenes/cp-api-01-02_inicio-de-sesion.jpg" width="160" alt="IMG-05"> | `cp-api-01-02_inicio-de-sesion.jpg` | [CP-API-01](#cp-api-01), [CP-API-02](#cp-api-02) |
+| IMG-06 | <img src="imagenes/cp-api_preparacion-datos-de-prueba.jpg" width="160" alt="IMG-06"> | `cp-api_preparacion-datos-de-prueba.jpg` | Preparación de los datos de prueba |
+| IMG-07 | <img src="imagenes/cp-api_datos-de-prueba.jpg" width="160" alt="IMG-07"> | `cp-api_datos-de-prueba.jpg` | Preparación de los datos de prueba |
+| IMG-08 | <img src="imagenes/cp-api-03_limite-de-inicio-de-sesion.jpg" width="160" alt="IMG-08"> | `cp-api-03_limite-de-inicio-de-sesion.jpg` | [CP-API-03](#cp-api-03) |
+| IMG-09 | <img src="imagenes/cp-api-04_acceso-sin-sesion.jpg" width="160" alt="IMG-09"> | `cp-api-04_acceso-sin-sesion.jpg` | [CP-API-04](#cp-api-04) |
 | IMG-10 | <img src="imagenes/cp-api-05-06_clave-temporal.jpg" width="160" alt="IMG-10"> | `cp-api-05-06_clave-temporal.jpg` | [CP-API-05](#cp-api-05), [CP-API-06](#cp-api-06) |
-| IMG-11 | <img src="imagenes/cp-api-09-10_ingesta-protegida.jpg" width="160" alt="IMG-11"> | `cp-api-09-10_ingesta-protegida.jpg` | [CP-API-09](#cp-api-09), [CP-API-10](#cp-api-10) |
-| IMG-12 | <img src="imagenes/cp-api-23_campos-no-permitidos.jpg" width="160" alt="IMG-12"> | `cp-api-23_campos-no-permitidos.jpg` | [CP-API-23](#cp-api-23) |
-| IMG-13 | <img src="imagenes/cp-api-20_persistencia-reinicio.jpg" width="160" alt="IMG-13"> | `cp-api-20_persistencia-reinicio.jpg` | [CP-API-20](#cp-api-20) |
-| IMG-14 | <img src="imagenes/cp-api_limpieza-datos-de-prueba.jpg" width="160" alt="IMG-14"> | `cp-api_limpieza-datos-de-prueba.jpg` | Limpieza |
-| IMG-15 | <img src="imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg" width="160" alt="IMG-15"> | `cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg` | [CP-API-16](#cp-api-16) |
-| IMG-16 | <img src="imagenes/cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg" width="160" alt="IMG-16"> | `cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg` | [CP-API-16](#cp-api-16) |
+| IMG-11 | <img src="imagenes/cp-api-07_roles.jpg" width="160" alt="IMG-11"> | `cp-api-07_roles.jpg` | [CP-API-07](#cp-api-07) |
+| IMG-12 | <img src="imagenes/cp-api-08_persona-de-otro-equipo.jpg" width="160" alt="IMG-12"> | `cp-api-08_persona-de-otro-equipo.jpg` | [CP-API-08](#cp-api-08) |
+| IMG-13 | <img src="imagenes/cp-api-09-10_ingesta-protegida.jpg" width="160" alt="IMG-13"> | `cp-api-09-10_ingesta-protegida.jpg` | [CP-API-09](#cp-api-09), [CP-API-10](#cp-api-10) |
+| IMG-14 | <img src="imagenes/cp-api-11-12-15-21_lecturas-esp32.jpg" width="160" alt="IMG-14"> | `cp-api-11-12-15-21_lecturas-esp32.jpg` | [CP-API-11](#cp-api-11), [CP-API-12](#cp-api-12), [CP-API-15](#cp-api-15), [CP-API-21](#cp-api-21) |
+| IMG-15 | <img src="imagenes/cp-api-13_microencuesta-fuera-de-escala.jpg" width="160" alt="IMG-15"> | `cp-api-13_microencuesta-fuera-de-escala.jpg` | [CP-API-13](#cp-api-13) |
+| IMG-16 | <img src="imagenes/cp-api-14_umbrales-imposibles.jpg" width="160" alt="IMG-16"> | `cp-api-14_umbrales-imposibles.jpg` | [CP-API-14](#cp-api-14) |
 | IMG-17 | <img src="imagenes/cp-api-16_bd-consulta3_solo-github.jpg" width="160" alt="IMG-17"> | `cp-api-16_bd-consulta3_solo-github.jpg` | [CP-API-16](#cp-api-16), [CP-INT-08](#cp-int-08) |
-| IMG-18 | <img src="imagenes/cp-api-18_bd-consulta4_solo-jira.jpg" width="160" alt="IMG-18"> | `cp-api-18_bd-consulta4_solo-jira.jpg` | [CP-API-18](#cp-api-18), [CP-INT-13](#cp-int-13) |
-| IMG-19 | <img src="imagenes/cp-int-11_github-recent-deliveries.jpg" width="160" alt="IMG-19"> | `cp-int-11_github-recent-deliveries.jpg` | [CP-INT-11](#cp-int-11) |
-| IMG-20 | <img src="imagenes/cp-int-12_jira-auditlog-cambio-estado.jpg" width="160" alt="IMG-20"> | `cp-int-12_jira-auditlog-cambio-estado.jpg` | [CP-INT-12](#cp-int-12) |
-| IMG-21 | <img src="imagenes/cp-int-12_jira-auditlog-storypoints.jpg" width="160" alt="IMG-21"> | `cp-int-12_jira-auditlog-storypoints.jpg` | [CP-INT-12](#cp-int-12) |
-| IMG-22 | <img src="imagenes/cp-int-13_jira-auditlog-octubre.jpg" width="160" alt="IMG-22"> | `cp-int-13_jira-auditlog-octubre.jpg` | [CP-INT-13](#cp-int-13) |
-| IMG-23 | <img src="imagenes/cp-dsh-05_front-jira-creacion-issue.jpg" width="160" alt="IMG-23"> | `cp-dsh-05_front-jira-creacion-issue.jpg` | [CP-DSH-05](#cp-dsh-05) |
-| IMG-24 | <img src="imagenes/cp-dsh-05_front-jira-actualizacion-1.jpg" width="160" alt="IMG-24"> | `cp-dsh-05_front-jira-actualizacion-1.jpg` | [CP-DSH-05](#cp-dsh-05) |
-| IMG-25 | <img src="imagenes/cp-dsh-05_front-jira-actualizacion-2.jpg" width="160" alt="IMG-25"> | `cp-dsh-05_front-jira-actualizacion-2.jpg` | [CP-DSH-05](#cp-dsh-05) |
-| IMG-26 | <img src="imagenes/cp-dsh-01_vista-empleado.png" width="160" alt="IMG-26"> | `cp-dsh-01_vista-empleado.png` | [CP-DSH-01](#cp-dsh-01) |
-| IMG-27 | <img src="imagenes/cp-dsh-01_vista-lider.png" width="160" alt="IMG-27"> | `cp-dsh-01_vista-lider.png` | [CP-DSH-01](#cp-dsh-01) |
-| IMG-28 | <img src="imagenes/cp-dsh-01_vista-lider-que-dicen-los-datos.png" width="160" alt="IMG-28"> | `cp-dsh-01_vista-lider-que-dicen-los-datos.png` | [CP-DSH-01](#cp-dsh-01) |
-| IMG-29 | <img src="imagenes/cp-dsh-01_vista-gerente.png" width="160" alt="IMG-29"> | `cp-dsh-01_vista-gerente.png` | [CP-DSH-01](#cp-dsh-01) |
-| IMG-30 | <img src="imagenes/cp-dsh-04_transparencia-umbrales.png" width="160" alt="IMG-30"> | `cp-dsh-04_transparencia-umbrales.png` | [CP-DSH-04](#cp-dsh-04) |
-| IMG-31 | <img src="imagenes/cp-api-19_front-jornada-inicio-fin.png" width="160" alt="IMG-31"> | `cp-api-19_front-jornada-inicio-fin.png` | [CP-API-19](#cp-api-19) |
+| IMG-18 | <img src="imagenes/cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg" width="160" alt="IMG-18"> | `cp-api-16-18_bd-consulta1_github-jira-mezclados.jpg` | [CP-API-16](#cp-api-16) |
+| IMG-19 | <img src="imagenes/cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg" width="160" alt="IMG-19"> | `cp-api-16-18_bd-consulta2_ultimos-10-por-fuente.jpg` | [CP-API-16](#cp-api-16) |
+| IMG-20 | <img src="imagenes/cp-api-17_github-sin-vincular.jpg" width="160" alt="IMG-20"> | `cp-api-17_github-sin-vincular.jpg` | [CP-API-17](#cp-api-17) |
+| IMG-21 | <img src="imagenes/cp-api-18_bd-consulta4_solo-jira.jpg" width="160" alt="IMG-21"> | `cp-api-18_bd-consulta4_solo-jira.jpg` | [CP-API-18](#cp-api-18), [CP-INT-13](#cp-int-13) |
+| IMG-22 | <img src="imagenes/cp-api-19_jornada-y-microencuesta.jpg" width="160" alt="IMG-22"> | `cp-api-19_jornada-y-microencuesta.jpg` | [CP-API-19](#cp-api-19) |
+| IMG-23 | <img src="imagenes/cp-api-19_front-jornada-inicio-fin.png" width="160" alt="IMG-23"> | `cp-api-19_front-jornada-inicio-fin.png` | [CP-API-19](#cp-api-19) |
+| IMG-24 | <img src="imagenes/cp-api-20_persistencia-reinicio.jpg" width="160" alt="IMG-24"> | `cp-api-20_persistencia-reinicio.jpg` | [CP-API-20](#cp-api-20) |
+| IMG-25 | <img src="imagenes/cp-api-22_limite-de-ingesta.jpg" width="160" alt="IMG-25"> | `cp-api-22_limite-de-ingesta.jpg` | [CP-API-22](#cp-api-22) |
+| IMG-26 | <img src="imagenes/cp-api-23_campos-no-permitidos.jpg" width="160" alt="IMG-26"> | `cp-api-23_campos-no-permitidos.jpg` | [CP-API-23](#cp-api-23) |
+| IMG-27 | <img src="imagenes/cp-api_limpieza-datos-de-prueba.jpg" width="160" alt="IMG-27"> | `cp-api_limpieza-datos-de-prueba.jpg` | Limpieza |
+| IMG-28 | <img src="imagenes/cp-dsh-01_vista-empleado.png" width="160" alt="IMG-28"> | `cp-dsh-01_vista-empleado.png` | [CP-DSH-01](#cp-dsh-01) |
+| IMG-29 | <img src="imagenes/cp-dsh-01_vista-lider.png" width="160" alt="IMG-29"> | `cp-dsh-01_vista-lider.png` | [CP-DSH-01](#cp-dsh-01) |
+| IMG-30 | <img src="imagenes/cp-dsh-01_vista-lider-que-dicen-los-datos.png" width="160" alt="IMG-30"> | `cp-dsh-01_vista-lider-que-dicen-los-datos.png` | [CP-DSH-01](#cp-dsh-01) |
+| IMG-31 | <img src="imagenes/cp-dsh-01_vista-gerente.png" width="160" alt="IMG-31"> | `cp-dsh-01_vista-gerente.png` | [CP-DSH-01](#cp-dsh-01) |
 | IMG-32 | <img src="imagenes/cp-dsh-03_alerta-ambiental.png" width="160" alt="IMG-32"> | `cp-dsh-03_alerta-ambiental.png` | [CP-DSH-03](#cp-dsh-03) |
+| IMG-33 | <img src="imagenes/cp-dsh-04_transparencia-umbrales.png" width="160" alt="IMG-33"> | `cp-dsh-04_transparencia-umbrales.png` | [CP-DSH-04](#cp-dsh-04) |
+| IMG-34 | <img src="imagenes/cp-dsh-05_front-jira-creacion-issue.jpg" width="160" alt="IMG-34"> | `cp-dsh-05_front-jira-creacion-issue.jpg` | [CP-DSH-05](#cp-dsh-05) |
+| IMG-35 | <img src="imagenes/cp-dsh-05_front-jira-actualizacion-1.jpg" width="160" alt="IMG-35"> | `cp-dsh-05_front-jira-actualizacion-1.jpg` | [CP-DSH-05](#cp-dsh-05) |
+| IMG-36 | <img src="imagenes/cp-dsh-05_front-jira-actualizacion-2.jpg" width="160" alt="IMG-36"> | `cp-dsh-05_front-jira-actualizacion-2.jpg` | [CP-DSH-05](#cp-dsh-05) |
+| IMG-37 | <img src="imagenes/cp-int-06_verificacion_broker1.png" width="160" alt="IMG-37"> | `cp-int-06_verificacion_broker1.png` | [CP-INT-06](#cp-int-06) |
+| IMG-38 | <img src="imagenes/cp-int-06_verificacion_broker2.png" width="160" alt="IMG-38"> | `cp-int-06_verificacion_broker2.png` | [CP-INT-06](#cp-int-06) |
+| IMG-39 | <img src="imagenes/cp-int-07-test1.png" width="160" alt="IMG-39"> | `cp-int-07-test1.png` | [CP-INT-07](#cp-int-07) |
+| IMG-40 | <img src="imagenes/cp-int-07-test2.png" width="160" alt="IMG-40"> | `cp-int-07-test2.png` | [CP-INT-07](#cp-int-07) |
+| IMG-41 | <img src="imagenes/cp-int-07-test3.png" width="160" alt="IMG-41"> | `cp-int-07-test3.png` | [CP-INT-07](#cp-int-07) |
+| IMG-42 | <img src="imagenes/cp-int-07-test4.png" width="160" alt="IMG-42"> | `cp-int-07-test4.png` | [CP-INT-07](#cp-int-07) |
+| IMG-43 | <img src="imagenes/cp-rui-13_intervalo-envio-5000ms.png" width="160" alt="IMG-43"> | `cp-rui-13_intervalo-envio-5000ms.png` | [CP-RUI-13](#cp-rui-13) |
+| IMG-44 | <img src="imagenes/cp-int-10_test1.png" width="160" alt="IMG-44"> | `cp-int-10_test1.png` | [CP-INT-10](#cp-int-10) |
+| IMG-45 | <img src="imagenes/cp-int-10_test2.png" width="160" alt="IMG-45"> | `cp-int-10_test2.png` | [CP-INT-10](#cp-int-10) |
+| IMG-46 | <img src="imagenes/cp-int-10_test3.png" width="160" alt="IMG-46"> | `cp-int-10_test3.png` | [CP-INT-10](#cp-int-10) |
+| IMG-47 | <img src="imagenes/cp-int-10_test4.png" width="160" alt="IMG-47"> | `cp-int-10_test4.png` | [CP-INT-10](#cp-int-10) |
+| IMG-48 | <img src="imagenes/cp-int-10_test5.png" width="160" alt="IMG-48"> | `cp-int-10_test5.png` | [CP-INT-10](#cp-int-10) |
+| IMG-49 | <img src="imagenes/cp-int-10_test6.png" width="160" alt="IMG-49"> | `cp-int-10_test6.png` | [CP-INT-10](#cp-int-10) |
+| IMG-50 | <img src="imagenes/cp-int-11_github-recent-deliveries.jpg" width="160" alt="IMG-50"> | `cp-int-11_github-recent-deliveries.jpg` | [CP-INT-11](#cp-int-11) |
+| IMG-51 | <img src="imagenes/cp-int-12_jira-auditlog-cambio-estado.jpg" width="160" alt="IMG-51"> | `cp-int-12_jira-auditlog-cambio-estado.jpg` | [CP-INT-12](#cp-int-12) |
+| IMG-52 | <img src="imagenes/cp-int-12_jira-auditlog-storypoints.jpg" width="160" alt="IMG-52"> | `cp-int-12_jira-auditlog-storypoints.jpg` | [CP-INT-12](#cp-int-12) |
+| IMG-53 | <img src="imagenes/cp-int-13_jira-auditlog-octubre.jpg" width="160" alt="IMG-53"> | `cp-int-13_jira-auditlog-octubre.jpg` | [CP-INT-13](#cp-int-13) |
+| IMG-54 | <img src="imagenes/cp-rui-05_ruido-sostenido.png" width="160" alt="IMG-54"> | `cp-rui-05_ruido-sostenido.png` | [CP-RUI-05](#cp-rui-05) |
