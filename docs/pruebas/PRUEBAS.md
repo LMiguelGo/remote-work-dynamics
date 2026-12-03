@@ -58,7 +58,7 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | **Resultado esperado** | Respuesta o comportamiento correcto del sistema |
 | **Cómo se ejecuta** | Comandos o procedimiento, o *Pendiente de agregar* |
 | **Resultado y evidencia** | Lo observado y las imágenes (`IMG-NN`) que lo respaldan |
-| **Estado** | Ejecutada · Ejecutada (brecha confirmada) · Ejecutada parcialmente · Pendiente |
+| **Estado** | Ejecutada · Ejecutada (brecha confirmada) · Ejecutada parcialmente · Pendiente · No aplica |
 
 ## Resumen de estado
 
@@ -67,7 +67,8 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | Ejecutada | 70 |
 | Ejecutada (brecha confirmada) | 8 |
 | Ejecutada parcialmente | 0 |
-| Pendiente | 5 |
+| Pendiente | 4 |
+| No aplica | 1 |
 | **Total** | **83** |
 
 ## Lista de pruebas
@@ -117,7 +118,7 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | [CP-DSH-05](#cp-dsh-05) | Eventos de Jira en la tarjeta «Últimos registros» del frontend (caso nuevo) | RF-01.4, RF-05, RF-06 | Ejecutada |
 | **Integración distribuida** | | | |
 | [CP-INT-01](#cp-int-01) | Flujo edge → nube → dashboard | RF-01 a RF-03 | Pendiente |
-| [CP-INT-02](#cp-int-02) | Interoperabilidad con APIs externas | RF-01.3, RF-01.4 | Pendiente |
+| [CP-INT-02](#cp-int-02) | Interoperabilidad con APIs externas | RF-01.3, RF-01.4 | No aplica |
 | [CP-INT-03](#cp-int-03) | Alineación temporal de fuentes | RF-02, RF-14 | Pendiente |
 | [CP-INT-04](#cp-int-04) | Contrato del ruido edge → nube (brecha conocida) | RF-01.2, RF-02 | Pendiente |
 | [CP-INT-05](#cp-int-05) | Autenticación y permisos del broker por tópico | RNF-03 | Ejecutada |
@@ -1644,7 +1645,7 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Integración distribuida | RF-01.3, RF-01.4 | Pendiente |
+| Integración distribuida | RF-01.3, RF-01.4 | No aplica |
 
 **Descripción de la prueba:** Verificar la consulta a GitHub o Jira.
 
@@ -1654,9 +1655,9 @@ El panel también aclara que nunca muestra la productividad individual del emple
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento y captura.* (Los datos de GitHub y Jira ingresan hoy por webhooks, ver [CP-INT-10](#cp-int-10) y [CP-INT-11](#cp-int-11).)
+No se ejecuta, porque el sistema no hace solicitudes a esas API.
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** **No aplica.** El sistema no consulta las API de GitHub ni de Jira: estas plataformas envían cada evento al backend por webhooks, y esa integración se prueba en [CP-INT-10](#cp-int-10) y [CP-INT-11](#cp-int-11).
 
 ---
 
