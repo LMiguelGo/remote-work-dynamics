@@ -66,10 +66,10 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 
 | Estado | Casos |
 | --- | --- |
-| Ejecutada | 46 |
+| Ejecutada | 49 |
 | Ejecutada (brecha confirmada) | 7 |
-| Ejecutada parcialmente | 6 |
-| Pendiente | 28 |
+| Ejecutada parcialmente | 7 |
+| Pendiente | 24 |
 | **Total** | **87** |
 
 ## Lista de pruebas
@@ -106,16 +106,16 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | [CP-API-16](#cp-api-16) | Aviso de GitHub guardado y asignado a la persona correcta | RF-01.3, RF-02 | Ejecutada |
 | [CP-API-17](#cp-api-17) | Cuenta de GitHub sin vincular | RF-01.3 | Pendiente |
 | [CP-API-18](#cp-api-18) | Evento de Jira guardado (cambio de estado y puntos, sin texto de la tarea) | RF-01.4, RF-02 | Ejecutada |
-| [CP-API-19](#cp-api-19) | Jornada y microencuesta guardadas | RF-01.1, RF-01.7 | Pendiente |
+| [CP-API-19](#cp-api-19) | Jornada y microencuesta guardadas | RF-01.1, RF-01.7 | Ejecutada parcialmente |
 | [CP-API-20](#cp-api-20) | Datos conservados tras reiniciar backend y base de datos | RF-02, RNF-04 | Ejecutada |
 | [CP-API-21](#cp-api-21) | Tipo de contenido no permitido | RNF-03 | Pendiente |
 | [CP-API-22](#cp-api-22) | Límite de ingesta | RNF-03 | Pendiente |
 | [CP-API-23](#cp-api-23) | Campos no permitidos en un evento (brecha conocida) | RNF-01 | Ejecutada (brecha confirmada) |
 | **Dashboards** | | | |
-| [CP-DSH-01](#cp-dsh-01) | Visualización por rol | RF-05 a RF-07 | Pendiente |
+| [CP-DSH-01](#cp-dsh-01) | Visualización por rol | RF-05 a RF-07 | Ejecutada |
 | [CP-DSH-02](#cp-dsh-02) | Actualización en tiempo real tras una nueva lectura | RNF-06 | Pendiente |
 | [CP-DSH-03](#cp-dsh-03) | Interpretación de alertas | RF-13 | Pendiente |
-| [CP-DSH-04](#cp-dsh-04) | Módulo de transparencia | RNF-02 | Pendiente |
+| [CP-DSH-04](#cp-dsh-04) | Módulo de transparencia | RNF-02 | Ejecutada |
 | [CP-DSH-05](#cp-dsh-05) | Eventos de Jira en la tarjeta «Últimos registros» del frontend (caso nuevo) | RF-01.4, RF-05, RF-06 | Ejecutada |
 | **Integración distribuida** | | | |
 | [CP-INT-01](#cp-int-01) | Flujo edge → nube → dashboard | RF-01 a RF-03 | Pendiente |
@@ -1074,7 +1074,7 @@ Limitación conocida: SCRUM-9 se creó sin puntos y los 15 puntos aparecen en el
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Backend y APIs | RF-01.1, RF-01.7 | Pendiente |
+| Backend y APIs | RF-01.1, RF-01.7 | Ejecutada parcialmente |
 
 **Descripción de la prueba:** Verificar el registro de lo que reporta el empleado.
 
@@ -1084,9 +1084,16 @@ Limitación conocida: SCRUM-9 se creó sin puntos y los 15 puntos aparecen en el
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comandos (inicio de jornada, `POST /api/encuesta-diaria` válida y fin de jornada con token de empleado) y captura.*
+Con la cuenta del Empleado, iniciar y cerrar la jornada y responder la microencuesta desde la vista «Mi entorno». Luego, con la cuenta del Líder, abrir la tarjeta «Últimos registros», elegir a la persona y el tipo de dato «Horas de inicio y finalización» y comprobar que cada jornada aparece con su inicio y su finalización. *Pendiente de agregar: comandos `curl` con los códigos de respuesta y la consulta de la microencuesta.*
 
-**Resultado obtenido y evidencia:** Se esperan respuestas 200 y registros a nombre del empleado. *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** Las jornadas de Elena Castro quedaron guardadas a su nombre, cada una con su hora de inicio y de finalización; por ejemplo, la del 18/11/2026 empezó a las 10:20:55 y terminó a las 11:02:13. Esto evidencia el registro del inicio y del fin de la jornada. **Falta** evidenciar la microencuesta guardada y los códigos de respuesta 200.
+
+Observación a revisar: una jornada iniciada el 27/10/2026 a las 21:47:22 aparece finalizada el 8/11/2026 a las 22:51:48, es decir, casi 12 días después. Si es un dato de prueba no hay problema; si no, indica que el sistema no limita la duración de una jornada ni la cierra sola.
+
+**Evidencia:**
+
+![IMG-31: Tarjeta «Últimos registros»: horas de inicio y finalización de la jornada de Elena Castro (CP-API-19).](imagenes/cp-api-19_front-jornada-inicio-fin.png)
+*IMG-31. Tarjeta «Últimos registros»: horas de inicio y finalización de la jornada de Elena Castro (CP-API-19).*
 
 ---
 
@@ -1210,7 +1217,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Dashboards | RF-05 a RF-07 | Pendiente |
+| Dashboards | RF-05 a RF-07 | Ejecutada |
 
 **Descripción de la prueba:** Verificar las vistas de Empleado, Líder y Gerente.
 
@@ -1220,9 +1227,31 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (iniciar sesión con empleado, líder y gerente) y captura de cada vista.*
+Iniciar sesión en el frontend con una cuenta de cada rol (Empleado: Esteban Ruiz; Líder de equipo: Luis Ibarra; Gerente: Gabriela Mejía) y capturar la pantalla de inicio de cada una. Con la cuenta del líder, además, abrir el detalle de un integrante.
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: capturas por rol.*
+**Resultado obtenido y evidencia:** Cada rol entra a una vista distinta, identificada con una insignia en la esquina superior derecha («Vista: Empleado», «Vista: Líder de equipo» y «Vista: Gerente»), y con su propio menú:
+
+| Rol | Menú | Qué muestra |
+| --- | --- | --- |
+| Empleado | Mi entorno · Umbrales · Transparencia | Su jornada y la microencuesta de cierre del día, y las condiciones ambientales de su espacio (temperatura 20,8 °C, humedad 47,6 %, ruido 39,2 dB, estado «Normal», última lectura del 16/10/2026 14:00:00). No muestra métricas de productividad. |
+| Líder | Equipo · Actividad · Conectividad | Resumen del equipo (2 integrantes, 2 con analítica, 3 dimensiones críticas, periodo del 16/11/2026 al 22/11/2026), el perfil SPACE del equipo (promedio por dimensión, de 0 a 10) y el detalle de cada integrante, con las relaciones entre métricas diarias. |
+| Gerente | Organización · Operación | Resumen de la organización (1 equipo, 2 personas, 3 dimensiones críticas) y los equipos en cascada con su estado por dimensión (S 8,9 · P 4,5 · A 1,1 · C 8,8 · E 7,2 para el equipo de Luis Ibarra, con el aviso «3 para revisar»). |
+
+Los datos son coherentes entre niveles: las 3 dimensiones críticas y las 2 personas son las mismas en la vista del líder y en la del gerente. Las capturas muestran lo que ve cada rol, pero no prueban por sí solas que el resto esté bloqueado: ese bloqueo se evidencia en [CP-API-07](#cp-api-07), donde el backend responde 403 a las rutas de otro rol.
+
+**Evidencia:**
+
+![IMG-26: Vista del Empleado (Esteban Ruiz): «Mi entorno laboral» con la jornada y las condiciones ambientales (CP-DSH-01).](imagenes/cp-dsh-01_vista-empleado.png)
+*IMG-26. Vista del Empleado (Esteban Ruiz): «Mi entorno laboral» con la jornada y las condiciones ambientales (CP-DSH-01).*
+
+![IMG-27: Vista del Líder (Luis Ibarra): «Mi equipo» con el resumen y el perfil SPACE del equipo (CP-DSH-01).](imagenes/cp-dsh-01_vista-lider.png)
+*IMG-27. Vista del Líder (Luis Ibarra): «Mi equipo» con el resumen y el perfil SPACE del equipo (CP-DSH-01).*
+
+![IMG-28: Vista del Líder: detalle de un integrante, «Qué dicen los datos» (CP-DSH-01).](imagenes/cp-dsh-01_vista-lider-que-dicen-los-datos.png)
+*IMG-28. Vista del Líder: detalle de un integrante, «Qué dicen los datos» (CP-DSH-01).*
+
+![IMG-29: Vista del Gerente (Gabriela Mejía): «Organización» con los equipos en cascada (CP-DSH-01).](imagenes/cp-dsh-01_vista-gerente.png)
+*IMG-29. Vista del Gerente (Gabriela Mejía): «Organización» con los equipos en cascada (CP-DSH-01).*
 
 ---
 
@@ -1273,7 +1302,7 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 | Ámbito | Requerimientos | Estado |
 | --- | --- | --- |
-| Dashboards | RNF-02 | Pendiente |
+| Dashboards | RNF-02 | Ejecutada |
 
 **Descripción de la prueba:** Verificar que el Empleado vea qué datos se capturan.
 
@@ -1283,9 +1312,20 @@ echo "SELECT time, event_type, payload FROM events WHERE event_type='prueba_cp_a
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: procedimiento (iniciar sesión como empleado y abrir el módulo de transparencia) y captura.*
+Iniciar sesión como Empleado (Elena Castro), abrir la pestaña *Transparencia* (el panel «Transparencia de datos» queda junto a «Mis umbrales») y capturar la pantalla.
 
-**Resultado obtenido y evidencia:** *Pendiente de agregar: captura.*
+**Resultado obtenido y evidencia:** El panel «Transparencia de datos» muestra dos listas y el estado de la captura:
+
+- **Se recoge:** condiciones de su espacio (temperatura, humedad y nivel de ruido), inicio y fin de su jornada, sus respuestas a las encuestas diaria y semanal, y actividad verificable en las herramientas del equipo, sin su contenido.
+- **No se recoge:** el contenido de sus comunicaciones, pulsaciones de teclado, **audio ni video**, y las páginas o dominios que visita.
+- **Estado de la captura:** activa.
+
+El panel también aclara que nunca muestra la productividad individual del empleado (esa lectura solo la ve su líder, con fines de acompañamiento) y ofrece el enlace «¿Qué información recopilamos?». Cumple: queda explícito que el audio no se captura. Observación: la lista agrupa lo que se recoge por tipo de dato y no nombra las fuentes (GitHub, Jira, ESP32); si el requerimiento exige el detalle por fuente, queda como mejora.
+
+**Evidencia:**
+
+![IMG-30: Pestañas «Mis umbrales» y «Transparencia de datos» del Empleado, con las listas «Se recoge» y «No se recoge» (CP-DSH-04).](imagenes/cp-dsh-04_transparencia-umbrales.png)
+*IMG-30. Pestañas «Mis umbrales» y «Transparencia de datos» del Empleado, con las listas «Se recoge» y «No se recoge» (CP-DSH-04).*
 
 ---
 
@@ -2731,3 +2771,9 @@ Las imágenes están en [`imagenes/`](imagenes/) y se muestran dentro de cada ca
 | IMG-23 | <img src="imagenes/cp-dsh-05_front-jira-creacion-issue.jpg" width="160" alt="IMG-23"> | `cp-dsh-05_front-jira-creacion-issue.jpg` | [CP-DSH-05](#cp-dsh-05) |
 | IMG-24 | <img src="imagenes/cp-dsh-05_front-jira-actualizacion-1.jpg" width="160" alt="IMG-24"> | `cp-dsh-05_front-jira-actualizacion-1.jpg` | [CP-DSH-05](#cp-dsh-05) |
 | IMG-25 | <img src="imagenes/cp-dsh-05_front-jira-actualizacion-2.jpg" width="160" alt="IMG-25"> | `cp-dsh-05_front-jira-actualizacion-2.jpg` | [CP-DSH-05](#cp-dsh-05) |
+| IMG-26 | <img src="imagenes/cp-dsh-01_vista-empleado.png" width="160" alt="IMG-26"> | `cp-dsh-01_vista-empleado.png` | [CP-DSH-01](#cp-dsh-01) |
+| IMG-27 | <img src="imagenes/cp-dsh-01_vista-lider.png" width="160" alt="IMG-27"> | `cp-dsh-01_vista-lider.png` | [CP-DSH-01](#cp-dsh-01) |
+| IMG-28 | <img src="imagenes/cp-dsh-01_vista-lider-que-dicen-los-datos.png" width="160" alt="IMG-28"> | `cp-dsh-01_vista-lider-que-dicen-los-datos.png` | [CP-DSH-01](#cp-dsh-01) |
+| IMG-29 | <img src="imagenes/cp-dsh-01_vista-gerente.png" width="160" alt="IMG-29"> | `cp-dsh-01_vista-gerente.png` | [CP-DSH-01](#cp-dsh-01) |
+| IMG-30 | <img src="imagenes/cp-dsh-04_transparencia-umbrales.png" width="160" alt="IMG-30"> | `cp-dsh-04_transparencia-umbrales.png` | [CP-DSH-04](#cp-dsh-04) |
+| IMG-31 | <img src="imagenes/cp-api-19_front-jornada-inicio-fin.png" width="160" alt="IMG-31"> | `cp-api-19_front-jornada-inicio-fin.png` | [CP-API-19](#cp-api-19) |
