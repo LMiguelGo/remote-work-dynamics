@@ -56,7 +56,7 @@ Formato `CP-AMB-NN`, donde `AMB` es el ámbito (`CAP` captura, `COM` comunicacio
 | **Descripción** | Funcionalidad o requerimiento que se valida |
 | **Entrada** | Datos, eventos o acciones con los que se ejecuta la prueba |
 | **Resultado esperado** | Respuesta o comportamiento correcto del sistema |
-| **Cómo se ejecuta** | Comandos o procedimiento, o *Pendiente de agregar* |
+| **Cómo se ejecuta** | Comandos, script o procedimiento |
 | **Resultado y evidencia** | Lo observado y las imágenes (`IMG-NN`) que lo respaldan |
 | **Estado** | Ejecutada · Ejecutada (brecha confirmada) · Ejecutada parcialmente · Pendiente · No aplica |
 
@@ -1723,17 +1723,17 @@ Se ejecuta con la lectura válida de [CP-API-15](#cp-api-15) (ver el comando en 
 | --- | --- | --- |
 | Integración distribuida | RF-01.8, RNF-04 | Ejecutada (brecha confirmada) |
 
-**Descripción de la prueba:** Verificar la ausencia de duplicados al retransmitir.
+**Descripción de la prueba:** Verificar que un evento que llega dos veces se guarde una sola vez.
 
-**Entrada:** Publicar dos veces la misma lectura (mismo dispositivo y `lectura_id`).
+**Entrada:** Commits que llegan dos veces en los avisos de GitHub, primero en el push de su rama y después en el push que integra el pull request en `main`.
 
-**Resultado esperado:** Un solo evento. No existe deduplicación en la base ni en el servicio.
+**Resultado esperado:** Un solo evento por commit. El backend no verifica si ya existe un commit con el mismo hash.
 
 **Cómo se ejecuta:**
 
-*Pendiente de agregar: comando de la prueba formal (publicar dos veces la misma lectura con el mismo `lectura_id`).* Evidencia indirecta por la vía de GitHub: consultar la **Consulta 3** (ver comando en [CP-API-16](#cp-api-16)).
+Se consultan los eventos de GitHub guardados con la **Consulta 3** (ver el comando en [CP-API-16](#cp-api-16)) y se buscan hashes repetidos. La prueba se hizo con los avisos de GitHub y no con una lectura publicada dos veces por MQTT.
 
-**Resultado obtenido y evidencia:** **Brecha confirmada por la vía de GitHub:** cuando un PR se integra en `main`, el push trae otra vez los commits de la rama y el backend los guarda dos veces (`3d92d93` en el PR #2 y `7a94e6e` en el PR #3). No existe deduplicación. *Pendiente de agregar: captura de la prueba formal con MQTT.*
+**Resultado obtenido y evidencia:** **Brecha confirmada por la vía de GitHub:** cuando un PR se integra en `main`, el aviso del push incluye otra vez los commits de la rama y el backend los guarda dos veces (`3d92d93` en el PR #2 y `7a94e6e` en el PR #3). No existe deduplicación.
 
 **Evidencia:**
 
@@ -2452,7 +2452,7 @@ Con el ESP32 conectado, observar en el monitor serie que cada mensaje trae tempe
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Herramienta: `docker stats`. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Herramienta: `docker stats`. El script [`stats.sh`](rendimiento/scripts/stats.sh) toma una muestra de `docker stats` cada ≈2 s, y [`resumen_stats.py`](rendimiento/scripts/resumen_stats.py) calcula la mediana y el máximo de cada contenedor. Los datos están en [`stats_reposo.csv`](rendimiento/resultados/stats_reposo.csv), [`stats_mqtt.csv`](rendimiento/resultados/stats_mqtt.csv) y [`stats_http.csv`](rendimiento/resultados/stats_http.csv), y la gráfica es la [Figura 2](rendimiento/figuras/fig2_recursos_bajo_carga.png). Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** Reposo: 0,1 %; con 100 ESP32 (20 mensajes/s): 5,5 %; con 500 ESP32: 18,7 %; API con carga: 75 % (de 4 vCPU). La CPU crece casi en proporción a la tasa de mensajes y la base de datos consume más que el backend (a 500 mensajes/s: 41,7 % frente a 28,9 %). **Línea base.**
 
@@ -2473,7 +2473,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Herramienta: `docker stats`. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Herramienta: `docker stats`. El script [`stats.sh`](rendimiento/scripts/stats.sh) toma una muestra de `docker stats` cada ≈2 s, y [`resumen_stats.py`](rendimiento/scripts/resumen_stats.py) calcula la mediana y el máximo de cada contenedor. Los datos están en [`stats_reposo.csv`](rendimiento/resultados/stats_reposo.csv), [`stats_mqtt.csv`](rendimiento/resultados/stats_mqtt.csv) y [`stats_http.csv`](rendimiento/resultados/stats_http.csv), y la gráfica es la [Figura 2](rendimiento/figuras/fig2_recursos_bajo_carga.png). Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** Reposo: 244 MiB; pico con carga: 422 MiB (11 % de 3,77 GiB). La memoria apenas cambia con la carga (de 344 a 390 MiB). **Línea base.**
 
@@ -2494,7 +2494,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Estimación a partir de la hoja de datos del ESP32 (no hay medidor USB). *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Estimación a partir de la hoja de datos del ESP32 (no hay medidor USB). No hay script ni gráfica, porque el consumo se estimó con la hoja de datos y no se midió.
 
 **Resultado obtenido y evidencia:** Estimado: ≈ 80 mA promedio (rango 60 a 120 mA), ≈ 1,3 J por mensaje y ≈ 6,3 Wh/día. Entre 8 y 32 kHz la corriente varía menos de 1 mA (< 1,5 %). **Línea base (estimación, sin medición real).**
 
@@ -2515,7 +2515,7 @@ Estimación a partir de la hoja de datos del ESP32 (no hay medidor USB). *Pendie
 
 **Cómo se ejecuta:**
 
-Cálculo: tamaño medido del mensaje × 720 envíos/h. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Cálculo: tamaño medido del mensaje × 720 envíos/h. No hay script ni gráfica, porque el resultado es un cálculo.
 
 **Resultado obtenido y evidencia:** 172 B por lectura; ≈ 3,2 MB/día por dispositivo. **Línea base.**
 
@@ -2536,7 +2536,7 @@ Cálculo: tamaño medido del mensaje × 720 envíos/h. *Pendiente de agregar: co
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Para el ESP32 real: latencia = hora de la fila en la BD − `utc_ms` impreso por el monitor serie (solo 10 muestras). *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Para el ESP32 real: latencia = hora de la fila en la BD − `utc_ms` impreso por el monitor serie (solo 10 muestras). El script es [`mqtt_rendimiento.js`](rendimiento/scripts/mqtt_rendimiento.js) con `FASE=latencia`, y el resultado está en el escenario «Base» del bloque `mqtt` de [`resultados_2026-11-09.json`](rendimiento/resultados/resultados_2026-11-09.json). La gráfica es la [Figura 1](rendimiento/figuras/fig1_latencia_por_escenario.png). Para las 10 muestras del ESP32 real no se usó un script, porque la latencia se calculó con la hora que imprime el monitor serie y la hora de la fila en la base de datos. Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** Local (simulado): mediana 4,6 ms y p95 11,3 ms, sin WiFi ni TLS. Con el ESP32 real: mediana ≈ 175 ms (n = 10). **Limitación:** no se midió hacia el VPS desde Colombia frente a la meta de RTT p95 ≤ 100 ms.
 
@@ -2557,7 +2557,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. El script [`mqtt_rendimiento.js`](rendimiento/scripts/mqtt_rendimiento.js) relaciona cada mensaje enviado con su fila en `events`. Los resultados están en los campos `enviados` y `recibidos` de los cinco escenarios del bloque `mqtt` de [`resultados_2026-11-09.json`](rendimiento/resultados/resultados_2026-11-09.json), que suman 24 720 mensajes. Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** Local: 0 % de pérdida (0 de 24 720 mensajes). **Limitación:** no se midió hacia el VPS desde Colombia (meta ≤ 1 %).
 
@@ -2578,7 +2578,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Revisión de los registros del broker y del backend. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Revisión de los registros del broker y del backend. No hay script ni gráfica, porque el resultado se obtuvo cuando se revisaron los registros del broker y del backend.
 
 **Resultado obtenido y evidencia:** 0 desconexiones en 35,5 h. **Limitación:** el periodo observado (35,5 h) no cubre los 30 días necesarios para validar la disponibilidad mensual ≥ 99 %.
 
@@ -2599,7 +2599,7 @@ Revisión de los registros del broker y del backend. *Pendiente de agregar: coma
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. `docker stop` del broker durante 10 s y `docker start`. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. `docker stop` del broker durante 10 s y `docker start`. El script es [`reconexion.js`](rendimiento/scripts/reconexion.js), y los resultados están en [`reconexion.log`](rendimiento/resultados/reconexion.log), en [`reconexion_db.txt`](rendimiento/resultados/reconexion_db.txt) y en el bloque `reconexion` de [`resultados_2026-11-09.json`](rendimiento/resultados/resultados_2026-11-09.json). Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** Con el simulador (reintento cada 3 s): 3,9 s hasta la primera lectura guardada, sin reiniciar el backend. En la prueba de corte de 10 s se perdieron las 15 lecturas enviadas en ese lapso (el ESP32 publica con QoS 0 y sin búfer). El firmware real usa espera creciente (tope 5 min). **Cumple.**
 
@@ -2620,7 +2620,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Script Node.js 22 (`fetch`) con usuarios virtuales sin pausa, a través de `nginx`. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Script Node.js 22 (`fetch`) con usuarios virtuales sin pausa, a través de `nginx`. El script es [`http_carga.mjs`](rendimiento/scripts/http_carga.mjs), y los resultados están en los bloques `api` y `api_por_ruta_1_usuario` de [`resultados_2026-11-09.json`](rendimiento/resultados/resultados_2026-11-09.json). La gráfica es el panel b de la [Figura 1](rendimiento/figuras/fig1_latencia_por_escenario.png). Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** p95 con 1 usuario: 97,8 ms; con 10 usuarios: 537 ms; con 25 usuarios: 1,2 s; con 50 usuarios: 1,8 s. Con 100 usuarios p95 = 3,9 s (supera los 3 s) y con 200 usuarios p95 = 5,7 s (supera los 5 s), siempre con 0 % de errores. El rendimiento se estabiliza en 36 a 38 peticiones/s desde 10 usuarios. **Cumple hasta 50 usuarios.**
 
@@ -2641,7 +2641,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Mismo script de carga HTTP que CP-REN-09. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Mismo script de carga HTTP que CP-REN-09. El script es [`http_carga.mjs`](rendimiento/scripts/http_carga.mjs), y los errores están en el campo `errores_pct` del bloque `api` de [`resultados_2026-11-09.json`](rendimiento/resultados/resultados_2026-11-09.json). La gráfica es el panel b de la [Figura 1](rendimiento/figuras/fig1_latencia_por_escenario.png). Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** 50 usuarios con p95 de 1,8 s y 0 % de errores. **Cumple** (meta: 30 usuarios).
 
@@ -2662,7 +2662,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Dispositivo simulado a tasa creciente. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Dispositivo simulado a tasa creciente. El script es [`mqtt_rendimiento.js`](rendimiento/scripts/mqtt_rendimiento.js) con `FASE=tasa` y `TASA` de 20, 100, 200 y 500, y los resultados están en el campo `eventos_por_s` del bloque `mqtt` de [`resultados_2026-11-09.json`](rendimiento/resultados/resultados_2026-11-09.json). La gráfica es el panel a de la [Figura 1](rendimiento/figuras/fig1_latencia_por_escenario.png). Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** 200 eventos/s sin pérdida (equivalente a 1000 ESP32); máximo ≈ 251 eventos/s. **Línea base.**
 
@@ -2683,7 +2683,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Análisis del código de la vista de Operación sumado a las latencias medidas. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Análisis del código de la vista de Operación sumado a las latencias medidas. No hay script ni gráfica, porque el intervalo de 30 s es el que define `REFRESCO_MS` en `server/frontend/src/views/OperacionView.tsx` y la latencia es la que se midió en [CP-REN-05](#cp-ren-05).
 
 **Resultado obtenido y evidencia:** Actualización cada 30 s; un dato nuevo es visible en ≤ 30,1 s. **Línea base.**
 
@@ -2704,7 +2704,7 @@ Análisis del código de la vista de Operación sumado a las latencias medidas. 
 
 **Cómo se ejecuta:**
 
-Chrome sin interfaz controlado por CDP, caché desactivada, 15 repeticiones. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Chrome sin interfaz controlado por CDP, caché desactivada, 15 repeticiones. El script es [`render.mjs`](rendimiento/scripts/render.mjs) con `REP=15`, y los resultados están en el bloque `render_15_rep` de [`resultados_2026-11-09.json`](rendimiento/resultados/resultados_2026-11-09.json). Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** 7 gráficas: mediana 0,14 s y máximo 1,2 s; el tablero completo se dibuja en una mediana de 0,7 s. **Cumple** (meta ≤ 3 s).
 
@@ -2725,7 +2725,7 @@ Chrome sin interfaz controlado por CDP, caché desactivada, 15 repeticiones. *Pe
 
 **Cómo se ejecuta:**
 
-`docker stats` sobre el contenedor Mosquitto en el VPS (una sola muestra). *Pendiente de agregar: captura de la salida de `docker stats`.*
+`docker stats` sobre el contenedor Mosquitto en el VPS (una sola muestra). Se ejecutó `docker stats --no-stream mosquitto` en la terminal SSH del VPS, y los valores del resultado son los de esa salida.
 
 **Resultado obtenido y evidencia:** CPU: 0,02 %; memoria: 2,957 MiB de 11,65 GiB (0,02 %); NET I/O: 249 kB recibidos / 224 kB enviados; BLOCK I/O: 336 kB leídos / 0 B escritos; 1 proceso. Es una muestra puntual y no demuestra el comportamiento bajo carga sostenida. **Línea base.**
 
@@ -2746,7 +2746,7 @@ Chrome sin interfaz controlado por CDP, caché desactivada, 15 repeticiones. *Pe
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Se ejecutan [`mqtt_rendimiento.js`](rendimiento/scripts/mqtt_rendimiento.js) con `FASE=latencia`, que envía 120 mensajes a 2 mensajes/s, y [`http_carga.mjs`](rendimiento/scripts/http_carga.mjs) con 1 usuario. Los resultados están en el escenario «Base» del bloque `mqtt` y en el nivel de 1 usuario del bloque `api` de [`resultados_2026-11-09.json`](rendimiento/resultados/resultados_2026-11-09.json), y la CPU y la memoria del escenario están en [`recursos_por_escenario.json`](rendimiento/resultados/recursos_por_escenario.json). Las gráficas son la [Figura 1](rendimiento/figuras/fig1_latencia_por_escenario.png) y la [Figura 2](rendimiento/figuras/fig2_recursos_bajo_carga.png). Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** 120 de 120 mensajes recibidos. Latencia mediana 4,6 ms y p95 11,3 ms. CPU total 1 %. API con 1 usuario: p95 97,8 ms.
 
@@ -2767,7 +2767,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Se ejecutan [`mqtt_rendimiento.js`](rendimiento/scripts/mqtt_rendimiento.js) con `FASE=tasa`, `TASA=20` y `SEG=30`, y [`http_carga.mjs`](rendimiento/scripts/http_carga.mjs) con 10 usuarios. Los resultados están en el escenario «Carga media» del bloque `mqtt` y en el nivel de 10 usuarios del bloque `api` de [`resultados_2026-11-09.json`](rendimiento/resultados/resultados_2026-11-09.json), y la CPU y la memoria del escenario están en [`recursos_por_escenario.json`](rendimiento/resultados/recursos_por_escenario.json). Las gráficas son la [Figura 1](rendimiento/figuras/fig1_latencia_por_escenario.png) y la [Figura 2](rendimiento/figuras/fig2_recursos_bajo_carga.png). Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** 600 de 600 recibidos. Latencia mediana 4,4 ms y p95 12,2 ms. CPU total 5,4 %. API con 10 usuarios: p95 537 ms.
 
@@ -2788,7 +2788,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Se ejecutan [`mqtt_rendimiento.js`](rendimiento/scripts/mqtt_rendimiento.js) con `FASE=tasa`, `TASA=100` y `SEG=30`, y [`http_carga.mjs`](rendimiento/scripts/http_carga.mjs) con 50 usuarios. Los resultados están en el escenario «Carga alta» del bloque `mqtt` y en el nivel de 50 usuarios del bloque `api` de [`resultados_2026-11-09.json`](rendimiento/resultados/resultados_2026-11-09.json), y la CPU y la memoria del escenario están en [`recursos_por_escenario.json`](rendimiento/resultados/recursos_por_escenario.json). Las gráficas son la [Figura 1](rendimiento/figuras/fig1_latencia_por_escenario.png) y la [Figura 2](rendimiento/figuras/fig2_recursos_bajo_carga.png). Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** 3000 de 3000 recibidos. Latencia mediana 4,0 ms y p95 17,7 ms. CPU total 18,7 %. API con 50 usuarios: p95 1,8 s y 0 % de errores; cumple la meta de 3 s.
 
@@ -2809,7 +2809,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Se ejecutan [`mqtt_rendimiento.js`](rendimiento/scripts/mqtt_rendimiento.js) con `FASE=tasa`, `TASA=200` y `SEG=30`, y [`http_carga.mjs`](rendimiento/scripts/http_carga.mjs) con 100 usuarios. Los resultados están en el escenario «Muy alta» del bloque `mqtt` y en el nivel de 100 usuarios del bloque `api` de [`resultados_2026-11-09.json`](rendimiento/resultados/resultados_2026-11-09.json), y la CPU y la memoria del escenario están en [`recursos_por_escenario.json`](rendimiento/resultados/recursos_por_escenario.json). Las gráficas son la [Figura 1](rendimiento/figuras/fig1_latencia_por_escenario.png) y la [Figura 2](rendimiento/figuras/fig2_recursos_bajo_carga.png). Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** 6000 de 6000 recibidos. Latencia mediana 38 ms y p95 572 ms. CPU total 43,5 %. API con 100 usuarios: p95 3,9 s, **por encima de la meta de 3 s: aquí empieza la degradación.**
 
@@ -2830,7 +2830,7 @@ Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los conten
 
 **Cómo se ejecuta:**
 
-Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. *Pendiente de agregar: comando o script exacto (carpeta `docs/pruebas/rendimiento`) y captura o gráfica del resultado.*
+Medición local (portátil con Docker Desktop, 4 vCPU y 3,77 GiB para los contenedores), con el dispositivo simulado ejecutándose dentro del contenedor del backend, sin WiFi ni TLS. Se ejecutan [`mqtt_rendimiento.js`](rendimiento/scripts/mqtt_rendimiento.js) con `FASE=tasa`, `TASA=500` y `SEG=30`, y [`http_carga.mjs`](rendimiento/scripts/http_carga.mjs) con 200 usuarios. Los resultados están en el escenario «Estrés» del bloque `mqtt` y en el nivel de 200 usuarios del bloque `api` de [`resultados_2026-11-09.json`](rendimiento/resultados/resultados_2026-11-09.json), y la CPU y la memoria del escenario están en [`recursos_por_escenario.json`](rendimiento/resultados/recursos_por_escenario.json). Las gráficas son la [Figura 1](rendimiento/figuras/fig1_latencia_por_escenario.png) y la [Figura 2](rendimiento/figuras/fig2_recursos_bajo_carga.png). Los comandos están en [Cómo repetir las pruebas](rendimiento/README.md#cómo-repetir-las-pruebas).
 
 **Resultado obtenido y evidencia:** 15 000 de 15 000 recibidos, sin pérdida, pero el backend solo guarda ≈ 251 eventos/s: latencia mediana 19,5 s y p95 29,7 s por acumulación en cola. CPU total 70,7 % (base de datos 41,7 %, backend 28,9 %). API con 200 usuarios: p95 5,7 s, por encima de los 5 s fijados, con 0 % de errores. **Cuello de botella: la base de datos y el límite de un solo hilo del backend (dos consultas por mensaje).**
 
