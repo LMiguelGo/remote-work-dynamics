@@ -1,115 +1,102 @@
-# 📡 Remote Work Dynamics
+# Remote Work Dynamics
 
 > **Infraestructura Telemática para el Análisis de Dinámicas de Trabajo Remoto**  
 > *Proyecto Académico para la asignatura de Énfasis IV — Universidad del Cauca*
 
+Plataforma telemática orientada al monitoreo no invasivo y análisis integral de la productividad y el bienestar en equipos de desarrollo de software bajo modalidad remota. El sistema combina telemetría ambiental (nodo IoT ESP32), señales de conectividad de red, metadatos de herramientas de ingeniería (GitHub, Jira y SonarQube) y encuestas breves de percepción para calcular indicadores normalizados sin capturar contenido sensible (código fuente, mensajes de commit, descripciones de tareas ni audio).
+
 ---
 
-## 👥 Equipo de Trabajo y Asignación de Módulos
+## Marco Teórico: Modelo SPACE
 
-Para garantizar un desarrollo ordenado y libre de conflictos en Git (merge conflicts), el proyecto está dividido en módulos independientes donde cada integrante es responsable de su respectiva carpeta:
+El diseño analítico del proyecto se fundamenta en el marco **SPACE**, propuesto por Forsgren et al. en el artículo *"The SPACE of Developer Productivity: There's more to it than you think"* (*ACM Queue*, 2021). Este enfoque plantea que la productividad en ingeniería de software es multidimensional y no puede evaluarse mediante una única métrica de actividad aislada, sino equilibrando medidas objetivas de telemetría con percepciones subjetivas a través de cinco dimensiones.
+
+En esta implementación, el motor de analítica ([`server/analytics/`](server/analytics/README.md)) procesa **28 métricas** normalizadas en una escala de 0 a 10 (con estados de criticidad *óptimo*, *precaución* y *crítico*), agrupadas en las cinco dimensiones del marco SPACE:
+
+| Dimensión SPACE | Enfoque en el proyecto | Métricas y fuentes principales |
+| :--- | :--- | :--- |
+| **S — Satisfacción y bienestar** (*Satisfaction and well-being*) | Evalúa la percepción del trabajador, la carga fuera de jornada y el confort físico del puesto remoto. | Tiempo extralaboral, ánimo (eNPS), fatiga y percepción de herramientas (`web_app`); ruido ambiental, temperatura y humedad (`esp32`). |
+| **P — Rendimiento** (*Performance*) | Mide la calidad y estabilidad del trabajo entregado, más allá del volumen producido. | Tasa de PRs aprobados al primer intento (`github`); MTTR (`jira`); cobertura de pruebas, líneas duplicadas, deuda técnica y rating de seguridad (`sonarqube`). |
+| **A — Actividad** (*Activity*) | Registra el ritmo de contribución y avance en ciclos de trabajo respecto al histórico propio del desarrollador. | Story points completados y tickets resueltos por sprint (`jira`); PRs cerrados por sprint y racha de días sin commits (`github`). |
+| **C — Comunicación y colaboración** (*Communication and collaboration*) | Analiza la agilidad en revisiones, la cultura de documentación y la coordinación del equipo. | Tiempo de respuesta a revisiones de PR y commits de documentación (`github`); encuesta de coordinación TCS y percepción de documentación (`web_app`). |
+| **E — Eficiencia y flujo** (*Efficiency and flow*) | Identifica fricciones en el proceso de entrega y condiciones de conectividad que interrumpen el trabajo continuo. | Tiempo de ciclo y porcentaje de tiempo bloqueado (`jira`); latencia, pérdida de paquetes, velocidad de descarga/carga e interrupciones de red (`network`). |
+
+**Referencia principal:**  
+Forsgren, N., Storey, M.-A., Maddila, C., Zimmermann, T., Houck, B., & Butler, J. (2021). *The SPACE of Developer Productivity: There's more to it than you think*. ACM Queue, 19(1), 20–48.
+
+---
+
+## Arquitectura y Flujo de Datos
+- **Privacidad por diseño:** El sistema almacena únicamente metadatos y agregados estadísticos; las métricas individuales no se exponen con fines punitivos y cada rol (empleado, líder, gerente y administrador) accede solo a las vistas autorizadas.
+- **Documentación técnica:** El detalle de contratos de eventos, esquema de base de datos e interoperabilidad entre contenedores se encuentra en [`docs/guia-despliegue/interoperabilidad.md`](docs/guia-despliegue/interoperabilidad.md) y [`docs/guia-despliegue/data_guide.md`](docs/guia-despliegue/data_guide.md).
+
+---
+
+## Equipo de Trabajo y Asignación de Módulos
+
+Para garantizar un desarrollo ordenado y libre de conflictos en Git, el proyecto se organizó en módulos independientes con responsabilidades definidas por integrante:
 
 | Integrante | Rol / Especialidad | Módulo Principal | Responsabilidades Técnicas |
 | :--- | :--- | :--- | :--- |
-| **Karol Tatiana Palechor** | Líder / Scrum Master | `docs/management/`<br>`.github/` | Gestión de backlog, revisión/aprobación de Pull Requests (PRs), plantillas de issues y seguimiento de sprints. |
-| **Briyith Vaneza Guacas** | Arquitecta Telemática | `docs/architecture/`<br>`deploy/` | Diagramación de arquitectura telemática, flujos de red, Docker Compose y topología del sistema. |
-| **Layla Vanessa Zúñiga** | Captura / Sensores | `apps/agent/`<br>`apps/edge-node/` | Agente de software en laptop (métricas no invasivas) y lectura del sensor ambiental BME280. |
-| **Luis Miguel Gomez** | Comunicaciones / Edge / MQTT | `apps/edge-node/`<br>`server/broker/` | Transmisión de eventos, configuración del Broker MQTT (Mosquitto/EMQX) y lógica Edge. |
-| **Jose Martin Gonzalez** | Backend / APIs | `server/api/`<br>`server/database/` | Desarrollo de API REST / WebSockets, persistencia en BD y controladores del servidor. |
-| **Yulieth Gabriela Jaramillo** | Analítica de Datos | `analytics/` | Procesamiento en bloques de 15 min, cálculo de tiempo de foco e integración con Jira/Trello/Asana. |
-| **Angela Isabel Becerra** | UX / Dashboard / Ética | `apps/dashboard/`<br>`docs/ethics-privacy/` | Interfaz web para supervisor y empleado, y marco de privacidad (Privacy by Design). |
+| **Karol Tatiana Palechor** | Líder / Scrum Master | `docs/`<br>`.github/` | Gestión de backlog, revisión y aprobación de Pull Requests (PRs), plantillas de issues y seguimiento de sprints. |
+| **Briyith Vaneza Guacas** | Arquitecta Telemática | `docs/guia-despliegue/`<br>`server/` | Diagramación de arquitectura telemática, flujos de red, Docker Compose y topología del sistema. |
+| **Layla Vanessa Zúñiga** | Captura / Sensores | `esp-32/` | Lectura de sensores ambientales (DHT22 e INMP441) y calibración del nodo físico. |
+| **Luis Miguel Gomez** | Comunicaciones / Edge / MQTT | `esp-32/`<br>`server/mosquitto/` | Transmisión de eventos por MQTT/TLS, configuración del broker Mosquitto y proxy inverso con Nginx. |
+| **Jose Martin Gonzalez** | Backend / APIs | `server/backend/`<br>`server/database/` | Desarrollo de API REST, ingesta de webhooks, persistencia en PostgreSQL/TimescaleDB y control de acceso por roles. |
+| **Yulieth Gabriela Jaramillo** | Analítica de Datos | `server/analytics/`<br>`integrations/` | Implementación de las 28 métricas SPACE, normalización, cálculo de correlaciones e integración con Jira y GitHub. |
+| **Angela Isabel Becerra** | UX / Dashboard / Ética | `server/frontend/`<br>`docs/pruebas/` | Interfaz web para roles de usuario, visualización de indicadores y lineamientos de privacidad (*Privacy by Design*). |
 
 ---
 
-## 📁 Estructura del Repositorio
+## Estructura del Repositorio
 
 ```text
 remote-work-dynamics/
-├── .github/                   # Plantillas de Issues/PRs y automatizaciones [Karol]
-|
-├── apps/                      # Aplicaciones ejecutables
-│   ├── agent/                 # Captura de métricas en PC de empleado [Layla]
-│   ├── dashboard/             # Panel web visualizador UX/UI [Angela]
-│   └── edge-node/             # Firmware/Código para ESP32 + BME280 [Layla / Miguel]
-|
-├── server/                    # Servidor Central
-│   ├── api/                   # API Backend REST & WebSockets [Martin]
-│   ├── broker/                # Broker de mensajería MQTT [Miguel]
-│   └── database/              # Modelos, esquemas y scripts de BD [Martin / Yulieth]
-|
-├── analytics/                 # Motor de Inteligencia y Analítica
-│   ├── notebooks/             # Análisis exploratorio de datos de productividad [Yulieth]
-│   ├── pipelines/             # Agregación por bloques de 15 min e integración Jira [Yulieth]
-│   └── models/                # Lógica de cálculo de tiempo de foco continuo [Yulieth]
-|
-└── docs/                      # Documentación del Proyecto Académico
-    ├── architecture/          # Diagramas de red, secuencia y componentes [Briyith]
-    ├── ethics-privacy/        # Evaluación de impacto e indicadores no invasivos [Angela]
-    ├── management/            # Sprints, actas de reunión y backlog [Karol]
-    └── requirements/          # Historias de usuario y especificaciones [Karol / Briyith]
+├── .github/                   # Plantillas de Issues/PRs y CODEOWNERS
+├── docs/                      # Documentación técnica y validación del proyecto
+│   ├── guia-despliegue/       # Guías de despliegue, interoperabilidad y contrato de datos
+│   └── pruebas/               # Casos de prueba, evidencias y pruebas de rendimiento
+├── esp-32/                    # Firmware PlatformIO para nodo ambiental ESP32 (DHT22 + INMP441)
+├── integrations/              # Documentación y configuración de conectores externos
+│   ├── github/                # Webhooks de commits, PRs y revisiones
+│   └── jira/                  # Reglas de automatización de incidencias y sprints
+└── server/                    # Infraestructura de servicios en Docker Compose
+    ├── analytics/             # Motor FastAPI para cálculo SPACE, ETL y correlaciones
+    ├── backend/               # API REST Node.js/Express, ingesta y consumidor MQTT
+    ├── database/              # Scripts de inicialización y esquema TimescaleDB
+    ├── frontend/              # Aplicación web React + TypeScript + Vite
+    ├── mosquitto/             # Configuración del broker MQTT
+    └── nginx/                 # Proxy inverso (Nginx Proxy Manager)
 ```
 
 ---
 
-## 🚀 Guía de Clonación e Instalación
+## Guía de Clonación y Despliegue Rápido
 
-Para obtener una copia local del repositorio en tu equipo:
+1. **Clonar el repositorio:**
 
-```bash
-git clone https://github.com/LMiguelGo/remote-work-dynamics.git
-cd remote-work-dynamics
-```
-
----
-
-## 🔄 Flujo de Trabajo en Git (Git Flow)
-
-> ⚠️ **REGLA DE ORO:** Está estrictamente prohibido hacer `git push` directamente a la rama `main`. Toda contribución debe realizarse mediante ramas individuales (`feature/`) e integrarse a través de un **Pull Request (PR)**.
-
-### Paso a Paso para Desarrollar una Tarea:
-
-1. **Actualizar la rama `main` local:**
    ```bash
-   git checkout main
-   git pull origin main
+   git clone https://github.com/LMiguelGo/remote-work-dynamics.git
+   cd remote-work-dynamics
    ```
 
-2. **Crear tu rama de trabajo individual:**  
-   Usa la convención de nombre `feature/tu_nombre-nombre_tarea`:
-   ```bash
-   # Ejemplo para Martin:
-   git checkout -b feature/martin-api-autenticacion
+2. **Configurar variables de entorno y levantar los servicios:**
 
-   # Ejemplo para Layla:
-   git checkout -b feature/layla-bme280-driver
+   ```bash
+   cd server
+   cp .env.example .env
+   docker compose up -d --build
    ```
 
-3. **Trabajar en tu módulo y registrar cambios:**
+3. **Inicializar credenciales MQTT y datos base (primera ejecución):**
+
    ```bash
-   git add .
-   git commit -m "feat: implementar controlador para recepción de eventos MQTT"
+   docker exec -it mosquitto mosquitto_passwd -cb /mosquitto/config/password_file test-backend test-password-1
+   docker compose exec backend npm run seed
    ```
 
-4. **Subir tu rama a GitHub:**
-   ```bash
-   git push origin feature/jose-api-autenticacion
-   ```
+Para el despliegue completo paso a paso (incluyendo carga de datos de prueba, configuración de Nginx y pruebas), consulte:
 
-5. **Crear el Pull Request (PR) en GitHub:**
-   * Ve a la página del repositorio en GitHub.
-   * Haz clic en el botón **"Compare & pull request"**.
-   * Asigna a **Karol** o **Briyith** como revisoras (Reviewers).
-   * Describe brevemente los cambios o funcionalidades agregadas.
-   * Una vez aprobado el PR, presiona **"Merge pull request"** y elimina la rama remota.
-
----
-
-## 💬 Estándar de Mensajes de Commit (Conventional Commits)
-
-Usa prefijos claros para estructurar el historial de cambios:
-
-* `feat:` Nueva funcionalidad (ej. `feat: agregar lectura del sensor BME280`)
-* `fix:` Corrección de un error o bug (ej. `fix: corregir reconexión con el broker MQTT`)
-* `docs:` Cambios en la documentación (ej. `docs: actualizar diagrama de secuencia del agente`)
-* `refactor:` Reestructuración de código sin alterar su funcionamiento
-* `chore:` Ajustes de configuración, dependencias o archivos auxiliares
+- [Guía de despliegue](docs/guia-despliegue/deploy-guide.md)
+- [Pruebas del MVP telemático](docs/pruebas/PRUEBAS.md)
+- [Firmware ESP32](esp-32/README.md)
